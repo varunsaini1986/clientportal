@@ -3,1304 +3,508 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BFG Tax — Client Onboarding Portal</title>
+<title>BFG Tax — Client Portal Improved MVP v13 — User Friendly</title>
 <style>
-  :root {
-    --teal: #1D9E75;
-    --teal-light: #E1F5EE;
-    --teal-mid: #9FE1CB;
-    --teal-dark: #085041;
-    --teal-deep: #0F6E56;
-    --blue-light: #E6F1FB;
-    --blue-mid: #B5D4F4;
-    --blue-dark: #0C447C;
-    --red-light: #FCEBEB;
-    --red-mid: #F7C1C1;
-    --red-dark: #791F1F;
-    --red: #E24B4A;
-    --purple-light: #EEEDFE;
-    --purple-mid: #AFA9EC;
-    --purple: #534AB7;
-    --purple-dark: #3C3489;
-    --amber-light: #FAEEDA;
-    --amber-mid: #FAC775;
-    --amber: #BA7517;
-    --amber-dark: #633806;
-    --bg: #F5F4F0;
-    --surface: #FFFFFF;
-    --surface-1: #F9F8F6;
-    --border: #E2E0D8;
-    --border-strong: #C8C6BC;
-    --text: #1A1A18;
-    --text-2: #5A5955;
-    --text-3: #9A9891;
-    --radius: 8px;
-    --radius-lg: 12px;
-  }
+:root{
+  --teal:#1D9E75;--tl:#E1F5EE;--tm:#9FE1CB;--td:#085041;--tdd:#0F6E56;
+  --blue:#378ADD;--bl:#E6F1FB;--bm:#B5D4F4;--bd:#0C447C;
+  --amber:#BA7517;--al:#FAEEDA;--am:#FAC775;--ad:#633806;
+  --red:#E24B4A;--rl:#FCEBEB;--rm:#F7C1C1;--rd:#791F1F;
+  --purple:#534AB7;--pl:#EEEDFE;--pm:#AFA9EC;--pd:#3C3489;
+  --green:#3B6D11;--gl:#EAF3DE;
+  --bg:#F3F2EE;--sur:#FFFFFF;--s1:#F8F7F4;--s2:#EFEDE8;
+  --bdr:#E0DDD5;--bdrs:#C5C2BA;
+  --tx:#171715;--t2:#54524D;--t3:#96948E;
+  --r:8px;--rl2:12px;--rxl:16px;
+  --shadow:0 6px 18px rgba(25,25,20,.06),0 1px 2px rgba(25,25,20,.05)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.5;min-height:100vh}
+button,input,select{font-family:inherit}
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+/* shell */
+.topbar{background:var(--sur);border-bottom:1px solid var(--bdr);height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:300}
+.logo{font-size:16px;font-weight:700;letter-spacing:-.4px;color:var(--tx)}.logo em{color:var(--teal);font-style:normal}
+.top-nav{display:flex;align-items:center;gap:2px}
+.tn{padding:6px 14px;border-radius:20px;font-size:13px;font-weight:500;color:var(--t2);cursor:pointer;border:none;background:transparent;transition:all .15s}
+.tn:hover{background:var(--s1);color:var(--tx)}.tn.active{background:var(--teal);color:#fff}
+.top-right{display:flex;align-items:center;gap:10px}.notif-btn{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--s1);border:none;cursor:pointer;position:relative;font-size:16px}.notif-dot{width:8px;height:8px;background:var(--red);border-radius:50%;border:2px solid var(--sur);position:absolute;top:4px;right:4px}.user-pill{display:flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;border-radius:20px;background:var(--s1);border:none;cursor:pointer}.av{width:28px;height:28px;border-radius:50%;background:var(--tl);color:var(--td);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px}.user-name{font-size:13px;font-weight:500;color:var(--tx)}
 
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    font-size: 14px;
-    line-height: 1.5;
-    min-height: 100vh;
-  }
+.entity-bar{background:var(--sur);border-bottom:1px solid var(--bdr);padding:0 24px;display:flex;align-items:center;gap:0;overflow-x:auto;position:sticky;top:52px;z-index:250}
+.et{padding:10px 16px;font-size:13px;font-weight:500;color:var(--t2);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all .15s;display:flex;align-items:center;gap:6px}.et:hover{color:var(--tx)}.et.active{color:var(--td);border-bottom-color:var(--teal);font-weight:600}.et-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}.et-add{padding:10px 14px;color:var(--t3);font-size:13px;cursor:pointer;display:flex;align-items:center;gap:5px;border-bottom:2px solid transparent}.et-add:hover{color:var(--t2)}
 
-  /* ── SHARED SHELL ── */
-  .shell { display: flex; flex-direction: column; min-height: 100vh; }
+.page{display:none}.page.active{display:block}.page-layout{display:grid;grid-template-columns:1fr 288px;min-height:calc(100vh - 94px)}.main{padding:22px 24px;overflow-y:auto}.sidebar{padding:18px 16px;background:var(--s1);border-left:1px solid var(--bdr);overflow-y:auto}
 
-  .topbar {
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    padding: 0 24px;
-    height: 56px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-  }
+/* common */
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.sec-title{font-size:10px;font-weight:800;color:var(--t3);text-transform:uppercase;letter-spacing:.08em}.sec-link{font-size:12px;color:var(--teal);cursor:pointer;font-weight:600}.soft-note{font-size:12px;color:var(--t2);line-height:1.55}.badge{font-size:10px;padding:3px 9px;border-radius:10px;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}.badge-blue{background:var(--bl);color:var(--bd)}.badge-red{background:var(--rl);color:var(--rd)}.badge-teal{background:var(--tl);color:var(--td)}.badge-amber{background:var(--al);color:var(--ad)}.badge-gray{background:var(--s2);color:var(--t3);border:1px solid var(--bdr)}.badge-purple{background:var(--pl);color:var(--pd)}.badge-green{background:var(--gl);color:var(--green)}
+.btn{border:none;border-radius:var(--r);cursor:pointer;font-size:12px;font-weight:700;padding:7px 14px;transition:all .15s}.btn-primary{background:var(--teal);color:#fff}.btn-primary:hover{background:var(--tdd)}.btn-soft{background:var(--sur);color:var(--t2);border:1px solid var(--bdrs)}.btn-soft:hover{background:var(--s1)}.btn-amber{background:var(--amber);color:#fff}.btn-purple{background:var(--purple);color:#fff}.btn-blue{background:var(--blue);color:#fff}.btn-green{background:var(--green);color:#fff}.btn-line{background:transparent;border:1px solid var(--bdr);color:var(--t2)}
+.alert-banner{background:var(--al);border:1px solid var(--am);border-radius:var(--rl2);padding:14px 18px;margin-bottom:20px;display:flex;align-items:center;gap:14px}.ab-icon{font-size:20px;flex-shrink:0}.ab-body{flex:1}.ab-title{font-size:14px;font-weight:700;color:var(--ad);margin-bottom:3px}.ab-text{font-size:12px;color:var(--amber);line-height:1.5}.ab-text strong{font-weight:700;color:var(--ad)}
 
-  .logo { font-size: 16px; font-weight: 600; color: var(--text); letter-spacing: -0.3px; }
-  .logo em { color: var(--teal); font-style: normal; }
 
-  .steps {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
-  .step-pill {
-    padding: 4px 12px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.01em;
-    white-space: nowrap;
-  }
-  .step-done { background: var(--teal-light); color: var(--teal-dark); }
-  .step-active { background: var(--teal); color: #fff; }
-  .step-todo { background: var(--surface-1); color: var(--text-3); border: 1px solid var(--border); }
-  .step-sep { color: var(--border-strong); font-size: 13px; }
+/* onboarding checklist summary */
+.ob-note{background:var(--tl);border:1px solid var(--tm);border-radius:var(--rl2);padding:11px 14px;margin-bottom:12px;font-size:12px;color:var(--td);line-height:1.5}
+.ob-list{display:flex;flex-direction:column;gap:8px;margin-bottom:22px}
+.ob-row{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--rl2);padding:13px 16px;display:grid;grid-template-columns:38px 1fr auto;gap:12px;align-items:center;box-shadow:var(--shadow)}
+.ob-row.priority{border-left:4px solid var(--amber)}
+.ob-ico{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:17px}
+.ob-title{font-size:14px;font-weight:800;color:var(--tx);margin-bottom:2px}.ob-sub{font-size:12px;color:var(--t2);line-height:1.45}.ob-actions{display:flex;align-items:center;gap:8px;justify-content:flex-end;flex-wrap:wrap}.ob-mini{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.docs-services-mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 18px}
+.dsm-card{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--rl2);padding:12px 14px;box-shadow:var(--shadow)}
+.dsm-title{font-size:13px;font-weight:800;margin-bottom:3px}.dsm-sub{font-size:11px;color:var(--t2);line-height:1.45;margin-bottom:8px}.dsm-foot{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--t3)}
+.initial-doc-inline{background:#fffdf8;border:1px solid var(--am);border-left:3px solid var(--amber);border-radius:var(--rl2);padding:12px 14px;margin:0 0 10px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow);scroll-margin-top:90px}.idi-ico{width:34px;height:34px;border-radius:10px;background:var(--al);color:var(--ad);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}.idi-main{flex:1;min-width:0}.idi-title{font-size:13px;font-weight:800;color:var(--tx);margin-bottom:2px}.idi-sub{font-size:12px;color:var(--t2);line-height:1.4}.idi-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}.idi-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}.ein-file-name{font-size:11px;color:var(--t3);margin-top:6px}.ein-file-name.ready{color:var(--td);font-weight:800}
+.docs-ob{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--rl2);padding:14px 16px;margin:12px 0 16px;box-shadow:var(--shadow)}
+.docs-ob-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:10px}.docs-ob-title{font-size:14px;font-weight:800}.docs-ob-sub{font-size:12px;color:var(--t2)}
+.docs-ob-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.docs-ob-item{border:1px solid var(--bdr);border-radius:var(--r);padding:10px 12px;background:var(--s1);display:flex;justify-content:space-between;gap:10px;align-items:center}.docs-ob-name{font-size:12px;font-weight:700}.docs-ob-desc{font-size:11px;color:var(--t3);margin-top:1px}.docs-ob-item.pri{background:var(--al);border-color:var(--am)}
+@media(max-width:900px){.docs-services-mini,.docs-ob-grid{grid-template-columns:1fr}.initial-doc-inline{align-items:flex-start;flex-direction:column}.idi-actions{width:100%;justify-content:flex-start;flex-wrap:wrap}.ob-row{grid-template-columns:38px 1fr}.ob-actions{grid-column:1/-1;justify-content:flex-start}}
 
-  .topbar-right { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-2); }
-  .avatar {
-    width: 32px; height: 32px; border-radius: 50%;
-    background: var(--teal-light); color: var(--teal-dark);
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 600; font-size: 12px;
-  }
+/* overview */
+.start-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px}.start-card{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--rl2);padding:14px 16px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:flex-start}.start-ico{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}.start-body{flex:1;min-width:0}.start-title{font-size:14px;font-weight:800;color:var(--tx);margin-bottom:1px}.start-sub{font-size:12px;color:var(--t2);margin-bottom:8px}.start-tags{display:flex;gap:5px;flex-wrap:wrap}.start-action{margin-left:auto;align-self:center;display:flex;flex-direction:column;gap:6px;align-items:flex-end}.mini-status{font-size:10px;font-weight:800;border-radius:12px;padding:3px 9px;background:var(--s2);color:var(--t3)}.mini-status.ok{background:var(--tl);color:var(--td)}.mini-status.warn{background:var(--al);color:var(--ad)}
+.eng-cards{display:flex;flex-direction:column;gap:10px;margin-bottom:24px}.eng-card{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--rl2);padding:16px 18px;cursor:pointer;transition:border-color .15s;border-left:3px solid transparent;box-shadow:var(--shadow)}.eng-card:hover{border-color:var(--bdrs)}.eng-card.urgent{border-left-color:var(--red)}.eng-card.inprog{border-left-color:var(--amber)}.eng-card.done{border-left-color:var(--teal)}.ec-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px;gap:10px}.ec-name{font-size:14px;font-weight:800;color:var(--tx);margin-bottom:2px}.ec-ref{font-size:11px;color:var(--t3)}.ec-badges{display:flex;gap:6px;flex-wrap:wrap;flex-shrink:0}.ec-prog{margin-bottom:8px}.ec-prog-meta{display:flex;justify-content:space-between;font-size:11px;color:var(--t3);margin-bottom:4px}.prog-bar{height:5px;background:var(--s2);border-radius:3px;overflow:hidden}.prog-fill{height:100%;border-radius:3px;transition:width .4s}.pf-red{background:var(--red)}.pf-amber{background:var(--amber)}.pf-teal{background:var(--teal)}.ec-bottom{display:flex;align-items:center;justify-content:space-between;font-size:12px}.ec-missing{color:var(--rd);font-weight:700;display:flex;align-items:center;gap:4px}.ec-action{color:var(--teal);font-weight:800;cursor:pointer}.reason-box{margin-top:10px;background:var(--s1);border:1px dashed var(--bdr);border-radius:var(--r);padding:9px 11px;font-size:11px;color:var(--t2)}
+.locked-section{margin-bottom:24px}.locked-banner{background:var(--s2);border:1px solid var(--bdr);border-radius:var(--rl2);padding:14px 18px;margin-bottom:12px;display:flex;align-items:center;gap:12px}.lb-icon{font-size:22px;flex-shrink:0}.lb-title{font-size:13px;font-weight:800;color:var(--t2);margin-bottom:2px}.lb-sub{font-size:11px;color:var(--t3);line-height:1.4}.more-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.more-card{background:var(--sur);border:1px dashed var(--bdrs);border-radius:var(--rl2);padding:14px;cursor:pointer;transition:all .15s;opacity:.78}.more-card:hover{opacity:1;border-color:var(--teal);background:#fbfffd}.mc-icon{font-size:20px;margin-bottom:6px}.mc-name{font-size:13px;font-weight:800;color:var(--t2);margin-bottom:2px}.mc-sub{font-size:11px;color:var(--t3);line-height:1.4;margin-bottom:6px}.mc-locked{font-size:10px;color:var(--t3);font-style:italic}.more-card.unlocked{opacity:1;border-style:solid;border-color:var(--bdr)}.more-card.unlocked .mc-name{color:var(--tx)}.more-card.unlocked .mc-locked{color:var(--teal);font-style:normal;font-weight:700}
 
-  .screen { display: none; flex: 1; flex-direction: column; }
-  .screen.active { display: flex; }
+/* sidebar */
+.sb-block{margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--bdr)}.sb-block:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}.sb-label{font-size:10px;font-weight:800;color:var(--t3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}.sb-prog-big{text-align:center;margin-bottom:10px}.sbp-num{font-size:28px;font-weight:800;color:var(--tx);line-height:1;margin-bottom:2px}.sbp-lbl{font-size:11px;color:var(--t3)}.sbp-bar{height:6px;background:var(--bdr);border-radius:3px;overflow:hidden;margin:8px 0 4px}.sbp-fill{height:100%;border-radius:3px;background:var(--teal);transition:width .4s}.sbp-meta{display:flex;justify-content:space-between;font-size:10px;color:var(--t3)}.sb-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--bdr);font-size:12px}.sb-row:last-child{border-bottom:none}.sb-row-lbl{color:var(--t2);display:flex;align-items:center;gap:5px}.sb-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}.sb-row-val{font-weight:800;color:var(--tx)}.team-list{display:flex;flex-direction:column;gap:9px}.tm{display:flex;align-items:center;gap:10px}.tm-av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;flex-shrink:0}.tm-name{font-size:13px;font-weight:700;color:var(--tx)}.tm-role{font-size:11px;color:var(--t3);margin-top:1px}.info-rows{display:flex;flex-direction:column}.ir{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--bdr);font-size:12px}.ir:last-child{border-bottom:none}.ir-lbl{color:var(--t2)}.ir-val{font-weight:700;color:var(--tx);text-align:right;font-size:11px}
 
-  .footer-bar {
-    background: var(--surface);
-    border-top: 1px solid var(--border);
-    padding: 14px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: sticky;
-    bottom: 0;
-  }
-  .footer-note { font-size: 12px; color: var(--text-3); }
-  .footer-btns { display: flex; gap: 8px; }
+/* profile */
+.profile-layout{display:grid;grid-template-columns:220px 1fr;gap:0;min-height:calc(100vh - 94px)}.profile-nav{background:var(--sur);border-right:1px solid var(--bdr);padding:20px 0}.pn-item{padding:10px 20px;font-size:13px;font-weight:600;color:var(--t2);cursor:pointer;border-right:2px solid transparent;transition:all .15s;display:flex;align-items:center;gap:8px}.pn-item:hover{background:var(--s1);color:var(--tx)}.pn-item.active{color:var(--td);border-right-color:var(--teal);background:var(--tl);font-weight:800}.pn-sep{height:1px;background:var(--bdr);margin:8px 20px}.profile-content{padding:24px;overflow-y:auto}.pc-title{font-size:18px;font-weight:800;color:var(--tx);letter-spacing:-.3px;margin-bottom:4px}.pc-sub{font-size:13px;color:var(--t2);margin-bottom:20px}.profile-section{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--rl2);padding:18px;margin-bottom:14px;box-shadow:var(--shadow)}.ps-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.ps-title{font-size:14px;font-weight:800;color:var(--tx)}.ps-edit{font-size:12px;color:var(--teal);cursor:pointer;font-weight:800}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:3px}.field.full{grid-column:1/-1}.field-label{font-size:10px;font-weight:800;color:var(--t3);text-transform:uppercase;letter-spacing:.06em}.field-value{font-size:13px;color:var(--tx);font-weight:700}.field-empty{font-size:13px;color:var(--t3);font-style:italic}.structure-card{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}.struct-item{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--rl2);padding:13px}.struct-title{font-size:13px;font-weight:800;margin-bottom:3px}.struct-text{font-size:11px;color:var(--t2);line-height:1.45}
 
-  .btn {
-    padding: 9px 20px;
-    border-radius: var(--radius);
-    font-size: 13px;
-    font-weight: 500;
-    cursor: pointer;
-    border: none;
-    transition: opacity 0.15s, transform 0.1s;
-  }
-  .btn:active { transform: scale(0.98); }
-  .btn-primary { background: var(--teal); color: #fff; }
-  .btn-primary:hover { background: var(--teal-deep); }
-  .btn-primary:disabled { background: var(--border); color: var(--text-3); cursor: not-allowed; transform: none; }
-  .btn-secondary { background: var(--surface); color: var(--text-2); border: 1px solid var(--border-strong); }
-  .btn-secondary:hover { background: var(--surface-1); }
-  .btn-sm { padding: 6px 14px; font-size: 12px; }
-  .btn-ghost { background: transparent; color: var(--text-3); border: 1px solid var(--border); }
-  .btn-ghost:hover { background: var(--surface-1); }
-  .btn-danger-sm { background: var(--red-light); color: var(--red-dark); border: 1px solid var(--red-mid); padding: 5px 10px; font-size: 11px; border-radius: var(--radius); cursor: pointer; font-weight: 500; }
+/* services page */
+.services-page{padding:24px}.svc-context-card{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--rl2);padding:16px 18px;margin-bottom:10px;box-shadow:var(--shadow)}.scc-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px}.scc-name{font-size:14px;font-weight:800;color:var(--tx);margin-bottom:2px}.scc-ref{font-size:11px;color:var(--t3);margin-bottom:6px}.scc-desc{font-size:12px;color:var(--t2);line-height:1.55;margin-bottom:10px}.scc-docs-label{font-size:10px;font-weight:800;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}.scc-doc-list{display:flex;flex-direction:column;gap:3px}.scc-doc{font-size:12px;color:var(--t2);display:flex;align-items:center;gap:6px}.scc-doc-icon{width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;flex-shrink:0}.sdi-received{background:var(--tl);color:var(--td)}.sdi-pending{background:var(--s2);color:var(--t3);border:1px solid var(--bdr)}.sdi-auto{background:var(--pl);color:var(--pd)}.scc-action{margin-top:12px;padding-top:12px;border-top:1px solid var(--bdr);display:flex;align-items:center;justify-content:space-between}
 
-  /* ── SCREEN 1: WELCOME ── */
-  .welcome-layout { display: grid; grid-template-columns: 1fr 340px; flex: 1; }
-  .welcome-main { padding: 32px 28px; overflow-y: auto; }
-  .welcome-aside { background: var(--surface); border-left: 1px solid var(--border); padding: 28px 20px; display: flex; flex-direction: column; gap: 0; }
+/* documents */
+.doc-access-page{display:grid;grid-template-columns:1fr 276px;min-height:calc(100vh - 94px)}.dap-main{padding:22px 24px;overflow-y:auto;border-right:1px solid var(--bdr)}.dap-side{padding:18px 16px;background:var(--s1);overflow-y:auto}.page-title{margin-bottom:6px;font-size:18px;font-weight:800;color:var(--tx);letter-spacing:-.3px}.page-sub{font-size:13px;color:var(--t2);margin-bottom:16px;line-height:1.5}.smart-path{background:var(--tl);border:1px solid var(--tm);border-radius:var(--rl2);padding:13px 15px;margin-bottom:18px;display:flex;gap:12px;align-items:flex-start}.sp-icon{font-size:19px}.sp-title{font-size:13px;font-weight:800;color:var(--td);margin-bottom:2px}.sp-text{font-size:12px;color:var(--tdd);line-height:1.45}.service-doc-section{border:1px solid var(--bdr);border-radius:var(--rl2);overflow:hidden;background:var(--sur);margin-bottom:14px;box-shadow:var(--shadow)}.sds-head{padding:14px 16px;background:var(--s1);border-bottom:1px solid var(--bdr);display:flex;align-items:flex-start;justify-content:space-between;gap:14px}.sds-name{font-size:14px;font-weight:800}.sds-why{font-size:11px;color:var(--t2);margin-top:2px}.sds-body{padding:14px 16px}.priority-card{background:#fffdf8;border:1px solid var(--am);border-left:3px solid var(--amber);border-radius:var(--rl2);padding:13px 15px;margin-bottom:14px;display:flex;gap:12px;align-items:flex-start}.prio-ico{width:34px;height:34px;border-radius:10px;background:var(--al);color:var(--ad);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}.prio-body{flex:1}.prio-title{font-size:13px;font-weight:800;color:var(--tx);margin-bottom:2px}.prio-sub{font-size:12px;color:var(--t2);margin-bottom:8px}.ein-direct-card{scroll-margin-top:90px}.ein-upload-box{border:2px dashed var(--am);background:#fffaf0;border-radius:12px;padding:14px 16px;display:flex;gap:12px;align-items:center;cursor:pointer;max-width:560px;transition:all .15s}.ein-upload-box:hover{border-color:var(--amber);background:var(--al)}.ein-upload-icon{width:34px;height:34px;border-radius:10px;background:var(--sur);border:1px solid var(--am);color:var(--ad);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;flex-shrink:0}.ein-upload-title{font-size:13px;font-weight:800;color:var(--tx);margin-bottom:1px}.ein-upload-sub{font-size:11px;color:var(--t2);line-height:1.35}.ein-file-name{font-size:11px;color:var(--t3);margin-top:4px}.ein-file-name.ready{color:var(--td);font-weight:800}.source-card{border:1px solid var(--bdr);border-radius:var(--rl2);overflow:hidden;margin-bottom:10px;background:var(--sur)}.source-head{padding:12px 14px;display:flex;align-items:center;gap:12px;cursor:pointer}.source-head:hover{background:var(--s1)}.src-ico{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px}.src-main{flex:1;min-width:0}.src-title{font-size:13px;font-weight:800;color:var(--tx);margin-bottom:1px}.src-sub{font-size:11px;color:var(--t2)}.src-right{display:flex;align-items:center;gap:8px}.src-badge{font-size:10px;padding:3px 9px;border-radius:10px;font-weight:800;white-space:nowrap}.src-body{border-top:1px solid var(--bdr);padding:12px 14px}.src-body.hide{display:none}.method-row{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:10px}.method-mini{border:1px solid var(--bdr);border-radius:10px;padding:9px 9px;cursor:pointer;background:var(--sur);transition:all .15s;min-height:74px}.method-mini:hover{border-color:var(--teal);background:#fbfffd}.method-mini.selected{border:2px solid var(--teal);background:var(--tl)}.method-mini.disabled{opacity:.5;cursor:not-allowed;background:var(--s1)}.mm-title{font-size:11px;font-weight:800;margin-bottom:2px}.mm-sub{font-size:10px;color:var(--t3);line-height:1.3}.mm-tag{display:inline-block;margin-top:5px;font-size:9px;border-radius:6px;padding:1px 6px;font-weight:800}.tag-now{background:var(--tl);color:var(--td)}.tag-soon{background:var(--al);color:var(--ad)}.tag-rec{background:var(--gl);color:var(--green)}.covered-box{display:none;background:var(--tl);border:1px solid var(--tm);border-radius:var(--r);padding:10px 12px;margin:8px 0 10px}.covered-box.show{display:block}.covered-title{font-size:12px;font-weight:800;color:var(--td);margin-bottom:3px}.covered-list{font-size:11px;color:var(--tdd);line-height:1.6}.manual-needed{background:var(--s1);border:1px dashed var(--bdrs);border-radius:var(--r);padding:10px 12px;margin-top:8px}.manual-needed.hide{display:none}.manual-title{font-size:12px;font-weight:800;color:var(--tx);margin-bottom:5px}.doc-list{display:flex;flex-direction:column;gap:4px}.doc-row{font-size:12px;color:var(--t2);display:flex;gap:6px;align-items:flex-start}.doc-dot{width:16px;height:16px;border-radius:50%;background:var(--s2);border:1px solid var(--bdr);flex-shrink:0;margin-top:1px}.doc-dot.done{background:var(--tl);border-color:var(--tm);position:relative}.doc-dot.done:after{content:'✓';font-size:10px;font-weight:900;color:var(--td);position:absolute;left:3px;top:-1px}.action-panel{display:none;border:1px solid var(--bdr);border-radius:var(--r);padding:11px 12px;background:var(--sur);margin-top:8px}.action-panel.show{display:block}.panel-title{font-size:12px;font-weight:800;margin-bottom:8px}.panel-instructions{font-size:11px;color:var(--t2);line-height:1.6;margin-bottom:8px}.upload-zone{border:2px dashed var(--bdrs);border-radius:var(--r);padding:14px;text-align:center;cursor:pointer;transition:all .15s;font-size:12px;color:var(--t2)}.upload-zone:hover{border-color:var(--teal);background:var(--tl)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.form-input{width:100%;padding:8px 10px;border:1px solid var(--bdr);border-radius:var(--r);font-size:12px}.email-line{display:flex;align-items:center;gap:8px;background:var(--s1);border:1px solid var(--bdr);border-radius:var(--r);padding:8px 10px;margin-bottom:8px}.email-value{font-family:monospace;font-size:12px;font-weight:800;color:var(--td);flex:1}
 
-  .welcome-banner {
-    background: var(--teal-light);
-    border: 1px solid var(--teal-mid);
-    border-radius: var(--radius-lg);
-    padding: 20px 22px;
-    margin-bottom: 28px;
-  }
-  .welcome-banner h1 { font-size: 20px; font-weight: 600; color: var(--teal-dark); margin-bottom: 6px; letter-spacing: -0.3px; }
-  .welcome-banner p { font-size: 13px; color: var(--teal-deep); line-height: 1.6; }
+.account-inventory{border:1px solid var(--bdr);border-radius:var(--r);background:var(--s1);padding:10px 12px;margin:10px 0 12px}
+.inventory-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:9px}.inventory-title{font-size:12px;font-weight:800;color:var(--tx)}.inventory-sub{font-size:11px;color:var(--t2);line-height:1.45;margin-top:2px}.inventory-summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.summary-pill{font-size:10px;font-weight:800;border-radius:12px;padding:3px 9px;background:var(--sur);border:1px solid var(--bdr);color:var(--t2)}
+.account-row{background:var(--sur);border:1px solid var(--bdr);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;margin-bottom:7px}.account-row.covered{background:#fbfffd;border-color:var(--tm)}.acct-ico{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}.acct-title{font-size:12px;font-weight:800;color:var(--tx);margin-bottom:1px}.acct-meta{font-size:11px;color:var(--t2);line-height:1.45}.acct-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}.acct-right{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}.btn-xs{font-size:11px;padding:5px 9px;border-radius:7px}.acct-status{min-width:72px;justify-content:center}.acct-detail-list{display:flex;flex-direction:column;gap:3px;margin-top:6px}.acct-detail{font-size:11px;color:var(--t2);display:flex;gap:6px;align-items:center}.acct-detail:before{content:'';width:6px;height:6px;border-radius:50%;background:var(--bdrs);flex-shrink:0}.account-row.covered .acct-detail:before{background:var(--teal)}
+.manual-account-list{display:flex;flex-direction:column;gap:6px}.manual-acct-row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--sur);border:1px solid var(--bdr);border-radius:8px;padding:8px 10px}.manual-acct-row.hide{display:none}.manual-acct-name{font-size:12px;font-weight:700;color:var(--tx)}.manual-acct-sub{font-size:11px;color:var(--t3)}.manual-acct-row.uploaded{background:var(--tl);border-color:var(--tm)}.manual-acct-row.uploaded .manual-acct-sub{color:var(--tdd);font-weight:700}
+@media(max-width:900px){.account-row{grid-template-columns:34px 1fr}.acct-right{grid-column:1/-1;justify-content:flex-start}.inventory-head{flex-direction:column}.manual-acct-row{align-items:flex-start;flex-direction:column}}
 
-  .section-label {
-    font-size: 10px;
-    font-weight: 700;
-    color: var(--text-3);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 10px;
-  }
 
-  .checklist { display: flex; flex-direction: column; gap: 8px; margin-bottom: 28px; }
-  .cl-item {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 14px 16px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    cursor: pointer;
-    transition: border-color 0.15s;
-  }
-  .cl-item:hover { border-color: var(--border-strong); }
-  .cl-item.done { border-color: var(--teal-mid); }
-  .cl-item.active { border: 1.5px solid var(--teal); }
+/* messages */
+.msg-list{display:flex;flex-direction:column;gap:10px}.msg-card{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--rl2);padding:14px 16px;box-shadow:var(--shadow)}.msg-title{font-size:13px;font-weight:800;margin-bottom:3px}.msg-meta{font-size:11px;color:var(--t3);margin-bottom:8px}.msg-body{font-size:12px;color:var(--t2);line-height:1.55}.compose-box{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--rl2);padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
 
-  .cl-icon {
-    width: 36px; height: 36px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 16px; flex-shrink: 0;
-  }
-  .ci-done { background: var(--teal-light); color: var(--teal-deep); }
-  .ci-active { background: var(--teal); color: #fff; }
-  .ci-todo { background: var(--surface-1); color: var(--text-3); border: 1.5px dashed var(--border-strong); }
+/* modal / footer */
+.toast{position:fixed;bottom:68px;left:50%;transform:translateX(-50%);background:var(--td);color:#fff;padding:9px 20px;border-radius:24px;font-size:13px;font-weight:700;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap;z-index:999}.toast.on{opacity:1}.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.28);z-index:600;align-items:center;justify-content:center}.modal-bg.show{display:flex}.modal{background:var(--sur);border-radius:var(--rl2);width:min(560px,92vw);box-shadow:0 20px 50px rgba(0,0,0,.18);overflow:hidden}.modal-head{padding:16px 18px;border-bottom:1px solid var(--bdr);display:flex;justify-content:space-between;align-items:center}.modal-title{font-size:15px;font-weight:800}.modal-body{padding:16px 18px}.modal-foot{padding:12px 18px;border-top:1px solid var(--bdr);display:flex;justify-content:flex-end;gap:8px}.footer{background:var(--sur);border-top:1px solid var(--bdr);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;bottom:0;z-index:200}.fn{font-size:12px;color:var(--t3)}
 
-  .cl-body { flex: 1; }
-  .cl-title { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 2px; }
-  .cl-sub { font-size: 12px; color: var(--text-2); }
 
-  .cl-badge {
-    font-size: 11px; padding: 3px 10px;
-    border-radius: 20px; font-weight: 600; flex-shrink: 0;
-  }
-  .cb-done { background: var(--teal-light); color: var(--teal-dark); }
-  .cb-active { background: var(--teal); color: #fff; }
-  .cb-todo { background: var(--surface-1); color: var(--text-3); border: 1px solid var(--border); }
+/* v13 user-friendly additions */
+.guided-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:0 0 18px}
+.ga-card{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--rl2);padding:13px 14px;box-shadow:var(--shadow);display:flex;gap:11px;align-items:flex-start}
+.ga-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--tl);color:var(--td);font-size:12px;font-weight:900;flex-shrink:0}
+.ga-title{font-size:13px;font-weight:900;color:var(--tx);margin-bottom:2px}.ga-text{font-size:11px;color:var(--t2);line-height:1.45;margin-bottom:9px}.ga-actions{display:flex;gap:6px;flex-wrap:wrap}
+.choice-band{background:#fffdf8;border:1px solid var(--am);border-radius:var(--r);padding:10px 12px;margin:0 0 10px;display:flex;gap:10px;align-items:flex-start}.cb-icon{font-size:17px;flex-shrink:0}.cb-title{font-size:12px;font-weight:900;color:var(--ad);margin-bottom:2px}.cb-text{font-size:11px;color:var(--t2);line-height:1.5}
+.inventory-help{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.helper-note{display:flex;gap:9px;align-items:flex-start;background:var(--tl);border:1px solid var(--tm);border-radius:var(--r);padding:9px 10px;margin:10px 0}.helper-note .hn-icon{font-size:16px}.hn-title{font-size:12px;font-weight:900;color:var(--td);margin-bottom:1px}.hn-text{font-size:11px;color:var(--tdd);line-height:1.45}
+.account-next{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 8px}.account-next .next-chip{background:var(--sur);border:1px solid var(--bdr);border-radius:999px;padding:5px 10px;font-size:11px;color:var(--t2);font-weight:700}.next-chip.best{border-color:var(--tm);background:var(--tl);color:var(--td)}
+.easy-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:var(--sur);border:1px solid var(--bdr);border-radius:var(--r);padding:10px 12px;margin:8px 0}.easy-title{font-size:12px;font-weight:900;color:var(--tx)}.easy-sub{font-size:11px;color:var(--t2);margin-top:1px}.easy-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:980px){.guided-actions{grid-template-columns:1fr}.easy-row{grid-template-columns:1fr}.easy-actions{justify-content:flex-start}}
 
-  .team-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 16px;
-  }
-  .team-card h3 { font-size: 12px; color: var(--text-2); font-weight: 600; margin-bottom: 14px; }
-  .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .team-member { display: flex; align-items: center; gap: 10px; }
-  .tm-avatar {
-    width: 38px; height: 38px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 600; font-size: 12px; flex-shrink: 0;
-  }
-  .tm-info { font-size: 12px; }
-  .tm-name { font-weight: 500; color: var(--text); }
-  .tm-role { color: var(--text-3); margin-top: 1px; font-size: 11px; }
-
-  .aside-progress { margin-bottom: 24px; }
-  .prog-title { font-size: 12px; font-weight: 600; color: var(--text-2); margin-bottom: 12px; }
-  .prog-bar-wrap { height: 6px; background: var(--border); border-radius: 3px; margin-bottom: 5px; overflow: hidden; }
-  .prog-bar-fill { height: 100%; border-radius: 3px; background: var(--teal); transition: width 0.4s; }
-  .prog-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-3); }
-
-  .aside-block { margin-bottom: 20px; }
-  .aside-block-label { font-size: 10px; font-weight: 700; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 10px; }
-
-  .info-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
-  .info-row:last-child { border-bottom: none; }
-  .info-label { color: var(--text-2); }
-  .info-val { font-weight: 500; color: var(--text); }
-  .info-badge { font-size: 10px; padding: 2px 8px; border-radius: 10px; font-weight: 600; }
-  .ib-green { background: var(--teal-light); color: var(--teal-dark); }
-  .ib-amber { background: var(--amber-light); color: var(--amber-dark); }
-
-  /* ── SCREEN 2: SERVICE SELECTION ── */
-  .svc-layout { display: grid; grid-template-columns: 1fr 268px; flex: 1; }
-  .svc-main { padding: 22px 22px; overflow-y: auto; }
-  .svc-sidebar { border-left: 1px solid var(--border); background: var(--surface-1); padding: 18px 14px; overflow-y: auto; }
-
-  .pg-head { margin-bottom: 18px; }
-  .pg-title { font-size: 18px; font-weight: 600; color: var(--text); letter-spacing: -0.3px; margin-bottom: 4px; }
-  .pg-sub { font-size: 13px; color: var(--text-2); line-height: 1.5; }
-
-  .entity-row {
-    display: flex; align-items: center; gap: 10px;
-    padding: 10px 14px; background: var(--surface);
-    border: 1px solid var(--border); border-radius: var(--radius);
-    margin-bottom: 18px;
-  }
-  .entity-label { font-size: 13px; color: var(--text-2); white-space: nowrap; font-weight: 500; }
-  .entity-row select {
-    flex: 1; font-size: 13px; background: var(--surface);
-    border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 6px 10px; color: var(--text); outline: none;
-  }
-  .entity-row select:focus { border-color: var(--teal); }
-
-  .svc-family { margin-bottom: 18px; }
-  .fam-label {
-    font-size: 10px; font-weight: 700; color: var(--text-3);
-    text-transform: uppercase; letter-spacing: 0.08em;
-    padding-bottom: 8px; border-bottom: 1px solid var(--border); margin-bottom: 10px;
-  }
-  .svc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-
-  .svc-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 12px 14px;
-    cursor: pointer;
-    transition: border-color 0.12s, background 0.12s;
-    user-select: none;
-  }
-  .svc-card:hover { border-color: var(--border-strong); }
-  .svc-card.selected { border: 2px solid var(--teal); background: var(--teal-light); }
-  .svc-card.selected .sc-name { color: var(--teal-dark); }
-  .svc-card.selected .sc-tag { background: var(--teal-mid); color: var(--teal-dark); }
-  .svc-card.selected .sc-chk { background: var(--teal); border-color: var(--teal); color: #fff; }
-  .svc-card.irs-sel { border: 2px solid var(--red); background: var(--red-light); }
-  .svc-card.irs-sel .sc-name { color: var(--red-dark); }
-  .svc-card.irs-sel .sc-tag { background: var(--red-mid); color: var(--red-dark); }
-  .svc-card.irs-sel .sc-chk { background: var(--red); border-color: var(--red); color: #fff; }
-
-  .sc-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 5px; gap: 6px; }
-  .sc-name { font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.3; }
-  .sc-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
-  .sc-tag { font-size: 10px; padding: 2px 7px; border-radius: 10px; font-weight: 600; background: var(--surface-1); color: var(--text-3); white-space: nowrap; }
-  .sc-chk { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--border-strong); display: flex; align-items: center; justify-content: center; font-size: 9px; flex-shrink: 0; }
-  .sc-sub { font-size: 11px; color: var(--text-2); line-height: 1.4; }
-
-  .sb-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-  .sb-title { font-size: 12px; font-weight: 700; color: var(--text-2); }
-  .doc-count-pill { font-size: 11px; padding: 3px 10px; border-radius: 12px; background: var(--teal); color: #fff; font-weight: 700; }
-
-  .always-box {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 10px 12px; margin-bottom: 14px;
-  }
-  .always-lbl { font-size: 10px; font-weight: 700; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
-  .always-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 6px; }
-  .always-item { font-size: 11px; color: var(--text-2); padding: 2px 0; display: flex; align-items: center; gap: 4px; }
-  .always-item::before { content: '·'; color: var(--text-3); flex-shrink: 0; }
-
-  .entity-alert {
-    background: var(--purple-light); border: 1px solid var(--purple-mid);
-    border-radius: var(--radius); padding: 8px 10px; margin-bottom: 12px;
-    font-size: 11px; color: var(--purple-dark); line-height: 1.5; display: none;
-  }
-
-  .doc-section { margin-bottom: 14px; }
-  .doc-section-header {
-    display: flex; align-items: center; justify-content: space-between;
-    font-size: 10px; font-weight: 700; color: var(--text-3);
-    text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px;
-  }
-  .ds-count { font-size: 10px; padding: 1px 7px; border-radius: 10px; font-weight: 700; text-transform: none; letter-spacing: 0; }
-  .dsc-bk { background: var(--teal-light); color: var(--teal-dark); }
-  .dsc-tax { background: var(--blue-light); color: var(--blue-dark); }
-  .dsc-irs { background: var(--red-light); color: var(--red-dark); }
-  .dsc-adv { background: var(--amber-light); color: var(--amber-dark); }
-  .dsc-pay { background: var(--purple-light); color: var(--purple-dark); }
-
-  .doc-item {
-    display: flex; align-items: flex-start; gap: 6px;
-    padding: 4px 0; border-bottom: 1px dashed var(--border);
-    font-size: 11px; color: var(--text-2); line-height: 1.4;
-  }
-  .doc-item:last-child { border-bottom: none; }
-  .doc-item::before { content: '—'; color: var(--border-strong); flex-shrink: 0; margin-top: 1px; }
-
-  .sb-empty { text-align: center; padding: 30px 12px; color: var(--text-3); }
-  .sb-empty-icon { font-size: 28px; margin-bottom: 8px; }
-  .sb-empty p { font-size: 12px; line-height: 1.5; }
-
-  /* ── SCREEN 3: DOCUMENTS ── */
-  .doc-layout { display: grid; grid-template-columns: 1fr 256px; flex: 1; }
-  .doc-main { padding: 20px 22px; overflow-y: auto; }
-  .doc-sidebar { border-left: 1px solid var(--border); background: var(--surface-1); padding: 18px 14px; overflow-y: auto; }
-
-  .drop-zone {
-    border: 2px dashed var(--border-strong);
-    border-radius: var(--radius-lg); padding: 20px;
-    text-align: center; cursor: pointer; margin-bottom: 18px;
-    transition: border-color 0.15s, background 0.15s;
-    background: var(--surface);
-  }
-  .drop-zone:hover, .drop-zone.dragging { border-color: var(--teal); background: var(--teal-light); }
-  .dz-icon { font-size: 26px; color: var(--text-3); margin-bottom: 6px; }
-  .drop-zone:hover .dz-icon, .drop-zone.dragging .dz-icon { color: var(--teal); }
-  .dz-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
-  .dz-sub { font-size: 11px; color: var(--text-3); }
-
-  .filter-bar { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
-  .filter-btn {
-    font-size: 11px; padding: 5px 13px; border-radius: 20px;
-    border: 1px solid var(--border); background: var(--surface);
-    color: var(--text-2); cursor: pointer; font-weight: 500; transition: all 0.12s;
-  }
-  .filter-btn:hover { border-color: var(--border-strong); }
-  .filter-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
-
-  .doc-group { margin-bottom: 4px; }
-  .doc-group-hdr {
-    display: flex; align-items: center; justify-content: space-between;
-    font-size: 10px; font-weight: 700; color: var(--text-3);
-    text-transform: uppercase; letter-spacing: 0.07em;
-    padding: 8px 0 6px; border-bottom: 1px solid var(--border); margin-bottom: 2px;
-  }
-  .dg-progress { font-size: 10px; color: var(--text-3); font-weight: 400; text-transform: none; letter-spacing: 0; }
-
-  .doc-row {
-    display: flex; align-items: center; gap: 10px;
-    padding: 11px 0; border-bottom: 1px solid var(--border); transition: background 0.1s;
-  }
-  .doc-row:last-child { border-bottom: none; }
-  .doc-row.is-hidden { display: none; }
-
-  .doc-status-icon {
-    width: 32px; height: 32px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 14px; flex-shrink: 0; cursor: pointer; transition: transform 0.1s;
-  }
-  .doc-status-icon:hover { transform: scale(1.1); }
-  .dsi-pending { background: var(--surface-1); border: 2px dashed var(--border-strong); color: var(--text-3); }
-  .dsi-done { background: var(--teal-light); color: var(--teal-deep); border: 2px solid var(--teal-mid); }
-  .dsi-skipped { background: var(--surface-1); color: var(--border-strong); border: 2px solid var(--border); opacity: 0.6; }
-
-  .doc-info { flex: 1; min-width: 0; }
-  .doc-name { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .doc-name.done { color: var(--teal-deep); }
-  .doc-name.skipped { color: var(--text-3); text-decoration: line-through; }
-  .doc-hint { font-size: 11px; color: var(--text-3); line-height: 1.4; }
-  .doc-hint.uploaded { color: var(--teal-deep); }
-
-  .doc-tag { font-size: 10px; padding: 2px 8px; border-radius: 10px; font-weight: 600; flex-shrink: 0; white-space: nowrap; }
-  .dt-bk { background: var(--teal-light); color: var(--teal-dark); }
-  .dt-tax { background: var(--blue-light); color: var(--blue-dark); }
-  .dt-irs { background: var(--red-light); color: var(--red-dark); }
-  .dt-pay { background: var(--purple-light); color: var(--purple-dark); }
-  .dt-adv { background: var(--amber-light); color: var(--amber-dark); }
-
-  .doc-actions { display: flex; gap: 6px; flex-shrink: 0; }
-  .btn-upload-sm {
-    font-size: 11px; padding: 5px 12px; border-radius: var(--radius);
-    background: var(--teal); color: #fff; border: none; cursor: pointer; font-weight: 600;
-    display: flex; align-items: center; gap: 4px; white-space: nowrap; transition: background 0.12s;
-  }
-  .btn-upload-sm:hover { background: var(--teal-deep); }
-  .btn-view-sm { font-size: 11px; padding: 5px 12px; border-radius: var(--radius); background: var(--teal-light); color: var(--teal-deep); border: 1px solid var(--teal-mid); cursor: pointer; font-weight: 500; }
-  .btn-skip-sm { font-size: 11px; padding: 5px 10px; border-radius: var(--radius); background: var(--surface-1); color: var(--text-3); border: 1px solid var(--border); cursor: pointer; }
-  .btn-undo-sm { font-size: 11px; padding: 5px 10px; border-radius: var(--radius); background: var(--surface-1); color: var(--text-3); border: 1px solid var(--border); cursor: pointer; }
-
-  /* doc sidebar */
-  .prog-big { text-align: center; margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
-  .prog-big-num { font-size: 30px; font-weight: 700; color: var(--text); line-height: 1; margin-bottom: 3px; }
-  .prog-big-lbl { font-size: 11px; color: var(--text-3); margin-bottom: 10px; }
-  .prog-big-bar { height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
-  .prog-big-fill { height: 100%; border-radius: 4px; background: var(--teal); transition: width 0.4s; }
-
-  .svc-stat { display: flex; align-items: center; justify-content: space-between; padding: 5px 0; font-size: 12px; border-bottom: 1px solid var(--border); }
-  .svc-stat:last-child { border-bottom: none; }
-  .svc-stat-label { display: flex; align-items: center; gap: 6px; color: var(--text-2); }
-  .stat-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
-  .sd-green { background: var(--teal); }
-  .sd-amber { background: var(--amber); }
-  .sd-gray { background: var(--border-strong); }
-  .svc-stat-val { font-weight: 600; color: var(--text); }
-
-  .irs-alert {
-    background: var(--red-light); border: 1px solid var(--red-mid);
-    border-radius: var(--radius); padding: 10px 12px; margin-top: 14px;
-    font-size: 11px; color: var(--red-dark); line-height: 1.5; display: none;
-  }
-  .irs-alert strong { font-weight: 700; display: block; margin-bottom: 3px; }
-
-  .skip-block { margin-top: 16px; border-top: 1px solid var(--border); padding-top: 14px; display: none; }
-  .skip-block-label { font-size: 10px; font-weight: 700; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
-  .skip-item { font-size: 11px; color: var(--text-3); padding: 3px 0; border-bottom: 1px dashed var(--border); display: flex; align-items: center; gap: 5px; }
-  .skip-item:last-child { border-bottom: none; }
-  .skip-item::before { content: '—'; color: var(--border-strong); }
-
-  .what-next { margin-top: 16px; border-top: 1px solid var(--border); padding-top: 14px; }
-  .wn-label { font-size: 10px; font-weight: 700; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
-  .wn-text { font-size: 11px; color: var(--text-2); line-height: 1.7; }
-
-  /* ── SCREEN 4: BANK CONNECT ── */
-  .bank-layout { flex: 1; display: flex; align-items: flex-start; justify-content: center; padding: 32px 20px; overflow-y: auto; }
-  .bank-inner { width: 100%; max-width: 620px; }
-  .bank-hero { text-align: center; margin-bottom: 28px; }
-  .bank-hero-icon { width: 56px; height: 56px; border-radius: 16px; background: var(--teal-light); color: var(--teal); display: flex; align-items: center; justify-content: center; font-size: 26px; margin: 0 auto 14px; }
-  .bank-hero h2 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.4px; margin-bottom: 8px; }
-  .bank-hero p { font-size: 13px; color: var(--text-2); line-height: 1.6; max-width: 400px; margin: 0 auto; }
-
-  .bank-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
-  .bank-option {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius-lg); padding: 16px 18px;
-    display: flex; align-items: center; gap: 14px; cursor: pointer;
-    transition: border-color 0.15s; position: relative;
-  }
-  .bank-option:hover { border-color: var(--border-strong); }
-  .bank-option.selected { border: 2px solid var(--teal); }
-  .bank-option.connected { border: 2px solid var(--teal); background: var(--teal-light); }
-
-  .bo-icon {
-    width: 42px; height: 42px; border-radius: 10px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 20px; flex-shrink: 0; font-weight: 700;
-  }
-  .bo-body { flex: 1; }
-  .bo-name { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
-  .bo-sub { font-size: 12px; color: var(--text-2); }
-  .bo-status { font-size: 11px; padding: 3px 10px; border-radius: 12px; font-weight: 600; flex-shrink: 0; }
-  .bos-connected { background: var(--teal-light); color: var(--teal-dark); }
-  .bos-pending { background: var(--surface-1); color: var(--text-3); border: 1px solid var(--border); }
-  .bos-connect { background: var(--teal); color: #fff; cursor: pointer; border: none; border-radius: 12px; padding: 3px 10px; font-size: 11px; font-weight: 600; }
-  .bos-connect:hover { background: var(--teal-deep); }
-
-  .security-note {
-    background: var(--surface-1); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 14px 16px; margin-bottom: 20px;
-  }
-  .sn-top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
-  .sn-icon { font-size: 16px; color: var(--teal); }
-  .sn-title { font-size: 13px; font-weight: 600; color: var(--text); }
-  .sn-body { font-size: 12px; color: var(--text-2); line-height: 1.6; }
-
-  .skip-bank-row { text-align: center; }
-  .skip-bank-btn { background: none; border: none; color: var(--text-3); font-size: 13px; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
-  .skip-bank-btn:hover { color: var(--text-2); }
-
-  /* ── TOAST ── */
-  .toast {
-    position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%);
-    background: var(--teal-dark); color: #fff; padding: 9px 20px;
-    border-radius: 24px; font-size: 13px; font-weight: 500;
-    opacity: 0; transition: opacity 0.25s; pointer-events: none;
-    white-space: nowrap; z-index: 1000;
-  }
-  .toast.visible { opacity: 1; }
-
-  /* scrollbar */
-  ::-webkit-scrollbar { width: 5px; }
-  ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
+@media(max-width:860px){.page-layout,.doc-access-page,.profile-layout{grid-template-columns:1fr}.sidebar,.dap-side,.profile-nav{display:none}.start-grid,.structure-card,.more-grid{grid-template-columns:1fr}.method-row{grid-template-columns:1fr 1fr}.top-nav{display:none}.main,.dap-main,.services-page,.profile-content{padding:16px}.entity-bar{top:52px}}
 </style>
 </head>
 <body>
-
-<!-- TOAST -->
 <div class="toast" id="toast"></div>
 
-<!-- ═══════════════════════════════
-     SCREEN 1 — WELCOME / OVERVIEW
-═══════════════════════════════ -->
-<div class="shell screen active" id="screen-1">
-  <div class="topbar">
-    <div class="logo">BFG <em>Tax</em></div>
-    <div class="steps">
-      <span class="step-pill step-active">1 · Welcome</span>
-      <span class="step-sep">›</span>
-      <span class="step-pill step-todo">2 · Services</span>
-      <span class="step-sep">›</span>
-      <span class="step-pill step-todo">3 · Documents</span>
-      <span class="step-sep">›</span>
-      <span class="step-pill step-todo">4 · Bank connect</span>
-    </div>
-    <div class="topbar-right">
-      <div class="avatar">JM</div>
-      <span>James Miller</span>
-    </div>
-  </div>
-
-  <div class="welcome-layout" style="flex:1;overflow:hidden">
-    <div class="welcome-main">
-      <div class="welcome-banner">
-        <h1>Welcome to BFG Tax, James</h1>
-        <p>Your agreement is signed and your account is ready. Complete the four setup steps below to get your engagement started. Your client finance manager Nandini will schedule your onboarding call once you're done.</p>
-      </div>
-
-      <div class="section-label" style="margin-bottom:10px">Your setup checklist</div>
-      <div class="checklist">
-        <div class="cl-item done">
-          <div class="cl-icon ci-done">✓</div>
-          <div class="cl-body">
-            <div class="cl-title">Agreement signed</div>
-            <div class="cl-sub">Service agreement confirmed · June 12, 2026</div>
-          </div>
-          <span class="cl-badge cb-done">Done</span>
-        </div>
-        <div class="cl-item active" onclick="goTo(2)" style="cursor:pointer">
-          <div class="cl-icon ci-active">⊙</div>
-          <div class="cl-body">
-            <div class="cl-title">Select your services</div>
-            <div class="cl-sub">Choose which BFG services apply to you</div>
-          </div>
-          <span class="cl-badge cb-active">Start →</span>
-        </div>
-        <div class="cl-item" onclick="goTo(3)" style="cursor:pointer">
-          <div class="cl-icon ci-todo">⊡</div>
-          <div class="cl-body">
-            <div class="cl-title">Upload your documents</div>
-            <div class="cl-sub">Your personalised checklist — upload what you have</div>
-          </div>
-          <span class="cl-badge cb-todo">Pending</span>
-        </div>
-        <div class="cl-item" onclick="goTo(4)" style="cursor:pointer">
-          <div class="cl-icon ci-todo">⊡</div>
-          <div class="cl-body">
-            <div class="cl-title">Connect bank accounts</div>
-            <div class="cl-sub">Secure read-only connection via Plaid — no recurring uploads</div>
-          </div>
-          <span class="cl-badge cb-todo">Pending</span>
-        </div>
-      </div>
-
-      <div class="team-card">
-        <h3>Your BFG team</h3>
-        <div class="team-grid">
-          <div class="team-member">
-            <div class="tm-avatar" style="background:#E6F1FB;color:#0C447C">GV</div>
-            <div class="tm-info"><div class="tm-name">George Varghese</div><div class="tm-role">CPA advisor</div></div>
-          </div>
-          <div class="team-member">
-            <div class="tm-avatar" style="background:#EEEDFE;color:#3C3489">NP</div>
-            <div class="tm-info"><div class="tm-name">Nandini P.</div><div class="tm-role">Client finance manager</div></div>
-          </div>
-          <div class="team-member">
-            <div class="tm-avatar" style="background:#FAEEDA;color:#633806">ES</div>
-            <div class="tm-info"><div class="tm-name">Esteban S.</div><div class="tm-role">Account manager</div></div>
-          </div>
-          <div class="team-member">
-            <div class="tm-avatar" style="background:#E1F5EE;color:#085041">DT</div>
-            <div class="tm-info"><div class="tm-name">Delivery team</div><div class="tm-role">India operations</div></div>
-          </div>
-        </div>
+<div class="modal-bg" id="entityModal">
+  <div class="modal">
+    <div class="modal-head"><div class="modal-title">Add another entity</div><button class="btn btn-line" onclick="closeModal()">Close</button></div>
+    <div class="modal-body">
+      <div class="soft-note" style="margin-bottom:14px">Personal information stays the same. For each new entity, BFG collects only entity-specific details, stakeholders, EIN / SS4 letter, and the services needed for that entity.</div>
+      <div class="doc-list">
+        <div class="doc-row"><span class="doc-dot"></span><span>Step 1: Add business profile and entity address.</span></div>
+        <div class="doc-row"><span class="doc-dot"></span><span>Step 2: Add stakeholders / shareholders for this entity.</span></div>
+        <div class="doc-row"><span class="doc-dot"></span><span>Step 3: Upload EIN / SS4 letter.</span></div>
+        <div class="doc-row"><span class="doc-dot"></span><span>Step 4: Choose services for this entity and sign engagement.</span></div>
       </div>
     </div>
-
-    <div class="welcome-aside">
-      <div class="aside-progress">
-        <div class="prog-title">Onboarding progress</div>
-        <div class="prog-bar-wrap"><div class="prog-bar-fill" style="width:25%"></div></div>
-        <div class="prog-meta"><span>1 of 4 steps done</span><span>25%</span></div>
-      </div>
-
-      <div class="aside-block">
-        <div class="aside-block-label">Engagement details</div>
-        <div class="info-row"><span class="info-label">Client since</span><span class="info-val">June 12, 2026</span></div>
-        <div class="info-row"><span class="info-label">Client finance manager</span><span class="info-val">Nandini P.</span></div>
-        <div class="info-row"><span class="info-label">CPA advisor</span><span class="info-val">George Varghese</span></div>
-        <div class="info-row"><span class="info-label">Portal access</span><span class="info-val"><span class="info-badge ib-green">Active</span></span></div>
-        <div class="info-row"><span class="info-label">Onboarding call</span><span class="info-val"><span class="info-badge ib-amber">To schedule</span></span></div>
-      </div>
-
-      <div class="aside-block">
-        <div class="aside-block-label">Next steps</div>
-        <div style="font-size:12px;color:var(--text-2);line-height:1.7">
-          Start by selecting your services — this builds your personalised document checklist. Upload what you have, then connect your bank accounts for automatic monthly data. Your team takes it from there.
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="footer-bar">
-    <div class="footer-note">Onboarding takes about 10 minutes</div>
-    <div class="footer-btns">
-      <button class="btn btn-primary" onclick="goTo(2)">Start setup →</button>
-    </div>
+    <div class="modal-foot"><button class="btn btn-soft" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="toast('New entity setup flow opened')">Start entity setup</button></div>
   </div>
 </div>
 
-<!-- ═══════════════════════════════
-     SCREEN 2 — SERVICE SELECTION
-═══════════════════════════════ -->
-<div class="shell screen" id="screen-2">
-  <div class="topbar">
-    <div class="logo">BFG <em>Tax</em></div>
-    <div class="steps">
-      <span class="step-pill step-done">1 · Welcome</span>
-      <span class="step-sep">›</span>
-      <span class="step-pill step-active">2 · Services</span>
-      <span class="step-sep">›</span>
-      <span class="step-pill step-todo">3 · Documents</span>
-      <span class="step-sep">›</span>
-      <span class="step-pill step-todo">4 · Bank connect</span>
-    </div>
-    <div class="topbar-right">
-      <div class="avatar">JM</div>
-      <span>James Miller</span>
-    </div>
+<div class="topbar">
+  <div class="logo">BFG <em>Tax</em></div>
+  <div class="top-nav">
+    <button class="tn active" id="nav-overview" onclick="showPage('overview')">Overview</button>
+    <button class="tn" id="nav-documents" onclick="showPage('documents')">Documents</button>
+    <button class="tn" id="nav-profile" onclick="showPage('profile')">My information</button>
+    <button class="tn" id="nav-services" onclick="showPage('services')">My services</button>
+    <button class="tn" id="nav-messages" onclick="showPage('messages')">Messages</button>
   </div>
-
-  <div class="svc-layout" style="flex:1;overflow:hidden">
-    <div class="svc-main">
-      <div class="pg-head">
-        <div class="pg-title">Select your services</div>
-        <div class="pg-sub">Choose everything BFG will handle for you. Your document checklist builds automatically as you select.</div>
-      </div>
-
-      <div class="entity-row">
-        <span class="entity-label">Entity type</span>
-        <select id="entitySel" onchange="svcRefresh()">
-          <option value="">— select entity type —</option>
-          <option value="sole">Sole proprietor</option>
-          <option value="llc1">LLC (single member)</option>
-          <option value="llcm">LLC (multi-member / partnership)</option>
-          <option value="scorp">S-Corporation</option>
-          <option value="ccorp">C-Corporation</option>
-          <option value="nonprofit">Non-profit organisation</option>
-          <option value="individual">Individual (no business)</option>
-        </select>
-      </div>
-
-      <div class="svc-family">
-        <div class="fam-label">Accounting and bookkeeping</div>
-        <div class="svc-grid">
-          <div class="svc-card" id="svc-bk" onclick="svcToggle('bk')">
-            <div class="sc-top"><div class="sc-name">Bookkeeping</div><div class="sc-right"><span class="sc-tag">Monthly</span><div class="sc-chk"></div></div></div>
-            <div class="sc-sub">Monthly reconciliation and financial statements</div>
-          </div>
-          <div class="svc-card" id="svc-pay" onclick="svcToggle('pay')">
-            <div class="sc-top"><div class="sc-name">Payroll</div><div class="sc-right"><span class="sc-tag">Recurring</span><div class="sc-chk"></div></div></div>
-            <div class="sc-sub">Employee payroll processing and tax compliance</div>
-          </div>
-          <div class="svc-card" id="svc-ap" onclick="svcToggle('ap')">
-            <div class="sc-top"><div class="sc-name">Accounts payable</div><div class="sc-right"><span class="sc-tag">Ongoing</span><div class="sc-chk"></div></div></div>
-            <div class="sc-sub">Vendor invoice management and bill payment</div>
-          </div>
-          <div class="svc-card" id="svc-cfo" onclick="svcToggle('cfo')">
-            <div class="sc-top"><div class="sc-name">Part-time CFO</div><div class="sc-right"><span class="sc-tag">Advisory</span><div class="sc-chk"></div></div></div>
-            <div class="sc-sub">Strategic financial oversight and monthly reporting</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="svc-family">
-        <div class="fam-label">Tax services</div>
-        <div class="svc-grid">
-          <div class="svc-card" id="svc-btax" onclick="svcToggle('btax')">
-            <div class="sc-top"><div class="sc-name">Business tax preparation</div><div class="sc-right"><span class="sc-tag">Annual</span><div class="sc-chk"></div></div></div>
-            <div class="sc-sub">Federal and state business returns</div>
-          </div>
-          <div class="svc-card" id="svc-itax" onclick="svcToggle('itax')">
-            <div class="sc-top"><div class="sc-name">Individual tax preparation</div><div class="sc-right"><span class="sc-tag">Annual</span><div class="sc-chk"></div></div></div>
-            <div class="sc-sub">Personal federal and state returns</div>
-          </div>
-          <div class="svc-card" id="svc-tplan" onclick="svcToggle('tplan')">
-            <div class="sc-top"><div class="sc-name">Tax planning</div><div class="sc-right"><span class="sc-tag">Year-round</span><div class="sc-chk"></div></div></div>
-            <div class="sc-sub">Proactive strategy to reduce tax liability</div>
-          </div>
-          <div class="svc-card" id="svc-stax" onclick="svcToggle('stax')">
-            <div class="sc-top"><div class="sc-name">Sales tax</div><div class="sc-right"><span class="sc-tag">Recurring</span><div class="sc-chk"></div></div></div>
-            <div class="sc-sub">Multi-state sales tax filings</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="svc-family">
-        <div class="fam-label">IRS problem resolution</div>
-        <div class="svc-grid">
-          <div class="svc-card" id="svc-audit" onclick="svcToggle('audit','irs')">
-            <div class="sc-top"><div class="sc-name">IRS audit representation</div><div class="sc-right"><span class="sc-tag">Urgent</span><div class="sc-chk"></div></div></div>
-            <div class="sc-sub">We deal with the IRS on your behalf</div>
-          </div>
-          <div class="svc-card" id="svc-back" onclick="svcToggle('back','irs')">
-            <div class="sc-top"><div class="sc-name">Back taxes / non-filed</div><div class="sc-right"><span class="sc-tag">Urgent</span><div class="sc-chk"></div></div></div>
-            <div class="sc-sub">Catch up on past-due returns</div>
-          </div>
-          <div class="svc-card" id="svc-oic" onclick="svcToggle('oic','irs')">
-            <div class="sc-top"><div class="sc-name">Offer in compromise</div><div class="sc-right"><span class="sc-tag">Urgent</span><div class="sc-chk"></div></div></div>
-            <div class="sc-sub">Settle tax debt for less than owed</div>
-          </div>
-          <div class="svc-card" id="svc-lien" onclick="svcToggle('lien','irs')">
-            <div class="sc-top"><div class="sc-name">Liens, levies and garnishment</div><div class="sc-right"><span class="sc-tag">Urgent</span><div class="sc-chk"></div></div></div>
-            <div class="sc-sub">Stop IRS collection action now</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="svc-family">
-        <div class="fam-label">Advisory and formation</div>
-        <div class="svc-grid">
-          <div class="svc-card" id="svc-form" onclick="svcToggle('form')">
-            <div class="sc-top"><div class="sc-name">New business formation</div><div class="sc-right"><span class="sc-tag">One-time</span><div class="sc-chk"></div></div></div>
-            <div class="sc-sub">Entity setup, EIN, operating agreement</div>
-          </div>
-          <div class="svc-card" id="svc-adv" onclick="svcToggle('adv')">
-            <div class="sc-top"><div class="sc-name">Business advisory</div><div class="sc-right"><span class="sc-tag">Ongoing</span><div class="sc-chk"></div></div></div>
-            <div class="sc-sub">Cash flow, planning, and growth strategy</div>
-          </div>
-          <div class="svc-card" id="svc-estate" onclick="svcToggle('estate')">
-            <div class="sc-top"><div class="sc-name">Estate and trust tax</div><div class="sc-right"><span class="sc-tag">Annual</span><div class="sc-chk"></div></div></div>
-            <div class="sc-sub">Trust returns and estate tax planning</div>
-          </div>
-          <div class="svc-card" id="svc-np" onclick="svcToggle('np')">
-            <div class="sc-top"><div class="sc-name">Non-profit services</div><div class="sc-right"><span class="sc-tag">Annual</span><div class="sc-chk"></div></div></div>
-            <div class="sc-sub">Form 990, 501(c)(3) compliance and filings</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="svc-sidebar">
-      <div class="sb-header">
-        <div class="sb-title">Your document checklist</div>
-        <span class="doc-count-pill" id="docCountPill">6 docs</span>
-      </div>
-
-      <div class="always-box">
-        <div class="always-lbl">Always collected — every client</div>
-        <div class="always-grid">
-          <div class="always-item">Full legal name</div>
-          <div class="always-item">EIN letter (SS-4)</div>
-          <div class="always-item">Articles of incorporation</div>
-          <div class="always-item">Shareholder list</div>
-          <div class="always-item">SSN</div>
-          <div class="always-item">Prior year return</div>
-        </div>
-      </div>
-
-      <div class="entity-alert" id="entityAlert"></div>
-      <div id="svcDocList">
-        <div class="sb-empty">
-          <div class="sb-empty-icon">📋</div>
-          <p>Select services on the left — required documents appear here.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="footer-bar">
-    <div class="footer-note" id="svcFootNote">Select at least one service to continue</div>
-    <div class="footer-btns">
-      <button class="btn btn-secondary" onclick="goTo(1)">← Back</button>
-      <button class="btn btn-primary" id="svcNextBtn" disabled onclick="buildDocScreen(); goTo(3)">Continue to documents →</button>
-    </div>
+  <div class="top-right">
+    <button class="notif-btn"><span>🔔</span><div class="notif-dot"></div></button>
+    <button class="user-pill"><div class="av">JM</div><span class="user-name">James Miller</span></button>
   </div>
 </div>
 
-<!-- ═══════════════════════════════
-     SCREEN 3 — DOCUMENT UPLOAD
-═══════════════════════════════ -->
-<div class="shell screen" id="screen-3">
-  <div class="topbar">
-    <div class="logo">BFG <em>Tax</em></div>
-    <div class="steps">
-      <span class="step-pill step-done">1 · Welcome</span>
-      <span class="step-sep">›</span>
-      <span class="step-pill step-done">2 · Services</span>
-      <span class="step-sep">›</span>
-      <span class="step-pill step-active">3 · Documents</span>
-      <span class="step-sep">›</span>
-      <span class="step-pill step-todo">4 · Bank connect</span>
+<div class="entity-bar" id="entityBar">
+  <div class="et active" id="et-1" onclick="switchEntity(1)"><span class="et-dot" style="background:var(--blue)"></span><span data-ent-name>Miller Construction LLC</span></div>
+  <div class="et" id="et-2" onclick="switchEntity(2)"><span class="et-dot" style="background:var(--purple)"></span><span>Miller Family Trust</span></div>
+  <div class="et-add" onclick="openModal()">+ Add entity</div>
+</div>
+
+<!-- OVERVIEW -->
+<div class="page active" id="page-overview">
+<div class="page-layout">
+<div class="main">
+  <div class="alert-banner">
+    <div class="ab-icon">⚠</div>
+    <div class="ab-body"><div class="ab-title">Start with the initial onboarding items</div><div class="ab-text">BFG can begin review after the onboarding forms and <strong>EIN / SS4 letter</strong> are complete. The remaining documents are collected by service and can be replaced by system access where possible.</div></div>
+    <button class="btn btn-amber" onclick="showPage('documents')">Continue</button>
+  </div>
+
+  <div class="sec-head"><div class="sec-title">Onboarding checklist — complete before service work</div><div class="sec-link" onclick="showPage('profile')">Review onboarding details</div></div>
+  <div class="ob-note"><strong>Important:</strong> BFG can start the initial review once the onboarding forms are confirmed and the EIN / SS4 letter is received. Service-specific documents can be collected after this, and many of them can be replaced by QuickBooks, Plaid, Stripe, or other system access.</div>
+  <div class="ob-list">
+    <div class="ob-row priority">
+      <div class="ob-ico" style="background:var(--al)">🧾</div>
+      <div><div class="ob-title">EIN / SS4 letter</div><div class="ob-sub">Initial document needed for this business entity. We can wait for the rest of the service documents, but this should be provided first.</div><div class="ob-mini"><span class="badge badge-red">Needed now</span><span class="badge badge-amber">Initial document</span><span class="badge badge-blue">Per entity</span></div></div>
+      <div class="ob-actions"><span class="mini-status warn">Missing</span><button class="btn btn-amber" onclick="goToEin()">Upload now</button></div>
     </div>
-    <div class="topbar-right">
-      <div class="avatar">JM</div>
-      <span>James Miller</span>
+    <div class="ob-row">
+      <div class="ob-ico" style="background:var(--tl)">👤</div>
+      <div><div class="ob-title">Personal information</div><div class="ob-sub">Shared client/contact profile. This is reused for every entity and every service.</div><div class="ob-mini"><span class="badge badge-teal">Complete</span><span class="badge badge-blue">Shared</span><span class="badge badge-gray">Portal form</span></div></div>
+      <div class="ob-actions"><span class="mini-status ok">Done</span><button class="btn btn-soft" onclick="showPage('profile')">Review</button></div>
+    </div>
+    <div class="ob-row">
+      <div class="ob-ico" style="background:var(--bl)">🏢</div>
+      <div><div class="ob-title">Business information — <span class="entityText">Miller Construction LLC</span></div><div class="ob-sub">Entity-specific business name, EIN, entity type, address, accounting contact and owner contact.</div><div class="ob-mini"><span class="badge badge-teal">Complete</span><span class="badge badge-blue">Per entity</span><span class="badge badge-gray">Portal form</span></div></div>
+      <div class="ob-actions"><span class="mini-status ok">Done</span><button class="btn btn-soft" onclick="showPage('profile')">Review</button></div>
+    </div>
+    <div class="ob-row">
+      <div class="ob-ico" style="background:var(--al)">👥</div>
+      <div><div class="ob-title">Stakeholders / shareholders — <span class="entityText">Miller Construction LLC</span></div><div class="ob-sub">Entity-specific owners, percentages, roles and responsible party. Submitted items can wait for BFG review.</div><div class="ob-mini"><span class="badge badge-amber">BFG review</span><span class="badge badge-blue">Per entity</span><span class="badge badge-gray">Portal form</span></div></div>
+      <div class="ob-actions"><span class="mini-status warn">Review</span><button class="btn btn-soft" onclick="showPage('profile')">Open</button></div>
     </div>
   </div>
 
-  <div class="doc-layout" style="flex:1;overflow:hidden">
-    <div class="doc-main">
-      <div class="pg-head">
-        <div class="pg-title">Upload your documents</div>
-        <div class="pg-sub">Upload what you have now — you can always add more from your portal later. Your team will follow up on anything still missing.</div>
-      </div>
-
-      <div class="drop-zone" id="dropZone"
-        ondragover="event.preventDefault();this.classList.add('dragging')"
-        ondragleave="this.classList.remove('dragging')"
-        ondrop="event.preventDefault();this.classList.remove('dragging');simulateUpload()"
-        onclick="simulateUpload()">
-        <div class="dz-icon">↑</div>
-        <div class="dz-title">Drag files here or click to browse</div>
-        <div class="dz-sub">PDF, JPG, PNG · We match files to the right checklist item automatically</div>
-      </div>
-
-      <div class="filter-bar">
-        <button class="filter-btn active" onclick="setDocFilter('all',this)">All <span id="fc-all"></span></button>
-        <button class="filter-btn" onclick="setDocFilter('pending',this)">Still needed <span id="fc-pending"></span></button>
-        <button class="filter-btn" onclick="setDocFilter('uploaded',this)">Uploaded <span id="fc-uploaded"></span></button>
-        <button class="filter-btn" onclick="setDocFilter('skipped',this)">Skipped <span id="fc-skipped"></span></button>
-      </div>
-
-      <div id="docChecklist"></div>
+  <div class="sec-head"><div class="sec-title">Services opted in for this entity</div><div class="sec-link" onclick="showPage('services')">View service details</div></div>
+  <div class="eng-cards">
+    <div class="eng-card urgent" onclick="showPage('documents')">
+      <div class="ec-top"><div><div class="ec-name">After-the-fact Accounting Service</div><div class="ec-ref">Ref: AIC-2024-x25 · <span class="entityText">Miller Construction LLC</span></div></div><div class="ec-badges"><span class="badge badge-blue">One-time project</span><span class="badge badge-red">Needs source documents</span></div></div>
+      <div class="ec-prog"><div class="ec-prog-meta"><span>Required sources 1/6 ready</span><span>17%</span></div><div class="prog-bar"><div class="prog-fill pf-red" style="width:17%"></div></div></div>
+      <div class="ec-bottom"><div class="ec-missing">Documents are grouped under this service</div><div class="ec-action">Open checklist →</div></div>
+      <div class="reason-box">Why we need these: BFG needs bank / credit card activity, accounting system reports, payroll, and payment processor data to rebuild or clean the books.</div>
     </div>
-
-    <div class="doc-sidebar">
-      <div class="prog-big">
-        <div class="prog-big-num" id="docProgNum">0 / 0</div>
-        <div class="prog-big-lbl">documents uploaded</div>
-        <div class="prog-big-bar"><div class="prog-big-fill" id="docProgFill" style="width:0%"></div></div>
-        <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-3);margin-top:4px"><span>0%</span><span id="docProgPct">0%</span></div>
-      </div>
-
-      <div style="font-size:10px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px">By service</div>
-      <div id="docSvcStats"></div>
-
-      <div class="irs-alert" id="irsAlert">
-        <strong>IRS document received</strong>
-        Your team will review within 24 hrs. If there's a response deadline, they will contact you immediately.
-      </div>
-
-      <div class="skip-block" id="skipBlock">
-        <div class="skip-block-label">Skipped — team will follow up</div>
-        <div id="skipList"></div>
-      </div>
-
-      <div class="what-next">
-        <div class="wn-label">What happens next</div>
-        <div class="wn-text">Your team reviews each document on receipt. Missing items trigger a specific reminder — not a generic chase. You can upload more anytime from your portal dashboard.</div>
-      </div>
+    <div class="eng-card urgent" onclick="showPage('documents')">
+      <div class="ec-top"><div><div class="ec-name">Financial Statement Preparation</div><div class="ec-ref">Ref: 5515-FSP-2024 · <span class="entityText">Miller Construction LLC</span></div></div><div class="ec-badges"><span class="badge badge-blue">One-time project</span><span class="badge badge-red">Waiting for access</span></div></div>
+      <div class="ec-prog"><div class="ec-prog-meta"><span>Required sources 0/4 ready</span><span>0%</span></div><div class="prog-bar"><div class="prog-fill pf-red" style="width:0%"></div></div></div>
+      <div class="ec-bottom"><div class="ec-missing">Can be simplified if QuickBooks/Xero access is given</div><div class="ec-action">Open checklist →</div></div>
+      <div class="reason-box">Why we need these: BFG uses the accounting system, bank support, debt documents, and fixed-asset records to prepare statements accurately.</div>
     </div>
   </div>
 
-  <div class="footer-bar">
-    <div class="footer-note" id="docFootNote">Upload what you have — the rest can come later</div>
-    <div class="footer-btns">
-      <button class="btn btn-secondary" onclick="goTo(2)">← Back</button>
-      <button class="btn btn-primary" onclick="goTo(4)">Continue to bank connect →</button>
+  <div class="locked-section">
+    <div class="locked-banner"><div class="lb-icon">🔒</div><div><div class="lb-title">Need another service?</div><div class="lb-sub">After the opted-in service checklist is submitted, the client can request more services for this entity or another entity. The flow starts with a discovery call / Zoho Booking, not extra paperwork.</div></div></div>
+    <div class="more-grid" id="more-services-grid">
+      <div class="more-card"><div class="mc-icon">📊</div><div class="mc-name">Business tax preparation</div><div class="mc-sub">Federal and state returns · S-Corp, LLC, C-Corp</div><div class="mc-locked">🔒 Available after current documents</div></div>
+      <div class="more-card"><div class="mc-icon">💰</div><div class="mc-name">Payroll services</div><div class="mc-sub">Employee payroll processing and compliance</div><div class="mc-locked">🔒 Available after current documents</div></div>
+      <div class="more-card"><div class="mc-icon">🎯</div><div class="mc-name">Proactive tax planning</div><div class="mc-sub">Year-round strategy to reduce liability</div><div class="mc-locked">🔒 Available after current documents</div></div>
+      <div class="more-card"><div class="mc-icon">📈</div><div class="mc-name">Part-time CFO services</div><div class="mc-sub">Strategic financial oversight and reporting</div><div class="mc-locked">🔒 Available after current documents</div></div>
     </div>
   </div>
 </div>
+<div class="sidebar">
+  <div class="sb-block"><div class="sb-label">Entity progress</div><div class="sb-prog-big"><div class="sbp-num" id="sideProgNum">1/6</div><div class="sbp-lbl">sources ready</div><div class="sbp-bar"><div class="sbp-fill" id="sideProgBar" style="width:17%"></div></div><div class="sbp-meta"><span>Automatic status, no manual ticking</span></div></div><div class="info-rows"><div class="sb-row"><span class="sb-row-lbl"><span class="sb-dot" style="background:var(--amber)"></span>EIN / SS4</span><span class="sb-row-val" style="color:var(--ad)">Needed</span></div><div class="sb-row"><span class="sb-row-lbl"><span class="sb-dot" style="background:var(--red)"></span>QuickBooks/Xero</span><span class="sb-row-val" id="sbQbo" style="color:var(--rd)">No access</span></div><div class="sb-row"><span class="sb-row-lbl"><span class="sb-dot" style="background:var(--red)"></span>Bank / cards</span><span class="sb-row-val" id="sbPlaid" style="color:var(--rd)">No access</span></div></div></div>
+  <div class="sb-block"><div class="sb-label">Your BFG team</div><div class="team-list"><div class="tm"><div class="tm-av" style="background:#E6F1FB;color:#0C447C">GV</div><div><div class="tm-name">George Varghese</div><div class="tm-role">CPA advisor</div></div></div><div class="tm"><div class="tm-av" style="background:#EEEDFE;color:#3C3489">NP</div><div><div class="tm-name">Nandini P.</div><div class="tm-role">Client finance manager</div></div></div><div class="tm"><div class="tm-av" style="background:#FAEEDA;color:#633806">ES</div><div><div class="tm-name">Esteban S.</div><div class="tm-role">Account manager</div></div></div></div></div>
+  <div class="sb-block"><div class="sb-label">Selected entity</div><div class="info-rows"><div class="ir"><span class="ir-lbl">Entity</span><span class="ir-val entityText">Miller Construction LLC</span></div><div class="ir"><span class="ir-lbl">Personal profile</span><span class="ir-val">Shared</span></div><div class="ir"><span class="ir-lbl">Stakeholders</span><span class="ir-val">Separate</span></div><div class="ir"><span class="ir-lbl">Entities</span><span class="ir-val">2</span></div></div></div>
+</div>
+</div>
+</div>
 
-<!-- ═══════════════════════════════
-     SCREEN 4 — BANK CONNECT
-═══════════════════════════════ -->
-<div class="shell screen" id="screen-4">
-  <div class="topbar">
-    <div class="logo">BFG <em>Tax</em></div>
-    <div class="steps">
-      <span class="step-pill step-done">1 · Welcome</span>
-      <span class="step-sep">›</span>
-      <span class="step-pill step-done">2 · Services</span>
-      <span class="step-sep">›</span>
-      <span class="step-pill step-done">3 · Documents</span>
-      <span class="step-sep">›</span>
-      <span class="step-pill step-active">4 · Bank connect</span>
+<!-- DOCUMENTS -->
+<div class="page" id="page-documents">
+<div class="doc-access-page">
+<div class="dap-main">
+  <div class="page-title">Documents and access</div>
+  <div class="page-sub">Start with the common onboarding items first. EIN / SS4 is required for the entity and applies to all services; service-specific documents can wait and should be collected through access first whenever possible.</div>
+  <div class="smart-path"><div class="sp-icon">💡</div><div><div class="sp-title">Smart rule</div><div class="sp-text">If the client gives QuickBooks/Xero, Plaid, Stripe, or payroll access, the related manual upload list is automatically marked as covered and hidden. The client only sees what is still needed.</div></div></div>
+
+  <div class="guided-actions">
+    <div class="ga-card">
+      <div class="ga-num">1</div>
+      <div>
+        <div class="ga-title">Start with EIN / SS4</div>
+        <div class="ga-text">This is common for the entity and needed before service work starts.</div>
+        <div class="ga-actions"><button class="btn btn-primary" onclick="goToEin()">Upload EIN</button><button class="btn btn-soft" onclick="toast('EIN-only form opened')">I only know EIN</button></div>
+      </div>
     </div>
-    <div class="topbar-right">
-      <div class="avatar">JM</div>
-      <span>James Miller</span>
+    <div class="ga-card">
+      <div class="ga-num">2</div>
+      <div>
+        <div class="ga-title">Give system access first</div>
+        <div class="ga-text">QuickBooks/Xero, Plaid, Stripe and payroll access can replace many uploads.</div>
+        <div class="ga-actions"><button class="btn btn-soft" onclick="openSource('qbo')">Open access options</button></div>
+      </div>
     </div>
-  </div>
-
-  <div class="bank-layout">
-    <div class="bank-inner">
-      <div class="bank-hero">
-        <div class="bank-hero-icon">🏦</div>
-        <h2>Connect your accounts</h2>
-        <p>Connect once and your bank data flows automatically each month — no more downloading and emailing statements. Read-only access, bank-grade security via Plaid.</p>
-      </div>
-
-      <div class="security-note">
-        <div class="sn-top">
-          <span class="sn-icon">🔒</span>
-          <span class="sn-title">Read-only · Bank-grade security · No payment access</span>
-        </div>
-        <div class="sn-body">Plaid connects directly to your bank using the same 256-bit encryption banks use. BFG can only read transactions — we cannot move money, make payments, or change any account details. You can disconnect at any time.</div>
-      </div>
-
-      <div class="bank-options">
-        <div class="bank-option connected" id="bank-chase">
-          <div class="bo-icon" style="background:#003087;color:#fff">JP</div>
-          <div class="bo-body">
-            <div class="bo-name">Chase Business Banking</div>
-            <div class="bo-sub">Checking ···4521 · Savings ···8832</div>
-          </div>
-          <span class="bo-status bos-connected">✓ Connected</span>
-        </div>
-        <div class="bank-option" id="bank-boa">
-          <div class="bo-icon" style="background:#E31837;color:#fff">BA</div>
-          <div class="bo-body">
-            <div class="bo-name">Bank of America</div>
-            <div class="bo-sub">Business checking or savings</div>
-          </div>
-          <button class="bo-status bos-connect" onclick="connectBank('bank-boa','Bank of America')">Connect</button>
-        </div>
-        <div class="bank-option" id="bank-wells">
-          <div class="bo-icon" style="background:#D71E28;color:#fff">WF</div>
-          <div class="bo-body">
-            <div class="bo-name">Wells Fargo</div>
-            <div class="bo-sub">Business checking or savings</div>
-          </div>
-          <button class="bo-status bos-connect" onclick="connectBank('bank-wells','Wells Fargo')">Connect</button>
-        </div>
-        <div class="bank-option" id="bank-regions">
-          <div class="bo-icon" style="background:#006638;color:#fff">RB</div>
-          <div class="bo-body">
-            <div class="bo-name">Regions Bank</div>
-            <div class="bo-sub">Business checking or savings</div>
-          </div>
-          <button class="bo-status bos-connect" onclick="connectBank('bank-regions','Regions Bank')">Connect</button>
-        </div>
-        <div class="bank-option" id="bank-other" onclick="showToast('Opening Plaid — search for any US bank…')">
-          <div class="bo-icon" style="background:var(--surface-1);color:var(--text-3)">+</div>
-          <div class="bo-body">
-            <div class="bo-name">Other bank</div>
-            <div class="bo-sub">Search 10,000+ supported institutions via Plaid</div>
-          </div>
-          <span class="bo-status bos-pending">Search →</span>
-        </div>
-      </div>
-
-      <div style="margin-bottom:16px">
-        <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:10px">Also connect accounting software</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-          <div class="bank-option" style="padding:12px 14px" onclick="connectSoft('qbo')">
-            <div class="bo-icon" style="background:#2CA01C;color:#fff;width:36px;height:36px;font-size:14px;border-radius:8px">QB</div>
-            <div class="bo-body"><div class="bo-name" style="font-size:13px">QuickBooks Online</div><div class="bo-sub">Accountant access</div></div>
-            <span class="bo-status bos-pending" id="soft-qbo">Connect</span>
-          </div>
-          <div class="bank-option" style="padding:12px 14px" onclick="connectSoft('xero')">
-            <div class="bo-icon" style="background:#13B5EA;color:#fff;width:36px;height:36px;font-size:14px;border-radius:8px">Xe</div>
-            <div class="bo-body"><div class="bo-name" style="font-size:13px">Xero</div><div class="bo-sub">Accountant access</div></div>
-            <span class="bo-status bos-pending" id="soft-xero">Connect</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="skip-bank-row">
-        <button class="skip-bank-btn" onclick="showToast('Skipped — you can connect accounts anytime from your portal dashboard'); setTimeout(()=>goTo(1),1200)">Skip for now — connect later from your portal</button>
+    <div class="ga-card">
+      <div class="ga-num">3</div>
+      <div>
+        <div class="ga-title">Upload only what is left</div>
+        <div class="ga-text">If access is delayed or not possible, upload only the missing files shown by account/service.</div>
+        <div class="ga-actions"><button class="btn btn-soft" onclick="toast('Manual uploads are shown only when access cannot cover the item')">How uploads work</button></div>
       </div>
     </div>
   </div>
 
-  <div class="footer-bar">
-    <div class="footer-note" id="bankFootNote">1 of 3 accounts connected</div>
-    <div class="footer-btns">
-      <button class="btn btn-secondary" onclick="goTo(3)">← Back</button>
-      <button class="btn btn-primary" onclick="finishOnboarding()">Finish setup →</button>
+  <div class="docs-ob">
+    <div class="docs-ob-head"><div><div class="docs-ob-title">Onboarding forms status</div><div class="docs-ob-sub">These are completed through portal forms. EIN / SS4 is the only initial document and is shown once below.</div></div><button class="btn btn-soft" onclick="showPage('profile')">Review info</button></div>
+    <div class="docs-ob-grid">
+      <div class="docs-ob-item"><div><div class="docs-ob-name">Personal information</div><div class="docs-ob-desc">Shared across entities and services</div></div><span class="badge badge-teal">Complete</span></div>
+      <div class="docs-ob-item"><div><div class="docs-ob-name">Business information</div><div class="docs-ob-desc">Specific to <span class="entityText">Miller Construction LLC</span></div></div><span class="badge badge-teal">Complete</span></div>
+      <div class="docs-ob-item"><div><div class="docs-ob-name">Stakeholders / shareholders</div><div class="docs-ob-desc">Specific to this entity</div></div><span class="badge badge-amber">BFG review</span></div>
+    </div>
+  </div>
+
+  <div class="sec-head"><div class="sec-title">Initial document needed for all services</div></div>
+  <div class="initial-doc-inline" id="einCard">
+    <div class="idi-ico">🧾</div>
+    <div class="idi-main">
+      <div class="idi-title">EIN / SS4 letter</div>
+      <div class="idi-sub">We need this document for all opted-in services. It is not tied to one specific service, and it should be provided before the service documents.</div>
+      <div class="idi-tags"><span class="badge badge-red">Needed now</span><span class="badge badge-amber">Applies to all services</span><span class="badge badge-blue">Per entity</span></div>
+      <input id="einFileInput" type="file" accept=".pdf,.jpg,.jpeg,.png" style="display:none" onchange="einFileSelected(this)">
+      <div class="ein-file-name" id="einFileName">No file selected</div>
+    </div>
+    <div class="idi-actions">
+      <span class="badge badge-red" id="einStatusBadge">Missing</span>
+      <button class="btn btn-primary" onclick="openEinUpload(event)">Upload now</button>
+      <button class="btn btn-soft" onclick="toast('EIN-only form opened when SS4 letter is not available')">I only know the EIN</button>
+    </div>
+  </div>
+
+  <div class="sec-head" style="margin-top:18px"><div class="sec-title">Opted-in services — service documents are grouped below</div><div class="sec-link" onclick="showPage('services')">View service page</div></div>
+  <div class="docs-services-mini">
+    <div class="dsm-card" onclick="showPage('documents')"><div class="dsm-title">After-the-fact Accounting Service</div><div class="dsm-sub">Needs accounting system access, bank/card access, payroll, and payment processor records.</div><div class="dsm-foot"><span>Signed engagement</span><span class="badge badge-red">Sources missing</span></div></div>
+    <div class="dsm-card" onclick="showPage('documents')"><div class="dsm-title">Financial Statement Preparation</div><div class="dsm-sub">Reuses QuickBooks/Xero and bank/card access where already provided. Only upload what access cannot cover.</div><div class="dsm-foot"><span>Signed engagement</span><span class="badge badge-amber">Waiting for access</span></div></div>
+  </div>
+
+  <!-- service 1 -->
+  <div class="service-doc-section">
+    <div class="sds-head"><div><div class="sds-name">After-the-fact Accounting Service</div><div class="sds-why">Required because BFG must rebuild / reconcile the accounting file for <span class="entityText">Miller Construction LLC</span>.</div></div><span class="badge badge-blue">Opted in</span></div>
+    <div class="sds-body">
+      <div class="source-card">
+        <div class="source-head" onclick="toggleSource('qbo')"><div class="src-ico" style="background:var(--gl)">📊</div><div class="src-main"><div class="src-title">QuickBooks Online / Xero</div><div class="src-sub">Best first step. If BFG gets access, the client does not upload Trial Balance, P&L, Balance Sheet, GL, or Chart of Accounts.</div></div><div class="src-right"><span class="src-badge badge-amber" id="qboStatus">Choose access</span><span>▾</span></div></div>
+        <div class="src-body hide" id="body-qbo">
+          <div class="choice-band"><div class="cb-icon">✅</div><div><div class="cb-title">Recommended path</div><div class="cb-text">Invite BFG as accountant first. If that is delayed, share login. Use manual upload only when access is not possible.</div></div></div>
+          <div class="method-row">
+            <div class="method-mini" onclick="showPanel('qbo','invite')"><div class="mm-title">👤 User invitation</div><div class="mm-sub">Invite BFG as accountant / advisor.</div><span class="mm-tag tag-rec">Recommended</span></div>
+            <div class="method-mini" onclick="showPanel('qbo','creds')"><div class="mm-title">🔑 Direct access</div><div class="mm-sub">Share QBO/Xero login if invite is delayed.</div><span class="mm-tag tag-now">Available</span></div>
+            <div class="method-mini" onclick="showPanel('qbo','upload')"><div class="mm-title">📤 Manual upload</div><div class="mm-sub">Fallback only if access is not possible.</div><span class="mm-tag tag-now">Fallback</span></div>
+            <div class="method-mini" onclick="showPanel('qbo','auto')"><div class="mm-title">⚡ API automation</div><div class="mm-sub">OAuth connection in later phase.</div><span class="mm-tag tag-soon">Phase 3</span></div>
+          </div>
+          <div class="action-panel" id="panel-qbo-invite"><div class="panel-title">Invite BFG as accountant</div><div class="panel-instructions">QuickBooks: Settings → Manage users → Accounting firms → Invite accountant → accounting@bfgtax.com. Xero: Settings → Users → Invite → Advisor role.</div><div class="email-line"><div class="email-value">accounting@bfgtax.com</div><button class="btn btn-soft" onclick="copyTxt('accounting@bfgtax.com')">Copy</button></div><button class="btn btn-primary" onclick="grantAccess('qbo','User invitation sent')">I sent the invite</button></div>
+          <div class="action-panel" id="panel-qbo-creds"><div class="panel-title">Share QBO / Xero login</div><div class="form-grid"><input class="form-input" placeholder="Login email"><input class="form-input" placeholder="Password" type="password"></div><button class="btn btn-purple" onclick="grantAccess('qbo','Login saved')">Save access securely</button></div>
+          <div class="action-panel" id="panel-qbo-upload"><div class="panel-title">Manual upload fallback</div><div class="upload-zone" onclick="toast('Upload control opened for QBO/Xero reports')">Upload Trial Balance, P&L, Balance Sheet, General Ledger, Chart of Accounts</div></div>
+          <div class="action-panel" id="panel-qbo-auto"><div class="panel-title">API automation — later phase</div><div class="panel-instructions">The client will authorize BFG through QuickBooks/Xero OAuth. After connection, reports will be pulled automatically and manual upload will disappear.</div><button class="btn btn-green" onclick="grantAccess('qbo','API connected')">Demo: mark API connected</button></div>
+          <div class="covered-box" id="covered-qbo"><div class="covered-title">Covered by QuickBooks/Xero access</div><div class="covered-list">Trial Balance • Profit & Loss • Balance Sheet • General Ledger • Chart of Accounts • Customer/vendor lists</div></div>
+          <div class="manual-needed" id="manual-qbo"><div class="manual-title">Needed only if no QuickBooks/Xero access</div><div class="doc-list"><div class="doc-row"><span class="doc-dot"></span>Trial Balance for service period</div><div class="doc-row"><span class="doc-dot"></span>Profit & Loss statement</div><div class="doc-row"><span class="doc-dot"></span>Balance Sheet</div><div class="doc-row"><span class="doc-dot"></span>General Ledger</div><div class="doc-row"><span class="doc-dot"></span>Chart of Accounts</div></div></div>
+        </div>
+      </div>
+
+      <div class="source-card">
+        <div class="source-head" onclick="toggleSource('plaid')"><div class="src-ico" style="background:var(--bl)">🏦</div><div class="src-main"><div class="src-title">Bank and credit card accounts</div><div class="src-sub">Add every bank account and card once. One Plaid connection or one login can cover multiple accounts, so duplicate statement uploads are avoided.</div></div><div class="src-right"><span class="src-badge badge-red" id="plaidStatus">Not connected</span><span>▾</span></div></div>
+        <div class="src-body hide" id="body-plaid">
+          <div class="account-inventory">
+            <div class="inventory-head">
+              <div><div class="inventory-title">Account / card inventory for this entity</div><div class="inventory-sub">The client lists the accounts used by <span class="entityText">Miller Construction LLC</span>. BFG asks for access first; manual uploads appear only for accounts that access cannot cover.</div></div>
+              <div class="inventory-summary"><span class="summary-pill" id="bankInventorySummary">0 of 4 accounts covered</span><button class="btn btn-soft btn-xs" onclick="toast('Add bank/card form opened')">+ Add account/card</button><button class="btn btn-line btn-xs" onclick="toast('BFG help request created: client is not sure which accounts to add')">I am not sure</button></div>
+            </div>
+            <div class="helper-note"><div class="hn-icon">🧭</div><div><div class="hn-title">Client-friendly rule</div><div class="hn-text">Choose the easiest option for each institution. One Chase login can cover both Chase accounts. One Plaid connection can cover all selected bank/card accounts. Uploads are only for accounts not covered by access.</div><div class="inventory-help"><button class="btn btn-soft btn-xs" onclick="toast('BFG will review and help identify missing accounts')">Ask BFG to review</button><button class="btn btn-soft btn-xs" onclick="showPanel('plaid','upload')">I prefer upload</button><button class="btn btn-soft btn-xs" onclick="toast('Zoho Booking help call opened')">Book 10-min help</button></div></div></div>
+
+            <div class="account-row" data-bank-group="chase" data-count="2" id="acct-chase">
+              <div class="acct-ico" style="background:var(--bl)">🏦</div>
+              <div>
+                <div class="acct-title">Chase online banking login</div>
+                <div class="acct-meta">One login covers multiple business accounts.</div>
+                <div class="acct-detail-list"><div class="acct-detail">Operating Checking ****4521</div><div class="acct-detail">Business Savings ****8890</div></div>
+                <div class="acct-tags"><span class="badge badge-blue">Bank</span><span class="badge badge-gray">2 accounts</span></div>
+              </div>
+              <div class="acct-right"><span class="badge badge-red acct-status">Missing</span><button class="btn btn-green btn-xs" onclick="grantPlaidAll('Plaid connected')">Use Plaid</button><button class="btn btn-purple btn-xs" onclick="markBankGroup('chase','Chase login saved')">Give login</button><button class="btn btn-soft btn-xs" onclick="showPanel('plaid','upload')">Upload manually</button></div>
+            </div>
+
+            <div class="account-row" data-bank-group="capitalone" data-count="1" id="acct-capitalone">
+              <div class="acct-ico" style="background:var(--rl)">💳</div>
+              <div>
+                <div class="acct-title">Capital One Spark Business ****1182</div>
+                <div class="acct-meta">Credit card statements for the service period.</div>
+                <div class="acct-tags"><span class="badge badge-purple">Credit card</span><span class="badge badge-gray">1 card</span></div>
+              </div>
+              <div class="acct-right"><span class="badge badge-red acct-status">Missing</span><button class="btn btn-green btn-xs" onclick="grantPlaidAll('Plaid connected')">Use Plaid</button><button class="btn btn-purple btn-xs" onclick="markBankGroup('capitalone','Capital One login saved')">Give login</button><button class="btn btn-soft btn-xs" onclick="showPanel('plaid','upload')">Upload manually</button></div>
+            </div>
+
+            <div class="account-row" data-bank-group="amex" data-count="1" id="acct-amex">
+              <div class="acct-ico" style="background:var(--pl)">💳</div>
+              <div>
+                <div class="acct-title">American Express Business Gold ****9011</div>
+                <div class="acct-meta">Credit card statements for the service period.</div>
+                <div class="acct-tags"><span class="badge badge-purple">Credit card</span><span class="badge badge-gray">1 card</span></div>
+              </div>
+              <div class="acct-right"><span class="badge badge-red acct-status">Missing</span><button class="btn btn-green btn-xs" onclick="grantPlaidAll('Plaid connected')">Use Plaid</button><button class="btn btn-purple btn-xs" onclick="markBankGroup('amex','Amex login saved')">Give login</button><button class="btn btn-soft btn-xs" onclick="showPanel('plaid','upload')">Upload manually</button></div>
+            </div>
+          </div>
+
+          <div class="account-next"><span class="next-chip best">Best: Plaid</span><span class="next-chip">Alternative: Give login</span><span class="next-chip">Fallback: Upload manually</span><span class="next-chip">Help: Book call</span></div>
+          <div class="easy-row"><div><div class="easy-title">Not sure what to choose?</div><div class="easy-sub">BFG can guide the client through the account list and help decide between access and upload.</div></div><div class="easy-actions"><button class="btn btn-soft" onclick="toast('Zoho Booking help call opened')">Book help call</button><button class="btn btn-soft" onclick="toast('Message opened: ask BFG what to provide')">Ask BFG</button></div></div>
+
+          <div class="method-row">
+            <div class="method-mini" onclick="showPanel('plaid','auto')"><div class="mm-title">⚡ Plaid API</div><div class="mm-sub">Best option. Connect once and cover selected bank/card accounts.</div><span class="mm-tag tag-soon">Phase 3</span></div>
+            <div class="method-mini" onclick="showPanel('plaid','creds')"><div class="mm-title">🔑 Direct access</div><div class="mm-sub">Share one login that may cover multiple accounts/cards.</div><span class="mm-tag tag-now">Available</span></div>
+            <div class="method-mini" onclick="showPanel('plaid','upload')"><div class="mm-title">📤 Manual upload</div><div class="mm-sub">Fallback. Upload statements account-by-account.</div><span class="mm-tag tag-now">Fallback</span></div>
+            <div class="method-mini" onclick="showPanel('plaid','email')"><div class="mm-title">📧 Email files</div><div class="mm-sub">Forward statements to BFG.</div><span class="mm-tag tag-now">Available</span></div>
+          </div>
+          <div class="action-panel" id="panel-plaid-auto"><div class="panel-title">Plaid automation</div><div class="panel-instructions">When enabled, the client selects each bank and credit card account through Plaid. BFG receives bank statements, credit card statements, transaction data, and balances without asking for monthly uploads.</div><button class="btn btn-green" onclick="grantPlaidAll('Plaid connected')">Demo: mark all accounts covered by Plaid</button></div>
+          <div class="action-panel" id="panel-plaid-creds"><div class="panel-title">Share bank / card login</div><div class="panel-instructions">Use this when Plaid is not available or the client delays automation. One login can cover multiple accounts under the same institution.</div><div class="form-grid"><input class="form-input" placeholder="Bank or card name"><input class="form-input" placeholder="Username"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-purple" onclick="markBankGroup('chase','Chase login saved')">Save Chase login</button><button class="btn btn-purple" onclick="markBankGroup('capitalone','Capital One login saved')">Save Capital One login</button><button class="btn btn-purple" onclick="markBankGroup('amex','Amex login saved')">Save Amex login</button></div></div>
+          <div class="action-panel" id="panel-plaid-upload"><div class="panel-title">Manual upload fallback — only for accounts not covered by access</div><div class="manual-account-list" id="manualAccountList"><div class="manual-acct-row manual-chase"><div><div class="manual-acct-name">Chase Operating Checking ****4521</div><div class="manual-acct-sub">Bank statements for service period</div></div><button class="btn btn-soft btn-xs" onclick="uploadManualAccount(this,'Chase Operating Checking')">Upload</button></div><div class="manual-acct-row manual-chase"><div><div class="manual-acct-name">Chase Business Savings ****8890</div><div class="manual-acct-sub">Bank statements for service period</div></div><button class="btn btn-soft btn-xs" onclick="uploadManualAccount(this,'Chase Business Savings')">Upload</button></div><div class="manual-acct-row manual-capitalone"><div><div class="manual-acct-name">Capital One Spark Business ****1182</div><div class="manual-acct-sub">Credit card statements for service period</div></div><button class="btn btn-soft btn-xs" onclick="uploadManualAccount(this,'Capital One Spark')">Upload</button></div><div class="manual-acct-row manual-amex"><div><div class="manual-acct-name">American Express Business Gold ****9011</div><div class="manual-acct-sub">Credit card statements for service period</div></div><button class="btn btn-soft btn-xs" onclick="uploadManualAccount(this,'American Express Business Gold')">Upload</button></div></div></div>
+          <div class="action-panel" id="panel-plaid-email"><div class="panel-title">Email statements</div><div class="panel-instructions">Forward statements to BFG and include the account/card name or last 4 digits in the subject. AI can match the files to the correct account row.</div><div class="email-line"><div class="email-value">documents@bfgtax.com</div><button class="btn btn-soft" onclick="copyTxt('documents@bfgtax.com')">Copy</button></div></div>
+          <div class="covered-box" id="covered-plaid"><div class="covered-title">Covered by Plaid / bank-card access</div><div class="covered-list">Bank statements • Credit card statements • Transaction activity • Loan balances where available. Manual upload rows are hidden for covered accounts.</div></div>
+          <div class="manual-needed" id="manual-plaid"><div class="manual-title">Still needed only for accounts without access</div><div class="doc-list"><div class="doc-row"><span class="doc-dot"></span>Use the manual upload panel above for only the accounts/cards that are not covered.</div><div class="doc-row"><span class="doc-dot"></span>If one login covers multiple accounts, BFG marks all of those accounts as covered.</div></div></div>
+        </div>
+      </div>
+
+      <div class="source-card">
+        <div class="source-head" onclick="toggleSource('stripe')"><div class="src-ico" style="background:var(--pl)">💰</div><div class="src-main"><div class="src-title">Payment processors</div><div class="src-sub">Stripe, Square, PayPal, Shopify Payments. API can replace payout report uploads.</div></div><div class="src-right"><span class="src-badge badge-gray" id="stripeStatus">Optional / check</span><span>▾</span></div></div>
+        <div class="src-body hide" id="body-stripe">
+          <div class="method-row"><div class="method-mini" onclick="showPanel('stripe','auto')"><div class="mm-title">⚡ Stripe API</div><div class="mm-sub">OAuth automation in later phase.</div><span class="mm-tag tag-soon">Phase 3</span></div><div class="method-mini" onclick="showPanel('stripe','creds')"><div class="mm-title">🔑 Direct access</div><div class="mm-sub">BFG downloads reports.</div><span class="mm-tag tag-now">Available</span></div><div class="method-mini" onclick="showPanel('stripe','upload')"><div class="mm-title">📤 Manual upload</div><div class="mm-sub">Monthly payout summaries.</div><span class="mm-tag tag-now">Fallback</span></div><div class="method-mini" onclick="showPanel('stripe','email')"><div class="mm-title">📧 Forward emails</div><div class="mm-sub">Forward payout emails.</div><span class="mm-tag tag-now">Available</span></div></div>
+          <div class="action-panel" id="panel-stripe-auto"><div class="panel-title">Payment processor API</div><div class="panel-instructions">When enabled, BFG connects using official Stripe/Square/PayPal API and pulls payout summaries automatically.</div><button class="btn btn-green" onclick="grantAccess('stripe','API connected')">Demo: mark API connected</button></div>
+          <div class="action-panel" id="panel-stripe-creds"><div class="panel-title">Share payment processor login</div><div class="form-grid"><input class="form-input" placeholder="Stripe / Square / PayPal"><input class="form-input" placeholder="Username"></div><button class="btn btn-purple" onclick="grantAccess('stripe','Processor login saved')">Save access</button></div>
+          <div class="action-panel" id="panel-stripe-upload"><div class="panel-title">Manual upload fallback</div><div class="upload-zone" onclick="toast('Upload control opened for payout reports')">Upload monthly payout reports</div></div>
+          <div class="action-panel" id="panel-stripe-email"><div class="panel-title">Forward payout emails</div><div class="email-line"><div class="email-value">documents@bfgtax.com</div><button class="btn btn-soft" onclick="copyTxt('documents@bfgtax.com')">Copy</button></div></div>
+          <div class="covered-box" id="covered-stripe"><div class="covered-title">Covered by payment processor access</div><div class="covered-list">Payout summaries • Fee reports • Sales summaries • Reconciliation exports where available</div></div>
+          <div class="manual-needed" id="manual-stripe"><div class="manual-title">Needed only if no payment processor access</div><div class="doc-list"><div class="doc-row"><span class="doc-dot"></span>Monthly payout reports</div><div class="doc-row"><span class="doc-dot"></span>Fee reports / reconciliation exports</div></div></div>
+        </div>
+      </div>
+
+      <div class="source-card">
+        <div class="source-head" onclick="toggleSource('payroll')"><div class="src-ico" style="background:var(--al)">👥</div><div class="src-main"><div class="src-title">Payroll system</div><div class="src-sub">Gusto, ADP, Paychex, Rippling or manual payroll reports. Required only if payroll applies to this entity.</div></div><div class="src-right"><span class="src-badge badge-gray" id="payrollStatus">If applicable</span><span>▾</span></div></div>
+        <div class="src-body hide" id="body-payroll">
+          <div class="choice-band"><div class="cb-icon">👥</div><div><div class="cb-title">Ask for access before reports</div><div class="cb-text">If the client gives payroll software access, BFG can pull payroll summaries, employee list, tax reports and pay-period data. Manual upload is fallback only.</div></div></div>
+          <div class="method-row"><div class="method-mini" onclick="showPanel('payroll','invite')"><div class="mm-title">👤 Invite BFG</div><div class="mm-sub">Add BFG as payroll admin/read-only user.</div><span class="mm-tag tag-rec">Recommended</span></div><div class="method-mini" onclick="showPanel('payroll','creds')"><div class="mm-title">🔑 Direct access</div><div class="mm-sub">Share payroll login if invite is delayed.</div><span class="mm-tag tag-now">Available</span></div><div class="method-mini" onclick="showPanel('payroll','upload')"><div class="mm-title">📤 Manual upload</div><div class="mm-sub">Upload payroll summaries and reports.</div><span class="mm-tag tag-now">Fallback</span></div><div class="method-mini" onclick="showPanel('payroll','na')"><div class="mm-title">➖ Not applicable</div><div class="mm-sub">No employees/payroll for this entity.</div><span class="mm-tag tag-now">Option</span></div></div>
+          <div class="action-panel" id="panel-payroll-invite"><div class="panel-title">Invite BFG to payroll system</div><div class="panel-instructions">Use this for Gusto, ADP, Paychex or Rippling. Give BFG reporting/payroll viewer access where possible.</div><button class="btn btn-primary" onclick="grantAccess('payroll','Payroll invite sent')">I sent the invite</button></div>
+          <div class="action-panel" id="panel-payroll-creds"><div class="panel-title">Share payroll login</div><div class="form-grid"><input class="form-input" placeholder="Payroll system"><input class="form-input" placeholder="Username"></div><button class="btn btn-purple" onclick="grantAccess('payroll','Payroll login saved')">Save access</button></div>
+          <div class="action-panel" id="panel-payroll-upload"><div class="panel-title">Manual upload fallback</div><div class="upload-zone" onclick="toast('Upload control opened for payroll reports')">Upload payroll summaries, employee list, payroll tax reports</div></div>
+          <div class="action-panel" id="panel-payroll-na"><div class="panel-title">Payroll not applicable</div><div class="panel-instructions">Use this if the entity had no employees/payroll during the service period.</div><button class="btn btn-soft" onclick="grantAccess('payroll','Marked not applicable')">Mark not applicable</button></div>
+          <div class="covered-box" id="covered-payroll"><div class="covered-title">Covered by payroll access / not applicable</div><div class="covered-list">Payroll summaries • Employee list • Payroll tax reports • Pay-period data where available</div></div>
+          <div class="manual-needed" id="manual-payroll"><div class="manual-title">Needed only if payroll applies and no access is given</div><div class="doc-list"><div class="doc-row"><span class="doc-dot"></span>Payroll summaries for service period</div><div class="doc-row"><span class="doc-dot"></span>Employee list and payroll tax reports</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- service 2 -->
+  <div class="service-doc-section">
+    <div class="sds-head"><div><div class="sds-name">Financial Statement Preparation</div><div class="sds-why">Required to prepare accurate financial statements for <span class="entityText">Miller Construction LLC</span>. Many items are covered if QBO/Xero and bank/card access are already provided above.</div></div><span class="badge badge-blue">Opted in</span></div>
+    <div class="sds-body">
+      <div class="covered-box show"><div class="covered-title">Reuses the same access sources</div><div class="covered-list">QuickBooks/Xero access covers accounting reports. Plaid or bank/card access covers bank and credit card support. The client should not upload duplicate files.</div></div>
+      <div class="manual-needed"><div class="manual-title">Still needed manually unless available inside the system</div><div class="doc-list"><div class="doc-row"><span class="doc-dot"></span>Fixed asset purchase details / depreciation schedule</div><div class="doc-row"><span class="doc-dot"></span>Debt agreements or loan documents</div><div class="doc-row"><span class="doc-dot"></span>Inventory report, if applicable</div><div class="doc-row"><span class="doc-dot"></span>Owner notes for unusual transactions</div></div><div style="margin-top:10px"><button class="btn btn-primary" onclick="toast('Upload control opened for remaining financial statement documents')">Upload remaining documents</button></div></div>
     </div>
   </div>
 </div>
+<div class="dap-side">
+  <div class="sb-block"><div class="sb-label">What to do next</div><div class="doc-list"><div class="doc-row"><span class="doc-dot"></span><span>Upload EIN / SS4 letter first.</span></div><div class="doc-row"><span class="doc-dot"></span><span>Give QuickBooks/Xero access before uploading reports.</span></div><div class="doc-row"><span class="doc-dot"></span><span>Add bank/card accounts once, then use Plaid or one login before uploading statements.</span></div><div class="doc-row"><span class="doc-dot"></span><span>Upload only what cannot be accessed directly.</span></div></div></div>
+  <div class="sb-block"><div class="sb-label">Access given</div><div class="info-rows"><div class="ir"><span class="ir-lbl">QuickBooks/Xero</span><span class="ir-val" id="sideQbo">No</span></div><div class="ir"><span class="ir-lbl">Plaid / bank / cards</span><span class="ir-val" id="sidePlaid">No</span></div><div class="ir"><span class="ir-lbl">Payment processors</span><span class="ir-val" id="sideStripe">No</span></div></div></div>
+  <div class="sb-block"><div class="sb-label">Need help?</div><div class="soft-note" style="margin-bottom:10px">The client can continue without knowing every answer. BFG can review, request access later, or schedule a quick help call.</div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-soft" onclick="toast('Zoho Booking help call opened')">Book help</button><button class="btn btn-soft" onclick="showPage('messages')">Message BFG</button></div></div>
+  <div class="sb-block"><div class="sb-label">Why this is easier</div><div class="soft-note">One access connection can replace many uploads. This reduces client effort and avoids asking for the same report multiple times across services.</div></div>
+</div>
+</div>
+</div>
+
+<!-- PROFILE -->
+<div class="page" id="page-profile">
+<div class="profile-layout">
+  <div class="profile-nav"><div class="pn-item active">👤 Personal profile</div><div class="pn-item">🏢 Business profile</div><div class="pn-item">👥 Stakeholders</div><div class="pn-sep"></div><div class="pn-item">🧾 EIN / SS4</div><div class="pn-item">🔐 Connected systems</div></div>
+  <div class="profile-content">
+    <div class="pc-title">Review your information</div><div class="pc-sub">The client can review everything BFG already has before uploading documents. Personal information is shared; business and stakeholders change by entity.</div>
+    <div class="structure-card"><div class="struct-item"><div class="struct-title">Personal profile</div><div class="struct-text">One shared profile for the client/contact. Used across all entities and services.</div></div><div class="struct-item"><div class="struct-title">Business profile</div><div class="struct-text">Separate for each entity: EIN, entity type, address, accounting contact.</div></div><div class="struct-item"><div class="struct-title">Stakeholders</div><div class="struct-text">Separate for each entity: owners, percentages, roles and responsible party.</div></div></div>
+    <div class="profile-section"><div class="ps-head"><div class="ps-title">Personal profile — shared</div><div><span class="badge badge-teal">Complete</span> <span class="ps-edit" onclick="toast('Personal profile form opened')">Edit</span></div></div><div class="field-grid"><div class="field"><div class="field-label">Name</div><div class="field-value">James Miller</div></div><div class="field"><div class="field-label">Email</div><div class="field-value">james@example.com</div></div><div class="field"><div class="field-label">Mobile</div><div class="field-value">(404) 555-0182</div></div><div class="field"><div class="field-label">Home address</div><div class="field-value">Atlanta, GA</div></div></div></div>
+    <div class="profile-section"><div class="ps-head"><div class="ps-title">Business profile — <span class="entityText">Miller Construction LLC</span></div><div><span class="badge badge-teal">Complete</span> <span class="ps-edit" onclick="toast('Business profile form opened')">Edit</span></div></div><div class="field-grid"><div class="field"><div class="field-label">Business name</div><div class="field-value entityText">Miller Construction LLC</div></div><div class="field"><div class="field-label">Entity type</div><div class="field-value">LLC — S-Corp election</div></div><div class="field"><div class="field-label">EIN</div><div class="field-value">Pending SS4 upload</div></div><div class="field"><div class="field-label">Accounting system</div><div class="field-value">QuickBooks Online</div></div><div class="field full"><div class="field-label">Business address</div><div class="field-value">2100 Peachtree Industrial Blvd, Atlanta, GA</div></div></div></div>
+    <div class="profile-section"><div class="ps-head"><div class="ps-title">Stakeholders / shareholders — <span class="entityText">Miller Construction LLC</span></div><div><span class="badge badge-amber">BFG review</span> <span class="ps-edit" onclick="toast('Stakeholder form opened')">Open</span></div></div><div class="field-grid"><div class="field"><div class="field-label">Primary owner</div><div class="field-value">James Miller — 80%</div></div><div class="field"><div class="field-label">Secondary owner</div><div class="field-value">Sarah Miller — 20%</div></div><div class="field"><div class="field-label">Responsible party</div><div class="field-value">James Miller</div></div><div class="field"><div class="field-label">Review status</div><div class="field-value">Submitted, BFG review pending</div></div></div></div>
+  </div>
+</div>
+</div>
+
+<!-- SERVICES -->
+<div class="page" id="page-services">
+<div class="services-page">
+  <div class="pc-title">Services for <span class="entityText">Miller Construction LLC</span></div><div class="pc-sub">The client can see exactly what they signed up for, why documents are being requested, and what can be added later.</div>
+  <div class="sec-head"><div class="sec-title">Opted-in services</div></div>
+  <div class="svc-context-card"><div class="scc-top"><div><div class="scc-name">After-the-fact Accounting Service</div><div class="scc-ref">Signed engagement · Ref: AIC-2024-x25</div></div><span class="badge badge-blue">Active</span></div><div class="scc-desc">BFG will review historical books, gather missing statements and reports, reconcile activity, and prepare the accounting data for production.</div><div class="scc-docs-label">Main sources needed</div><div class="scc-doc-list"><div class="scc-doc"><span class="scc-doc-icon sdi-pending"></span>QuickBooks/Xero access or accounting reports</div><div class="scc-doc"><span class="scc-doc-icon sdi-pending"></span>Bank and credit card statements or Plaid/bank access</div><div class="scc-doc"><span class="scc-doc-icon sdi-pending"></span>Payroll and payment processor records if applicable</div></div><div class="scc-action"><span class="soft-note">Documents are managed under Documents → After-the-fact Accounting Service.</span><button class="btn btn-primary" onclick="showPage('documents')">Provide documents</button></div></div>
+  <div class="svc-context-card"><div class="scc-top"><div><div class="scc-name">Financial Statement Preparation</div><div class="scc-ref">Signed engagement · Ref: 5515-FSP-2024</div></div><span class="badge badge-blue">Active</span></div><div class="scc-desc">BFG will prepare financial statements using accounting system data, bank support, loan records, fixed assets, and any remaining documents not available through system access.</div><div class="scc-docs-label">Main sources needed</div><div class="scc-doc-list"><div class="scc-doc"><span class="scc-doc-icon sdi-auto"></span>Reuses QuickBooks/Xero access if provided</div><div class="scc-doc"><span class="scc-doc-icon sdi-auto"></span>Reuses bank/card access if provided</div><div class="scc-doc"><span class="scc-doc-icon sdi-pending"></span>Fixed assets, debt agreements, inventory if applicable</div></div><div class="scc-action"><span class="soft-note">No duplicate upload required where access already covers the source.</span><button class="btn btn-primary" onclick="showPage('documents')">Provide documents</button></div></div>
+  <div class="sec-head" style="margin-top:24px"><div class="sec-title">Additional services</div></div>
+  <div class="more-grid"><div class="more-card" onclick="toast('Zoho Booking discovery call opened')"><div class="mc-icon">📊</div><div class="mc-name">Business tax preparation</div><div class="mc-sub">Can be added for this entity after current checklist is submitted.</div><div class="mc-locked">Book discovery call through Zoho Booking</div></div><div class="more-card" onclick="toast('Zoho Booking discovery call opened')"><div class="mc-icon">🎯</div><div class="mc-name">Tax planning</div><div class="mc-sub">Year-round tax strategy and estimates.</div><div class="mc-locked">Book discovery call through Zoho Booking</div></div><div class="more-card" onclick="toast('Zoho Booking discovery call opened')"><div class="mc-icon">💰</div><div class="mc-name">Payroll services</div><div class="mc-sub">Payroll processing and payroll tax compliance.</div><div class="mc-locked">Book discovery call through Zoho Booking</div></div><div class="more-card" onclick="toast('Choose another entity first, then start service request')"><div class="mc-icon">🏢</div><div class="mc-name">Add service to another entity</div><div class="mc-sub">Switch entity or add a new entity first.</div><div class="mc-locked">Entity-specific service flow</div></div></div>
+</div>
+</div>
+
+<!-- MESSAGES -->
+<div class="page" id="page-messages">
+<div class="page-layout"><div class="main"><div class="pc-title">Messages</div><div class="pc-sub">Client can communicate with BFG, send email-like messages, and book calls/interviews through Zoho Booking.</div><div class="compose-box"><div class="sec-title" style="margin-bottom:10px">Send BFG a message</div><div class="form-grid"><input class="form-input" placeholder="Subject"><select class="form-input"><option>Document question</option><option>Book a meeting</option><option>Service question</option><option>Billing question</option></select></div><div class="upload-zone" onclick="toast('Message draft opened')">Write message or attach files</div><div style="margin-top:10px;display:flex;gap:8px"><button class="btn btn-primary" onclick="toast('Message sent to BFG team')">Send email to BFG</button><button class="btn btn-soft" onclick="toast('Zoho Booking calendar opened')">Book meeting</button></div></div><div class="msg-list"><div class="msg-card"><div class="msg-title">BFG request: Please provide EIN / SS4 letter</div><div class="msg-meta">From Nandini P. · Today</div><div class="msg-body">This is the priority document needed before production starts. You can upload it from the Documents page.</div></div><div class="msg-card"><div class="msg-title">Accounting system access requested</div><div class="msg-meta">From BFG Team · Yesterday</div><div class="msg-body">If you invite BFG as accountant in QuickBooks, you do not need to export and upload the Trial Balance, P&L, Balance Sheet, or General Ledger manually.</div></div></div></div><div class="sidebar"><div class="sb-block"><div class="sb-label">Quick actions</div><button class="btn btn-primary" style="width:100%;margin-bottom:8px" onclick="toast('Zoho Booking calendar opened')">Book a call</button><button class="btn btn-soft" style="width:100%" onclick="showPage('documents')">Go to documents</button></div></div></div>
+</div>
+
+<div class="footer"><div class="fn">BFG Financial Information Platform MVP · statuses update automatically from forms, uploads, access, and review.</div><div><button class="btn btn-soft" onclick="toast('Saved as draft')">Save draft</button> <button class="btn btn-primary" onclick="toast('Submitted to BFG for review')">Submit to BFG</button></div></div>
 
 <script>
-// ─── NAVIGATION ───
-function goTo(n) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById('screen-' + n).classList.add('active');
-  window.scrollTo(0,0);
+let currentEntity=1;
+let entities={1:{name:'Miller Construction LLC',type:'LLC — S-Corp election'},2:{name:'Miller Family Trust',type:'Trust'}};
+let access={qbo:false,plaid:false,stripe:false,payroll:false};
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)}
+function showPage(page){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+page).classList.add('active');document.querySelectorAll('.tn').forEach(n=>n.classList.remove('active'));const nav=document.getElementById('nav-'+page);if(nav)nav.classList.add('active');}
+function goToEin(){showPage('documents');const el=document.getElementById('einCard');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});const input=document.getElementById('einFileInput');if(input)input.click()}
+function openEinUpload(ev){if(ev){ev.preventDefault();ev.stopPropagation()}const input=document.getElementById('einFileInput');if(input)input.click()}
+function einFileSelected(input){const name=input&&input.files&&input.files[0]?input.files[0].name:'';if(name){const fn=document.getElementById('einFileName');if(fn){fn.textContent=name;fn.classList.add('ready')}const badge=document.getElementById('einStatusBadge');if(badge){badge.textContent='Selected';badge.className='badge badge-amber'}toast('EIN / SS4 file selected. Click Submit to BFG when ready.')}}
+function switchEntity(id){currentEntity=id;document.querySelectorAll('.et').forEach(e=>e.classList.remove('active'));document.getElementById('et-'+id).classList.add('active');document.querySelectorAll('.entityText').forEach(el=>el.textContent=entities[id].name);toast('Switched to '+entities[id].name+' — business profile, stakeholders, services and documents are entity-specific')}
+function openModal(){document.getElementById('entityModal').classList.add('show')}function closeModal(){document.getElementById('entityModal').classList.remove('show')}
+function toggleSource(id){const b=document.getElementById('body-'+id);if(b)b.classList.toggle('hide')}
+function openSource(id){showPage('documents');const b=document.getElementById('body-'+id);if(b){b.classList.remove('hide');b.scrollIntoView({behavior:'smooth',block:'center'});}}
+function hidePanels(source){document.querySelectorAll(`[id^="panel-${source}-"]`).forEach(p=>p.classList.remove('show'));document.querySelectorAll(`#body-${source} .method-mini`).forEach(m=>m.classList.remove('selected'))}
+function showPanel(source,type){hidePanels(source);const p=document.getElementById('panel-'+source+'-'+type);if(p)p.classList.add('show');if(event&&event.currentTarget)event.currentTarget.classList.add('selected')}
+
+function markBankGroup(group,label){
+  document.querySelectorAll('[data-bank-group="'+group+'"]').forEach(row=>{
+    row.classList.add('covered');
+    const st=row.querySelector('.acct-status');
+    if(st){st.textContent='Covered';st.className='badge badge-green acct-status'}
+  });
+  document.querySelectorAll('.manual-'+group).forEach(row=>row.classList.add('hide'));
+  const p=document.getElementById('plaidStatus');
+  if(p){p.textContent='Partially covered';p.className='src-badge badge-amber'}
+  const side=document.getElementById('sidePlaid');
+  if(side){side.textContent='Partial';side.style.color='var(--ad)'}
+  const sb=document.getElementById('sbPlaid');
+  if(sb){sb.textContent='Partial access';sb.style.color='var(--ad)'}
+  updateBankInventory();
+  toast(label+' — related manual upload rows hidden');
 }
-
-// ─── TOAST ───
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('visible');
-  clearTimeout(t._timer);
-  t._timer = setTimeout(() => t.classList.remove('visible'), 2400);
+function grantPlaidAll(label){
+  document.querySelectorAll('[data-bank-group]').forEach(row=>{
+    row.classList.add('covered');
+    const st=row.querySelector('.acct-status');
+    if(st){st.textContent='Covered';st.className='badge badge-green acct-status'}
+  });
+  document.querySelectorAll('.manual-acct-row').forEach(row=>row.classList.add('hide'));
+  updateBankInventory();
+  grantAccess('plaid',label);
 }
-
-// ─── SERVICE SELECTION DATA ───
-const ALWAYS_COUNT = 6;
-const svcSel = new Set();
-
-const SVC_DATA = {
-  bk: { label:'Bookkeeping', cls:'dsc-bk', tagCls:'dt-bk', tag:'Bookkeeping',
-    docs:['Bank statements — all accounts','Credit card statements','Loan / line of credit statements','Merchant statements (Stripe, Square)','Vendor invoices and bills received','Expense receipts','QBO / Xero access (setup month)'] },
-  pay: { label:'Payroll', cls:'dsc-pay', tagCls:'dt-pay', tag:'Payroll',
-    docs:['Employee roster with SSNs','W-4 forms — all employees','Timesheets / hours worked','Pay rates and salary structure','State unemployment ID (SUTA)','Bank account for direct deposit'] },
-  ap: { label:'Accounts payable', cls:'dsc-bk', tagCls:'dt-bk', tag:'AP',
-    docs:['All vendor invoices received','Vendor contact and bank details','Business bank account access','Approval authority / PO policy'] },
-  cfo: { label:'Part-time CFO', cls:'dsc-bk', tagCls:'dt-bk', tag:'CFO',
-    docs:['Monthly P&L and balance sheet','Cash flow statements','Business plan / projections','Revenue targets and KPIs'] },
-  btax: { label:'Business tax', cls:'dsc-tax', tagCls:'dt-tax', tag:'Tax',
-    entityDocs: {
-      scorp:['Trial balance and general ledger','Profit and Loss statement','Officer compensation (W-2 wages)','Shareholder loan schedule','Fixed asset list','1099s issued to contractors'],
-      ccorp:['Trial balance and general ledger','Profit and Loss statement','Dividends declared / paid','Board minutes','Fixed asset list','1099s issued to contractors'],
-      llcm:['Trial balance and general ledger','Profit and Loss statement','Partner capital account schedules','Partnership agreement','Fixed asset list','1099s issued to contractors'],
-      default:['Trial balance and general ledger','Profit and Loss statement','Fixed asset list','Vehicle use log (business %)','1099s issued to contractors','Home office details (if applicable)']
-    }
-  },
-  itax: { label:'Individual tax', cls:'dsc-tax', tagCls:'dt-tax', tag:'Tax',
-    docs:['W-2 forms (all employers)','1099-NEC, INT, DIV, B, R forms','Brokerage / investment statements','Form 1098 (mortgage interest)','Property tax records','Charitable contribution receipts','K-1s from partnerships / S-corps','Estimated tax payments made'] },
-  tplan: { label:'Tax planning', cls:'dsc-tax', tagCls:'dt-tax', tag:'Tax plan',
-    docs:['YTD financial statements','Income projections (rest of year)','Estimated tax payments made','Retirement contribution info'] },
-  stax: { label:'Sales tax', cls:'dsc-tax', tagCls:'dt-tax', tag:'Sales tax',
-    docs:['Gross sales by state','Exempt sales documentation','State sales tax registration IDs','POS / ecommerce platform reports'] },
-  audit: { label:'IRS audit', cls:'dsc-irs', tagCls:'dt-irs', tag:'IRS', irs:true,
-    docs:['IRS audit notice (CP letter)','Tax returns — all years under audit','Receipts for questioned deductions','Bank statements — audit period','Response deadline from notice'] },
-  back: { label:'Back taxes', cls:'dsc-irs', tagCls:'dt-irs', tag:'IRS', irs:true,
-    docs:['All IRS notices received','Last filed tax return','W-2s / 1099s for each unfiled year','Bank statements — unfiled years','Total amount owed (IRS transcript)'] },
-  oic: { label:'Offer in compromise', cls:'dsc-irs', tagCls:'dt-irs', tag:'IRS', irs:true,
-    docs:['IRS Form 433-A (financial statement)','3 months bank statements — all accounts','Proof of monthly income','Monthly expense documentation','Property values / mortgage statements','Retirement and investment account values'] },
-  lien: { label:'Liens / levies', cls:'dsc-irs', tagCls:'dt-irs', tag:'IRS', irs:true,
-    docs:['All IRS notices and letters','IRS Form 433-A (financial statement)','3 months bank statements','Proof of income / employment'] },
-  form: { label:'Business formation', cls:'dsc-adv', tagCls:'dt-adv', tag:'Formation',
-    docs:['Proposed business name (3 options)','Registered business address','Co-owner details and ownership %','Initial capital contribution amount','Operating agreement draft (if any)'] },
-  adv: { label:'Business advisory', cls:'dsc-adv', tagCls:'dt-adv', tag:'Advisory',
-    docs:['Current financial statements','Revenue and growth projections','Business plan (if exists)','Loan / credit facility documents'] },
-  estate: { label:'Estate and trust', cls:'dsc-adv', tagCls:'dt-adv', tag:'Estate',
-    docs:['Trust agreement / will copy','EIN for trust / estate','Investment / brokerage statements','Real property valuations','Beneficiary SSNs and details','Date of death / assets list (estate)'] },
-  np: { label:'Non-profit', cls:'dsc-adv', tagCls:'dt-adv', tag:'Non-profit',
-    docs:['IRS 501(c)(3) determination letter','Form 990 (prior year)','Board member list','Program revenue / grant records','Donor records and contribution logs'] },
-};
-
-const ENTITY_NOTES = {
-  scorp:'S-Corp selected — business tax checklist updated to include officer compensation and shareholder loan schedule.',
-  ccorp:'C-Corp selected — business tax checklist updated to include board minutes and dividends declared.',
-  llcm:'Multi-member LLC selected — business tax checklist updated to include partner capital accounts and partnership agreement.',
-  nonprofit:'Non-profit selected — tax filings use Form 990. Select "Non-profit services" below for full compliance support.',
-};
-
-function getDocsForSvc(key) {
-  const s = SVC_DATA[key];
-  if (!s) return [];
-  if (s.entityDocs) {
-    const e = document.getElementById('entitySel').value;
-    return s.entityDocs[e] || s.entityDocs.default;
+function updateBankInventory(){
+  const rows=[...document.querySelectorAll('[data-bank-group]')];
+  const total=rows.reduce((sum,row)=>sum+(parseInt(row.dataset.count||'1',10)||1),0);
+  const covered=rows.reduce((sum,row)=>sum+(row.classList.contains('covered')?(parseInt(row.dataset.count||'1',10)||1):0),0);
+  const el=document.getElementById('bankInventorySummary');
+  if(el)el.textContent=covered+' of '+total+' accounts covered';
+  if(covered===total && total>0){
+    const p=document.getElementById('plaidStatus');
+    if(p){p.textContent='Covered by access';p.className='src-badge badge-green'}
+    const manual=document.getElementById('manual-plaid');if(manual)manual.classList.add('hide');
+    const coveredBox=document.getElementById('covered-plaid');if(coveredBox)coveredBox.classList.add('show');
   }
-  return s.docs || [];
 }
-
-function svcToggle(key, type) {
-  const card = document.getElementById('svc-' + key);
-  if (svcSel.has(key)) {
-    svcSel.delete(key);
-    card.className = 'svc-card';
-    card.querySelector('.sc-chk').textContent = '';
-  } else {
-    svcSel.add(key);
-    card.className = type === 'irs' ? 'svc-card irs-sel' : 'svc-card selected';
-    card.querySelector('.sc-chk').textContent = '✓';
-  }
-  svcRefresh();
+function uploadManualAccount(btn,name){
+  const row=btn.closest('.manual-acct-row');
+  if(row){row.classList.add('uploaded'); const sub=row.querySelector('.manual-acct-sub'); if(sub)sub.textContent='File selected / ready to submit'; btn.textContent='Selected'; btn.disabled=true;}
+  toast('Upload selected for '+name);
 }
-
-function svcRefresh() {
-  const entity = document.getElementById('entitySel').value;
-  const alert = document.getElementById('entityAlert');
-  if (ENTITY_NOTES[entity] && svcSel.has('btax')) {
-    alert.textContent = '⬡ ' + ENTITY_NOTES[entity];
-    alert.style.display = 'block';
-  } else { alert.style.display = 'none'; }
-
-  const container = document.getElementById('svcDocList');
-  const pill = document.getElementById('docCountPill');
-  const note = document.getElementById('svcFootNote');
-  const btn = document.getElementById('svcNextBtn');
-
-  if (!svcSel.size) {
-    container.innerHTML = '<div class="sb-empty"><div class="sb-empty-icon">📋</div><p>Select services on the left — required documents appear here.</p></div>';
-    pill.textContent = ALWAYS_COUNT + ' docs';
-    note.textContent = 'Select at least one service to continue';
-    btn.disabled = true;
-    return;
-  }
-
-  let html = '';
-  let total = ALWAYS_COUNT;
-  svcSel.forEach(key => {
-    const s = SVC_DATA[key];
-    if (!s) return;
-    const docs = getDocsForSvc(key);
-    total += docs.length;
-    html += `<div class="doc-section">
-      <div class="doc-section-header">${s.label}<span class="ds-count ${s.cls}">${docs.length}</span></div>
-      ${docs.map(d => `<div class="doc-item">${d}</div>`).join('')}
-    </div>`;
-  });
-
-  container.innerHTML = html;
-  pill.textContent = total + ' docs';
-  note.textContent = svcSel.size + ' service' + (svcSel.size > 1 ? 's' : '') + ' selected · ' + total + ' documents total';
-  btn.disabled = false;
-}
-
-// ─── DOCUMENT UPLOAD ───
-let docItems = [];
-let docFilter = 'all';
-
-function buildDocScreen() {
-  docItems = [];
-  let id = 0;
-  svcSel.forEach(key => {
-    const s = SVC_DATA[key];
-    if (!s) return;
-    const docs = getDocsForSvc(key);
-    docs.forEach(d => {
-      docItems.push({ id: ++id, name: d, section: s.label, svcKey: key, tagCls: s.tagCls, tag: s.tag, irs: !!s.irs, status: 'pending', file: null });
-    });
-  });
-  // Pre-upload a few for demo realism
-  if (docItems.length > 0) { docItems[0].status='uploaded'; docItems[0].file='bank_stmt_q2.pdf'; }
-  if (docItems.length > 2) { docItems[2].status='uploaded'; docItems[2].file='loan_stmt_jun.pdf'; }
-  renderDocScreen();
-}
-
-function renderDocScreen() {
-  const container = document.getElementById('docChecklist');
-  const sections = [...new Set(docItems.map(d => d.section))];
-  let html = '';
-
-  sections.forEach(sec => {
-    const items = docItems.filter(d => d.section === sec);
-    const vis = items.filter(d => docFilter === 'all' || d.status === docFilter);
-    if (docFilter !== 'all' && !vis.length) return;
-
-    const uploaded = items.filter(d => d.status === 'uploaded').length;
-    html += `<div class="doc-group">
-      <div class="doc-group-hdr">${sec}<span class="dg-progress">${uploaded}/${items.length} uploaded</span></div>`;
-
-    items.forEach(d => {
-      const show = docFilter === 'all' || d.status === docFilter;
-      let iconClass = 'dsi-pending', iconTxt = '↑';
-      if (d.status === 'uploaded') { iconClass = 'dsi-done'; iconTxt = '✓'; }
-      if (d.status === 'skipped') { iconClass = 'dsi-skipped'; iconTxt = '—'; }
-
-      let nameClass = 'doc-name'; let hintText = d.hint || getDocHint(d.name); let hintClass = 'doc-hint';
-      if (d.status === 'uploaded') { nameClass = 'doc-name done'; hintText = 'Uploaded · ' + d.file; hintClass = 'doc-hint uploaded'; }
-      if (d.status === 'skipped') { nameClass = 'doc-name skipped'; hintText = 'Skipped — your team will follow up'; }
-
-      let actions = '';
-      if (d.status === 'uploaded') actions = `<button class="btn-view-sm">View</button><button class="btn-undo-sm" onclick="docAction(${d.id},'undo')">Undo</button>`;
-      else if (d.status === 'skipped') actions = `<button class="btn-undo-sm" onclick="docAction(${d.id},'undo')">Restore</button>`;
-      else actions = `<button class="btn-upload-sm" onclick="docAction(${d.id},'upload')">↑ Upload</button><button class="btn-skip-sm" onclick="docAction(${d.id},'skip')">Skip</button>`;
-
-      html += `<div class="doc-row ${show?'':'is-hidden'}" id="drow-${d.id}">
-        <div class="doc-status-icon ${iconClass}" onclick="docAction(${d.id},'${d.status==='uploaded'?'undo':'upload'}')">${iconTxt}</div>
-        <div class="doc-info">
-          <div class="${nameClass}">${d.name}</div>
-          <div class="${hintClass}">${hintText}</div>
-        </div>
-        <span class="doc-tag ${d.tagCls}">${d.tag}</span>
-        <div class="doc-actions">${actions}</div>
-      </div>`;
-    });
-    html += '</div>';
-  });
-
-  if (!html) html = '<div style="text-align:center;padding:32px;color:var(--text-3);font-size:13px">No documents match this filter.</div>';
-  container.innerHTML = html;
-  updateDocSidebar();
-  updateDocFilters();
-}
-
-function getDocHint(name) {
-  const hints = {
-    'Bank statements': 'Download from online banking · last 3 months',
-    'Credit card': 'All business cards · last 3 months',
-    'Loan': 'Any business loans or credit lines',
-    'W-2': 'All W-2s for the tax year',
-    '1099': 'All 1099 forms received',
-    'IRS': 'The exact letter — include response deadline',
-    'Trial balance': 'Export from your accounting software',
-  };
-  for (const k in hints) { if (name.includes(k)) return hints[k]; }
-  return 'Upload as PDF, JPG, or PNG';
-}
-
-function docAction(id, action) {
-  const d = docItems.find(x => x.id === id);
-  if (!d) return;
-  if (action === 'upload') {
-    d.status = 'uploaded';
-    d.file = d.name.toLowerCase().replace(/[^a-z0-9]+/g,'_').slice(0,22) + '.pdf';
-    showToast(d.name.split(' ').slice(0,4).join(' ') + ' uploaded');
-  } else if (action === 'skip') {
-    d.status = 'skipped';
-    showToast('Skipped — your team will follow up');
-  } else if (action === 'undo') {
-    d.status = 'pending'; d.file = null;
-  }
-  renderDocScreen();
-}
-
-function simulateUpload() {
-  const pending = docItems.filter(d => d.status === 'pending');
-  if (!pending.length) { showToast('All documents uploaded!'); return; }
-  const pick = pending[Math.floor(Math.random() * pending.length)];
-  docAction(pick.id, 'upload');
-}
-
-function setDocFilter(f, btn) {
-  docFilter = f;
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  renderDocScreen();
-}
-
-function updateDocFilters() {
-  const counts = { all: docItems.length, pending: 0, uploaded: 0, skipped: 0 };
-  docItems.forEach(d => counts[d.status]++);
-  ['all','pending','uploaded','skipped'].forEach(f => {
-    const el = document.getElementById('fc-' + f);
-    if (el) el.textContent = '(' + counts[f] + ')';
-  });
-}
-
-function updateDocSidebar() {
-  const total = docItems.length;
-  const uploaded = docItems.filter(d => d.status === 'uploaded').length;
-  const skipped = docItems.filter(d => d.status === 'skipped').length;
-  const pct = total ? Math.round((uploaded / total) * 100) : 0;
-
-  document.getElementById('docProgNum').textContent = uploaded + ' / ' + total;
-  document.getElementById('docProgFill').style.width = pct + '%';
-  document.getElementById('docProgPct').textContent = pct + '%';
-
-  const sections = [...new Set(docItems.map(d => d.section))];
-  let statsHtml = '';
-  sections.forEach(sec => {
-    const items = docItems.filter(d => d.section === sec);
-    const up = items.filter(d => d.status === 'uploaded').length;
-    const tot = items.length;
-    const dotCls = up === tot ? 'sd-green' : up > 0 ? 'sd-amber' : 'sd-gray';
-    statsHtml += `<div class="svc-stat"><span class="svc-stat-label"><span class="stat-dot ${dotCls}"></span>${sec}</span><span class="svc-stat-val">${up}/${tot}</span></div>`;
-  });
-  document.getElementById('docSvcStats').innerHTML = statsHtml;
-
-  const hasIrs = docItems.some(d => d.irs && d.status === 'uploaded');
-  document.getElementById('irsAlert').style.display = hasIrs ? 'block' : 'none';
-
-  const skippedItems = docItems.filter(d => d.status === 'skipped');
-  const skipBlock = document.getElementById('skipBlock');
-  skipBlock.style.display = skippedItems.length ? 'block' : 'none';
-  document.getElementById('skipList').innerHTML = skippedItems.map(d =>
-    `<div class="skip-item">${d.name}</div>`).join('');
-
-  const pending = docItems.filter(d => d.status === 'pending').length;
-  document.getElementById('docFootNote').textContent = pending > 0
-    ? pending + ' document' + (pending > 1 ? 's' : '') + ' still needed — add them from your portal anytime'
-    : 'All documents uploaded — ready to continue';
-}
-
-// ─── BANK CONNECT ───
-let connectedCount = 1;
-function connectBank(id, name) {
-  const opt = document.getElementById(id);
-  opt.className = 'bank-option connected';
-  const btn = opt.querySelector('.bos-connect');
-  if (btn) btn.outerHTML = '<span class="bo-status bos-connected">✓ Connected</span>';
-  connectedCount++;
-  document.getElementById('bankFootNote').textContent = connectedCount + ' account' + (connectedCount > 1 ? 's' : '') + ' connected';
-  showToast(name + ' connected');
-}
-
-function connectSoft(key) {
-  const el = document.getElementById('soft-' + key);
-  if (el) { el.textContent = '✓ Connected'; el.className = 'bo-status bos-connected'; }
-  showToast((key === 'qbo' ? 'QuickBooks Online' : 'Xero') + ' connected — accountant access granted');
-}
-
-function finishOnboarding() {
-  showToast('Setup complete! Taking you to your dashboard…');
-  setTimeout(() => { goTo(1); }, 1800);
-}
+function grantAccess(source,label){access[source]=true;const status=document.getElementById(source+'Status');if(status){status.textContent=label;status.className='src-badge badge-green'}const covered=document.getElementById('covered-'+source);if(covered)covered.classList.add('show');const manual=document.getElementById('manual-'+source);if(manual)manual.classList.add('hide');const side=document.getElementById('side'+cap(source));if(side){side.textContent='Yes';side.style.color='var(--td)'}if(source==='qbo'){document.getElementById('sbQbo').textContent='Access given';document.getElementById('sbQbo').style.color='var(--td)'}if(source==='plaid'){document.getElementById('sbPlaid').textContent='Access given';document.getElementById('sbPlaid').style.color='var(--td)'}updateProgress();toast(label+' — related manual uploads hidden')}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+function updateProgress(){let n=1+(access.qbo?1:0)+(access.plaid?1:0)+(access.stripe?1:0)+(access.payroll?1:0);document.getElementById('sideProgNum').textContent=n+'/6';document.getElementById('sideProgBar').style.width=Math.round(n/6*100)+'%'}
+function copyTxt(txt){navigator.clipboard&&navigator.clipboard.writeText(txt);toast('Copied '+txt)}
 </script>
 </body>
 </html>
