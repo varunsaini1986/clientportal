@@ -166,6 +166,21 @@ svg{display:block}
 .seg button{border:0;background:transparent;border-radius:7px;padding:6px 11px;font-size:12px;font-weight:500;color:var(--muted);transition:.12s}
 .seg button:hover{color:var(--ink)}
 .seg button.on{background:var(--surface);color:var(--pine-deep);font-weight:600;box-shadow:var(--shadow-sm)}
+.qrow{flex-wrap:wrap;row-gap:9px}
+.qsel{border:1px solid var(--line);border-radius:9px;padding:8px 11px;background:var(--surface);font-size:12.5px;min-width:170px;max-width:210px;outline:0;transition:.14s}
+.qsel:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 14%,transparent)}
+.qhelp{display:flex;gap:9px;align-items:flex-start;margin:0 0 12px;padding:10px 12px;background:var(--pine-tint);border:1px solid var(--pine-line);border-radius:10px;color:var(--pine-deep);font-size:12px;line-height:1.5}
+.qhelp .i{flex:none;margin-top:1px;color:var(--pine)}
+.qcount{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--muted);background:var(--veil2);border:1px solid var(--hair);border-radius:8px;padding:6px 11px;margin-bottom:16px}
+.qcount .i{color:var(--pine)}
+.qfollow{margin:2px 0 12px;padding:4px 0 4px 14px;border-left:2px solid var(--accent-line)}
+.qfollow .qrow{border-top:1px solid var(--hair)}
+.qfollow .qrow:first-child{border-top:0}
+.qtext{display:flex;flex-direction:column;gap:6px;padding:12px 0}
+.qtext label{font-size:12.5px;color:var(--ink);font-weight:500}
+.qtext input{border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:13px;background:var(--surface);outline:0;transition:.14s}
+.qtext input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 14%,transparent)}
+.qrows{padding:10px 0 2px}
 
 /* sources / access */
 .source{padding:20px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);margin-bottom:14px;box-shadow:var(--shadow-sm)}
@@ -268,6 +283,44 @@ svg{display:block}
   .aright{grid-column:1/-1;justify-content:flex-start}
   .docrow{grid-template-columns:1fr auto}
 }
+
+/* ---------- income step ---------- */
+.incgroup{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);margin-bottom:14px;box-shadow:var(--shadow-sm);overflow:hidden}
+.incgroup-head{display:flex;align-items:center;gap:13px;padding:15px 18px;border-bottom:1px solid var(--hair);background:var(--veil)}
+.incgroup-head .dic{width:38px;height:38px;border-radius:10px;background:var(--surface);border:1px solid var(--line);color:var(--accent);display:grid;place-items:center;flex:none}
+.incgroup-head b{font-size:14.5px;font-weight:600}
+.inclist{padding:2px 18px 8px}
+.itype{border-bottom:1px solid var(--hair)}
+.itype:last-child{border-bottom:0}
+.itype-q{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:14px 0;flex-wrap:wrap;row-gap:9px}
+.itype-q>span{font-size:13.5px;line-height:1.42}
+.itype.open>.itype-q{padding-bottom:10px}
+.ireveal{padding:0 0 16px;animation:ifade .18s ease}
+@keyframes ifade{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+.idocs{background:var(--veil);border:1px solid var(--hair);border-radius:11px;padding:13px 15px;margin-bottom:10px}
+.idocs>b{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);font-weight:600;display:block;margin-bottom:7px}
+.idocs ul{margin:0;padding-left:18px;color:var(--ink);font-size:13px;line-height:1.75}
+.flag{display:flex;gap:9px;align-items:flex-start;border-radius:10px;padding:10px 13px;font-size:12.5px;line-height:1.5;margin-bottom:8px}
+.flag:last-child{margin-bottom:0}
+.flag svg{flex:none;margin-top:1px}
+.flag.miss{background:var(--brass-tint);border:1px solid var(--brass-line);color:#7c5514}
+.flag.miss svg{stroke:var(--brass)}
+.flag.mistake{background:#fdeceb;border:1px solid #f3cbc8;color:#9f302c}
+.flag.mistake svg{stroke:#c53f37}
+.flag b{font-weight:600}
+.finhint{display:flex;gap:9px;align-items:flex-start;background:var(--pine-tint);border:1px solid var(--pine-line);border-radius:10px;padding:10px 13px;font-size:12.5px;line-height:1.5;color:var(--pine-deep);margin-bottom:8px}
+.finhint svg{flex:none;margin-top:1px;stroke:var(--pine)}
+.finhint b{font-weight:600}
+
+/* ---------- mobile step bar ---------- */
+.mbar{display:none}
+@media(max-width:760px){
+  .mbar{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:35;background:var(--surface);border-bottom:1px solid var(--line);padding:10px 18px}
+  .mbar .mstep{font-size:12.5px;font-weight:600;white-space:nowrap;color:var(--ink)}
+  .mbar .mtrack{flex:1;height:6px;background:var(--veil2);border:1px solid var(--hair);border-radius:999px;overflow:hidden}
+  .mbar .mtrack i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .3s ease}
+  .mbar .mnow{white-space:nowrap;max-width:40%;overflow:hidden;text-overflow:ellipsis}
+}
 </style>
 </head>
 <body>
@@ -291,6 +344,7 @@ svg{display:block}
 </header>
 
 <nav class="entitybar" id="entityBar"></nav>
+<div class="mbar" id="mbar"></div>
 
 <div class="layout">
   <aside class="rail">
@@ -301,11 +355,7 @@ svg{display:block}
   <main class="main">
     <section class="header" id="header"></section>
     <div class="context" id="contextRule"></div>
-    <section id="panel-0" class="panel active"></section>
-    <section id="panel-1" class="panel"></section>
-    <section id="panel-2" class="panel"></section>
-    <section id="panel-3" class="panel"></section>
-    <section id="panel-4" class="panel"></section>
+    <section id="panel" class="panel active"></section>
     <div class="navbuttons">
       <button class="btn secondary" onclick="prevStep()"><svg class="i i-sm" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Back</button>
       <button class="btn" onclick="nextStep()">Continue<svg class="i i-sm" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
@@ -341,26 +391,139 @@ svg{display:block}
    Emoji icon fields replaced with SVG icon *names*.
 ============================================================ */
 const profiles={
-  james:{type:'person',dot:'blue',accent:'#3f6ea8',name:'James Miller',short:'James',subtitle:'Individual profile',services:['Personal Tax Return','Proactive Tax Planning'],complete:55,
-    rule:'This tab shows only James\u2019s personal services and personal tax and planning questions. No shareholder form and no business EIN/SS4 appear here.',
+  james:{type:'person',dot:'blue',accent:'#3f6ea8',name:'James Miller',short:'James',subtitle:'Individual profile',services:['Personal Tax Return','Proactive Tax Planning','Estimated Tax','Tax Resolution'],complete:55,
+    rule:'This tab shows only James\u2019s personal services and personal tax, planning, estimated-tax and resolution questions. No shareholder form and no business EIN/SS4 appear here.',
     basics:[
       ['user','Personal information','Shared contact profile used across all personal services.','Complete',['Shared','Portal form'],'review'],
-      ['rings','Spouse / filing information','Needed only because personal tax is opted in and filing status may be joint.','Action needed',['Personal tax','Portal form'],'open']
+      ['rings','Spouse / filing information','Spouse identity and filing status \u2014 needed when the return may be joint.','Action needed',['Personal tax','Portal form'],'open'],
+      ['users','Dependents','Everyone you claim \u2014 children, relatives or others who qualify. Kept separate from spouse.','Action needed',['Personal tax','Portal form'],'open']
     ],
     notRelevant:'Business EIN/SS4, the business profile and shareholders stay off the personal tab \u2014 they belong to business entities, not personal tax.',
     questions:[
-      ['Filing status and family','Are you filing jointly?','Do you have dependents?','Did you move states during the year?'],
-      ['Income documents','Do you have W-2 income?','Do you have 1099/self-employment income?','Any K-1s from businesses or trusts?'],
-      ['Investment / property','Any brokerage statements?','Any rental property income?','Mortgage interest or property tax?'],
-      ['Planning inputs','Do you want tax planning for next year?','Any estimated payments already made?','Any major life or income changes expected?']
+      ['Filing & household',
+        {q:'What is your expected filing status?',type:'select',options:['Single','Married filing jointly','Married filing separately','Head of household','Qualifying surviving spouse','Not sure \u2014 BFG can advise']},
+        {q:'Did you live or work in more than one state this year?',type:'select',options:['No, one state all year','Moved to a new state','Worked in multiple states','Not sure']},
+        'Are you (or your spouse) age 65+ or legally blind?'],
+      ['Deductions & credits',
+        {q:'Do you expect to take the standard deduction or itemize?',type:'select',options:['Standard deduction','Itemize','Not sure \u2014 BFG will optimize']},
+        'Mortgage interest or property tax (1098)?',
+        'Charitable contributions (cash or non-cash)?',
+        'Large out-of-pocket medical expenses?',
+        'Education costs or student loan interest (1098-T / 1098-E)?',
+        'Retirement, IRA or HSA contributions?',
+        'Childcare or dependent-care expenses?',
+        'Energy-efficient home or electric-vehicle purchases?'],
+      ['Estimated tax',
+        {q:'Do you currently make quarterly estimated payments?',type:'select',options:['Yes, every quarter','Sometimes','No','Not sure']},
+        'Have you made any estimated payments so far this year?',
+        {q:'Would you like BFG to calculate your quarterly vouchers?',type:'yn',
+          help:{on:['Yes'],text:'BFG will project your liability and prepare quarterly Form 1040-ES vouchers so you avoid underpayment penalties.'}},
+        'Do you expect a major income change that affects your estimates?'],
+      ['Tax resolution',
+        {q:'Have you received any IRS or state notices or letters?',type:'yn',
+          follow:{on:['Yes'],q:[
+            {q:'What does the notice concern?',type:'select',options:['Balance due','Return under review','Identity verification','Audit / examination','Not sure']},
+            'Can you upload a copy of the notice?']}},
+        {q:'Do you owe back taxes from prior years?',type:'select',options:['No','Yes \u2014 under $10k','Yes \u2014 $10k to $50k','Yes \u2014 over $50k','Not sure']},
+        {q:'Any unfiled prior-year returns?',type:'yn',
+          follow:{on:['Yes'],q:[
+            {q:'Roughly how many years are unfiled?',type:'select',options:['1','2','3','4 or more','Not sure']}]}},
+        'Any liens, levies or wage garnishments?',
+        'Are you already in an IRS payment plan / installment agreement?'],
+      ['Life & planning',
+        'Any major life changes (marriage, divorce, birth, death)?',
+        'Did you buy or sell a home or business this year?',
+        'Did you start or close a business this year?',
+        'Do you expect a large income change next year?',
+        'Do you want proactive planning to lower next year\u2019s tax?']
+    ],
+    income:[
+      {id:'emp',icon:'user',title:'Employment',blurb:'Wages and salary from an employer, reported on a W-2.',
+        types:[
+          {id:'w2',q:'W-2 wages from one or more employers?',
+            docs:['Every W-2 \u2014 you and your spouse, one per employer','Final pay stub for any W-2 you can\u2019t locate'],
+            flags:[['mistake','RSU, ESPP or stock options? Brokers often report $0 cost basis and tax you twice. Bring the equity/broker supplement so we correct it.'],['miss','More than one employer can mean you overpaid Social Security tax \u2014 we recover the excess.']]}
+        ]},
+      {id:'se',icon:'receipt',title:'Self-employment & side jobs',blurb:'Freelance, contractor, gig work, online sales, royalties or bartering.',
+        types:[
+          {id:'nec',q:'Freelance, contractor or 1099-NEC income?',
+            docs:['All 1099-NEC forms','Income summary or bookkeeping file (profit & loss)','Expense records, mileage log and asset purchases'],
+            flags:[['miss','Home office, vehicle mileage, self-employed health insurance and retirement contributions are all deductible \u2014 bring the records.'],['mistake','Paid a contractor $600 or more? You may owe them a 1099-NEC. We handle the filing so you avoid penalties.']]},
+          {id:'k1099',q:'Payments through apps or online sales (1099-K)?',
+            docs:['All 1099-K forms \u2014 PayPal, Venmo, Stripe, eBay, Etsy, etc.'],
+            flags:[['mistake','1099-K income often overlaps your 1099-NEC \u2014 we make sure the same dollars aren\u2019t counted twice.'],['miss','Selling personal items at a loss isn\u2019t taxable \u2014 keep those separate from business sales.']]},
+          {id:'roy',q:'Royalties, or income from renting personal property?',
+            docs:['1099-MISC (royalties in Box 2)','Records of any equipment or items rented out'],flags:[]}
+        ]},
+      {id:'biz',icon:'building',title:'Business / pass-through (K-1)',blurb:'Income passed through from a partnership, S-corp, estate or trust.',
+        types:[
+          {id:'k1',q:'Any Schedule K-1 income?',
+            docs:['Every federal and state K-1','Basis and at-risk schedules','Prior-year K-1s if available'],
+            flags:[['miss','K-1s often arrive late because the entity is on extension \u2014 tell us now so we can plan the timeline.'],['mistake','A K-1 from another state can trigger a nonresident state return.']]}
+        ]},
+      {id:'inv',icon:'chart',title:'Investment & property income',blurb:'Interest, dividends, sales, crypto, rentals and home sales.',
+        types:[
+          {id:'int',q:'Interest income (1099-INT)?',docs:['All 1099-INT and 1099-OID forms'],
+            flags:[['miss','Tax-exempt muni interest is still reported and can change how much of your Social Security is taxed.']]},
+          {id:'div',q:'Dividends (1099-DIV)?',docs:['All 1099-DIV forms'],
+            flags:[['miss','Foreign tax paid on dividends is usually recoverable as a credit.']]},
+          {id:'capg',q:'Sold stocks, funds or other investments (1099-B)?',
+            docs:['Consolidated 1099 from each brokerage','Cost-basis statements, especially for non-covered lots','Records for any inherited or gifted assets'],
+            flags:[['mistake','Missing or wrong cost basis is the single biggest overpayment \u2014 non-covered lots, RSUs and inherited assets all need special handling.'],['miss','Capital losses from prior years carry forward \u2014 bring last year\u2019s return.']]},
+          {id:'equity',q:'Exercised or sold equity comp (RSU / ESPP / ISO / NSO)?',
+            docs:['Form 3922 (ESPP) and Form 3921 (ISO)','1099-B and the broker supplemental statement'],
+            flags:[['mistake','Exercising ISOs can trigger AMT even before you sell \u2014 we model it in advance.']]},
+          {id:'crypto',q:'Bought, sold, traded, received or spent crypto / digital assets?',
+            docs:['Full transaction history (CSV) from every exchange and wallet','1099-DA if you received one','Records of staking, mining, airdrops or NFT activity'],
+            flags:[['mistake','Every disposal is taxable \u2014 including crypto-to-crypto trades and paying for things with crypto.'],['miss','Staking and airdrop rewards are ordinary income at the value received.']]},
+          {id:'rental',q:'Own rental or investment real estate?',
+            docs:['Rents received and all operating expenses','Mortgage interest (1098), property tax and insurance','Prior depreciation schedule and purchase/closing documents'],
+            flags:[['miss','Improvements are capitalized and depreciated \u2014 keep those receipts separate from ordinary repairs.'],['mistake','Personal use of the property limits what you can deduct \u2014 track rented vs personal days.']],
+            rows:'props'},
+          {id:'homesale',q:'Sold a home this year (1099-S)?',
+            docs:['Closing/settlement statements for both purchase and sale','Receipts for improvements made over the years'],
+            flags:[['miss','Up to $250k of gain ($500k married) on your main home may be excluded \u2014 improvement records reduce the taxable rest.']]}
+        ]},
+      {id:'ben',icon:'landmark',title:'Benefits paid to you',blurb:'Retirement, Social Security, unemployment and similar benefits.',
+        types:[
+          {id:'r1099',q:'Retirement, pension or annuity distributions (1099-R)?',
+            docs:['All 1099-R forms','Records of any rollover or Roth conversion'],
+            flags:[['mistake','Rollovers are frequently miscoded as taxable \u2014 we fix the reporting.'],['miss','A charitable distribution (QCD) from your IRA may not show as tax-free on the form.']]},
+          {id:'ssa',q:'Social Security or railroad benefits (SSA-1099)?',docs:['SSA-1099 or RRB-1099'],
+            flags:[['miss','Up to 85% of benefits can be taxable depending on your other income.']]},
+          {id:'unemp',q:'Unemployment compensation (1099-G)?',docs:['1099-G, Box 1'],flags:[]},
+          {id:'life',q:'Received or surrendered a life-insurance policy?',
+            docs:['1099-R or 1099-INT if one was issued','The policy statement'],
+            flags:[['miss','A death benefit is usually tax-free, but interest and surrender gains are taxable.']]}
+        ]},
+      {id:'other',icon:'files',title:'Other income',blurb:'Refunds, canceled debt, settlements, scholarships, gambling and more.',
+        types:[
+          {id:'strefund',q:'State tax refund last year (1099-G, Box 2)?',docs:['1099-G, Box 2'],
+            flags:[['miss','Only taxable if you itemized last year \u2014 we check before including it.']]},
+          {id:'debt',q:'Canceled or forgiven debt (1099-C)?',docs:['1099-C'],
+            flags:[['miss','If you were insolvent when the debt was forgiven, some or all may be excludable (Form 982).']]},
+          {id:'alimony',q:'Alimony received?',docs:['Divorce decree showing the date it was finalized'],
+            flags:[['mistake','Alimony is taxable only for divorces finalized before 2019.']]},
+          {id:'settle',q:'Legal settlement or court award?',docs:['The settlement agreement','1099-MISC if issued'],
+            flags:[['miss','Physical-injury damages are usually tax-free; lost wages and punitive damages are not.']]},
+          {id:'scholar',q:'Taxable scholarships, grants or fellowships?',docs:['1098-T','Scholarship award statements'],
+            flags:[['miss','Amounts used for room and board, or paid for services, are taxable.']]},
+          {id:'gambling',q:'Gambling, lottery or prize winnings (W-2G)?',docs:['W-2G forms','Win/loss statement or your own gambling log'],
+            flags:[['miss','Losses are deductible only if you itemize, and only up to your winnings.']]},
+          {id:'othermisc',q:'Other income not listed (jury duty, hobby, board fees, foreign income)?',
+            docs:['Any statements or 1099s received','Details of foreign accounts over $10k (FBAR) if applicable'],flags:[]}
+        ]}
     ],
     sources:[
-      {key:'personalUpload',icon:'file',title:'Personal tax documents',desc:'Most personal tax documents are uploaded individually, unless BFG already has them from the prior year.',email:'documents@bfgtax.com',methods:['upload','email','ask']},
-      {key:'irs',icon:'landmark',title:'IRS / state notice access',desc:'If you have IRS or state notices, upload them or ask BFG to review.',email:'tax@bfgtax.com',methods:['upload','email','ask']}
+      {key:'personalUpload',icon:'file',title:'Income & deduction documents',desc:'W-2s, 1099s, K-1s, 1098s and other tax forms. Uploaded individually unless BFG already has them from the prior year.',email:'documents@bfgtax.com',methods:['upload','email','ask']},
+      {key:'irs',icon:'landmark',title:'IRS / state notice access',desc:'For estimated tax and resolution: notices, transcripts and payment-plan details.',email:'tax@bfgtax.com',methods:['upload','email','ask']}
     ],
     docs:[
-      {title:'James Miller \u2014 Personal tax documents',key:'personalUpload',items:['W-2 forms','1099 forms','Brokerage tax statements','Mortgage interest / property tax documents','Estimated tax payment records','Spouse SSN/date of birth and income documents if filing jointly']},
-      {title:'James Miller \u2014 Tax planning documents',key:'none',items:['Current year paystub or YTD income summary','Estimated income for rest of year','Retirement contribution details','Major deductions or planned purchases']}
+      {title:'James Miller \u2014 Income documents',key:'personalUpload',items:['W-2 forms','1099-NEC / self-employment income','1099-INT / 1099-DIV (interest & dividends)','1099-B brokerage / crypto statements','K-1 statements','1099-R retirement distributions','SSA-1099 Social Security','1099-G unemployment','Other income statements']},
+      {title:'James Miller \u2014 Deduction & credit documents',key:'personalUpload',items:['1098 mortgage interest & property tax','Charitable contribution receipts','Medical expense summary','1098-T / 1098-E education','IRA / HSA / retirement contribution records','Childcare provider statement','Energy / EV credit receipts']},
+      {title:'James Miller \u2014 Estimated tax',key:'none',items:['Estimated payment records (federal & state)','Current-year paystub or YTD income summary','Projected income for the rest of the year']},
+      {title:'James Miller \u2014 Tax resolution',key:'irs',items:['IRS or state notices / letters','Prior-year unfiled return details','Existing payment plan / installment agreement','Any lien, levy or garnishment notices']},
+      {title:'James Miller \u2014 Tax planning',key:'none',items:['Retirement contribution details','Major deductions or planned purchases','Expected life or income changes']}
     ]
   },
   construction:{type:'business',dot:'green',accent:'#1f6a4c',name:'Miller Construction LLC',short:'Miller Construction',subtitle:'Business entity',services:['After-the-fact Accounting','Financial Statement Preparation','Business Tax Return'],complete:42,
@@ -372,10 +535,23 @@ const profiles={
     ],
     notRelevant:'Personal tax questions are not shown under this business tab \u2014 they stay under James Miller.',
     questions:[
-      ['Accounting system','Do you already use QuickBooks Online or Xero?','Should BFG invite/access your file?','Do you need BFG to set up QBO/Xero for you?'],
-      ['Banks and credit cards','How many bank accounts does this entity use?','How many business credit cards?','Can BFG access them through Plaid or bank login?'],
-      ['Operations / records','Do you have payroll?','Do you use Stripe, PayPal, Square, Shopify or Amazon?','Do you track inventory, A/R or A/P?'],
-      ['Business tax','Was a prior business tax return filed?','Any fixed assets, vehicles, loans or leases?','Any owner/shareholder changes this year?']
+      ['Accounting system',
+        {q:'Which accounting system do you use today?',type:'select',
+          options:['QuickBooks Online','Xero','Another accounting system','Spreadsheets only','No \u2014 not using one yet','Not sure'],
+          help:{on:['Spreadsheets only','No \u2014 not using one yet','Not sure'],text:'No problem \u2014 BFG can set up and configure QuickBooks Online or Xero for you as part of onboarding, then keep it current for you.'}},
+        'Should BFG be invited to access your accounting file?',
+        {q:'Who keeps the books today?',type:'select',options:['I do it myself','In-house bookkeeper','Another accountant / firm','Nobody yet','Not sure']}],
+      ['Banks and credit cards',
+        {q:'How many bank accounts does this entity use?',type:'select',options:['0','1','2','3','4 or more']},
+        {q:'How many business credit cards?',type:'select',options:['0','1','2','3','4 or more']},
+        {q:'How should BFG get bank / card activity?',type:'select',options:['Plaid connection','Bank login','I will upload statements','Not sure \u2014 BFG can advise']}],
+      ['Operations / records',
+        {q:'Do you run payroll?',type:'select',
+          options:['No payroll','Gusto','ADP','Paychex','Another provider','No \u2014 please help me set one up'],
+          help:{on:['No \u2014 please help me set one up'],text:'BFG can help you choose and set up a payroll provider (Gusto, ADP or Paychex) and connect it so payroll reports flow in automatically.'}},
+        {q:'Which payment processors do you use?',type:'select',options:['None','Stripe','PayPal','Square','Shopify','Amazon','Multiple / other']},
+        'Do you track inventory, A/R or A/P?'],
+      ['Business tax','Was a prior business tax return filed?','Any fixed assets, vehicles, loans or leases?','Any owner / shareholder changes this year?']
     ],
     sources:[
       {key:'qbo',icon:'chart',title:'QuickBooks Online / Xero',desc:'Access covers Trial Balance, P&L, Balance Sheet, General Ledger and Chart of Accounts.',email:'accounting@bfgtax.com',methods:['invite','login','api','upload']},
@@ -400,10 +576,18 @@ const profiles={
     ],
     notRelevant:'Business shareholders and business accounting questions stay off this tab unless the trust also owns a business service.',
     questions:[
-      ['Trust return basics','Was a prior trust return filed?','Is this a grantor or non-grantor trust?','Any trustee changes during the year?'],
-      ['Income and assets','Any trust bank accounts?','Any brokerage or investment accounts?','Any rental or business income?'],
-      ['Beneficiaries','Will K-1s be issued?','Any distributions to beneficiaries?','Do we have beneficiary addresses and SSNs/EINs?'],
-      ['Documents','Do you have the trust agreement?','Any amendments this year?','Any notices from IRS/state?']
+      ['Trust return basics',
+        'Was a prior trust return filed?',
+        {q:'Is this a grantor or non-grantor trust?',type:'select',options:['Grantor','Non-grantor','Not sure \u2014 BFG can determine']},
+        'Any trustee changes during the year?'],
+      ['Income and assets',
+        {q:'How many trust bank accounts?',type:'select',options:['0','1','2','3 or more']},
+        'Any brokerage or investment accounts?','Any rental or business income?'],
+      ['Beneficiaries',
+        'Will K-1s be issued?',
+        {q:'Any distributions to beneficiaries?',type:'select',options:['None','Some income distributed','All income distributed','Not sure']},
+        'Do we have beneficiary addresses and SSNs / EINs?'],
+      ['Documents','Do you have the trust agreement?','Any amendments this year?','Any notices from IRS / state?']
     ],
     sources:[
       {key:'trustBank',icon:'bank',title:'Trust bank / brokerage accounts',desc:'Trust bank or brokerage access can replace manual monthly statements.',email:'documents@bfgtax.com',methods:['login','upload','ask']},
@@ -415,16 +599,31 @@ const profiles={
     ]
   }
 };
-const steps=[['Confirm basics','Only relevant forms'],['Answer questions','For this tab'],['Access choices','Invite, log in or upload'],['Upload files','Only what remains'],['Submit','Send to BFG']];
+/* Steps are per-entity: only individuals get the taxable-income step. */
+const STEP_META={
+  basics:{title:'Confirm basics',sub:'Only relevant forms'},
+  income:{title:'Income sources',sub:'Types of taxable income'},
+  questions:{title:'Answer questions',sub:'For this tab'},
+  access:{title:'Access choices',sub:'Invite, log in or upload'},
+  uploads:{title:'Upload files',sub:'Only what remains'},
+  submit:{title:'Submit',sub:'Send to BFG'}
+};
+function stepsFor(k){
+  return profiles[k].type==='person'
+    ? ['basics','income','questions','access','uploads','submit']
+    : ['basics','questions','access','uploads','submit'];
+}
 let active='james';let current=0;
 let openForm=null; /* "profileKey:index" of the currently expanded basics form */
 const formData={
-  james:{deps:[]},
+  james:{deps:[],props:[]},
   construction:{owners:[{name:'',pct:'',role:'',tax:'',contact:''}],respParty:0},
   trust:{trustees:[{name:'',tax:'',role:'',contact:''}],benes:[{name:'',tax:'',rel:'',contact:'',addr:''}]}
 };
-const sourceState={qbo:'invite',bank:'plaid',processor:'login',payroll:'invite',personalUpload:'upload',irs:'upload',trustBank:'upload',trustDocs:'upload'};
-const pct=[20,40,60,80,100];
+const sourceState={qbo:'invite',bank:'plaid',processor:'login',payroll:'invite',personalUpload:'upload',irs:'upload',trustBank:'upload',trustDocs:'upload',finPersonal:'upload'};
+const incomeState={};   /* taxable-income toggles, keyed by type id */
+const credState={};     /* secure-login fields, keyed by source key */
+const uploadState={};    /* uploaded file names, keyed by docrow id */
 
 /* ---------- SVG icon library ---------- */
 const P={
@@ -477,15 +676,18 @@ function setActive(k){active=k;current=0;openForm=null;renderAll()}
 
 /* ---------- stepper ---------- */
 function renderSteps(){
-  $id('steps').innerHTML=steps.map((s,i)=>`
+  const s=stepsFor(active);
+  $id('steps').innerHTML=s.map((key,i)=>{const m=STEP_META[key];return `
     <button class="step ${i===current?'active':''} ${i<current?'done':''}" onclick="goStep(${i})">
       <span class="stepnum">${i<current?svg('check','i-sm'):i+1}</span>
-      <span class="lbl"><b>${s[0]}</b><span>${s[1]}</span></span>
-    </button>`).join('');
+      <span class="lbl"><b>${m.title}</b><span>${m.sub}</span></span>
+    </button>`;}).join('');
 }
-function goStep(i){current=i;renderAll(false)}
-function nextStep(){current=Math.min(4,current+1);renderAll(false)}
-function prevStep(){current=Math.max(0,current-1);renderAll(false)}
+function clampStep(i){const n=stepsFor(active).length;return Math.max(0,Math.min(n-1,i))}
+function padStep(){return String(current+1).padStart(2,'0')}
+function goStep(i){current=clampStep(i);renderAll()}
+function nextStep(){current=clampStep(current+1);renderAll()}
+function prevStep(){current=clampStep(current-1);renderAll()}
 
 /* ---------- header band + readiness ring ---------- */
 function renderHeader(){
@@ -528,20 +730,23 @@ function renderSide(){
     <div class="sprofile-sub"><span class="dot" style="background:${p.accent}"></span>${p.subtitle}</div>
     ${p.services.map(s=>`<div class="pline"><span>${s}</span><span class="chip ok">${svg('check','i-sm')}Opted in</span></div>`).join('')}`;
   $id('tabRules').innerHTML=p.notRelevant;
-  $id('stepText').textContent=`Step ${current+1} of 5`;
-  $id('progressBar').style.width=pct[current]+'%';
+  const n=stepsFor(active).length;
+  $id('stepText').textContent=`Step ${current+1} of ${n}`;
+  $id('progressBar').style.width=((current+1)/n*100)+'%';
+}
+function renderMobileBar(){
+  const el=$id('mbar');if(!el)return;
+  const s=stepsFor(active);
+  el.innerHTML=`<span class="mstep">Step ${current+1} of ${s.length}</span>
+    <div class="mtrack"><i style="width:${(current+1)/s.length*100}%"></i></div>
+    <span class="tiny muted mnow">${STEP_META[s[current]].title}</span>`;
 }
 
-/* ---------- panel 0: basics ---------- */
-function chipClassFor(txt){
-  if(txt.includes('Complete'))return 'ok';
-  if(txt.includes('Optional'))return 'warn';
-  return 'neutral';
-}
+/* ---------- basics ---------- */
 function renderPanel0(){
   const p=profiles[active];
-  $id('panel-0').innerHTML=`
-    <div class="phead"><div class="num">Step 01</div><h2>Confirm the basics for ${p.name}</h2><p>Only the forms and fields that apply to this tab are shown.</p></div>
+  $id('panel').innerHTML=`
+    <div class="phead"><div class="num">Step ${padStep()}</div><h2>Confirm the basics for ${p.name}</h2><p>Only the forms and fields that apply to this tab are shown.</p></div>
     ${p.notRelevant?`<div class="callout">${svg('check','i-sm')}<div><b>Kept simple.</b> ${p.notRelevant}</div></div>`:''}
     <div>${p.basics.map((b,i)=>{
       const pri=b[1].includes('EIN');
@@ -563,24 +768,103 @@ function renderPanel0(){
 }
 function toggleForm(i){const k=active+':'+i;openForm=(openForm===k)?null:k;renderPanel0()}
 
+/* ---------- income (taxable income types) ---------- */
+/* Income types where read-only bank/brokerage access genuinely helps BFG
+   verify income and find deductions. Drives the conditional access source
+   and the hint below. It complements the forms, it does not replace them. */
+const FIN_TYPES=new Set(['nec','k1099','rental','int','div','capg','crypto']);
+const FIN_SOURCE={key:'finPersonal',icon:'bank',title:'Bank & brokerage access',
+  desc:'Read-only access or statements. Lets BFG verify your self-employment, rental and investment income and catch deductions you might miss. BFG can view, never move money.',
+  email:'documents@bfgtax.com',methods:['plaid','login','upload','ask']};
+function finNeeded(){
+  const inc=profiles[active].income;if(!inc)return false;
+  return inc.some(g=>g.types.some(t=>FIN_TYPES.has(t.id)&&incomeState[t.id]==='Yes'));
+}
+function sourcesFor(){
+  const p=profiles[active];
+  if(p.type==='person'&&finNeeded())return [p.sources[0],FIN_SOURCE,...p.sources.slice(1)];
+  return p.sources;
+}
+function cleanTitle(q){return q.replace(/\?$/,'').replace(/\s*\([^)]*\)\s*$/,'').trim();}
+function docsFor(){
+  const p=profiles[active];
+  if(p.type!=='person')return p.docs;
+  const groups=[];
+  (p.income||[]).forEach(g=>g.types.forEach(t=>{
+    if(incomeState[t.id]==='Yes'&&t.docs&&t.docs.length)
+      groups.push({title:cleanTitle(t.q),key:'personalUpload',items:t.docs});
+  }));
+  p.docs.forEach(d=>{if(!/Income documents/.test(d.title))groups.push(d);});
+  if(groups.length===0)groups.push({title:'Your document list builds itself',key:'none',
+    items:['Go back to Income sources and mark what applies \u2014 the exact documents will appear here.']});
+  return groups;
+}
+const PROP_ITEM={arr:'props',label:'Property',addLabel:'Add property',intro:'Add each rental or investment property with its address.',
+  tmpl:{addr:'',ptype:'Single-family',rent:''},
+  fields:[
+    {f:'addr',label:'Property address',full:true,ph:'Street, city, state, ZIP'},
+    {f:'ptype',label:'Property type',type:'select',options:['Single-family','Multi-family','Condo / townhome','Commercial','Land','Vacation / short-term','Other']},
+    {f:'rent',label:'Annual rent collected',ph:'$'}]};
+function setIncome(id,v){incomeState[id]=v;renderIncome()}
+function incomeFlag(f){
+  const mistake=f[0]==='mistake';
+  return `<div class="flag ${f[0]}">${svg(mistake?'ban':'bulb','i-sm')}<span>${mistake?'<b>Common mistake.</b> ':'<b>Commonly missed.</b> '}${f[1]}</span></div>`;
+}
+function incomeReveal(t){
+  const docs=`<div class="idocs"><b>Have these ready</b><ul>${t.docs.map(d=>`<li>${d}</li>`).join('')}</ul></div>`;
+  const extra=t.rows==='props'?rowsBlock(PROP_ITEM):'';
+  const fin=FIN_TYPES.has(t.id)?`<div class="finhint">${svg('bank','i-sm')}<span>BFG can verify this with <b>read-only</b> bank or brokerage access, and often finds deductions you\u2019d miss. You\u2019ll choose whether to grant it in the Access step \u2014 uploading the forms still works too.</span></div>`:'';
+  const flags=(t.flags||[]).map(incomeFlag).join('');
+  return `<div class="ireveal">${docs}${extra}${fin}${flags}</div>`;
+}
+function renderIncomeType(t){
+  const val=incomeState[t.id];const open=val==='Yes';
+  return `<div class="itype ${open?'open':''}">
+    <div class="itype-q"><span>${t.q}</span>
+      <div class="seg">${['Yes','No','Not sure'].map(o=>`<button class="${val===o?'on':''}" onclick="setIncome('${t.id}','${o}')">${o}</button>`).join('')}</div>
+    </div>
+    ${open?incomeReveal(t):''}
+  </div>`;
+}
+function renderIncomeGroup(g){
+  return `<div class="incgroup">
+    <div class="incgroup-head"><div class="dic">${svg(g.icon)}</div><div><b>${g.title}</b><p class="tiny muted" style="margin:2px 0 0">${g.blurb}</p></div></div>
+    <div class="inclist">${g.types.map(renderIncomeType).join('')}</div>
+  </div>`;
+}
+function renderIncome(){
+  const p=profiles[active];const groups=p.income||[];
+  let total=0,done=0;
+  groups.forEach(g=>g.types.forEach(t=>{total++;if(incomeState[t.id])done++;}));
+  $id('panel').innerHTML=`
+    <div class="phead"><div class="num">Step ${padStep()}</div><h2>What income did you have this year?</h2><p>Tell us which of these apply \u2014 we\u2019ll ask only for the documents each one needs, and flag the things clients most often miss. When unsure, choose <b>Not sure</b> and BFG will confirm.</p></div>
+    <div class="callout">${svg('shield','i-sm')}<div><b>Nothing here is filed yet.</b> Answering <b>Yes</b> just reveals what to gather \u2014 you upload it in a later step.</div></div>
+    <div class="qcount">${svg('check','i-sm')} ${done} of ${total} answered</div>
+    ${groups.map(renderIncomeGroup).join('')}`;
+}
+
 /* ---------- small binding helpers ---------- */
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
 function fv(f){return (formData[active]&&formData[active][f])||''}
 function setF(f,v){(formData[active]=formData[active]||{})[f]=v}
+function cred(k,f){return (credState[k]&&credState[k][f])||''}
+function setCred(k,f,v){(credState[k]=credState[k]||{})[f]=v}
 function fld(f,lbl,ph,cls,full){return `<div class="field ${full?'full':''}"><label>${lbl}</label><input class="${cls||''}" value="${esc(fv(f))}" placeholder="${ph||''}" oninput="setF('${f}',this.value)"></div>`}
 function sel(f,lbl,opts,full){const cur=fv(f);return `<div class="field ${full?'full':''}"><label>${lbl}</label><select onchange="setF('${f}',this.value)">${opts.map(o=>`<option ${o===cur?'selected':''}>${o}</option>`).join('')}</select></div>`}
 function fileFld(lbl){return `<div class="field full"><label>${lbl}</label><input type="file"></div>`}
 /* repeatable rows */
 function rows(){return formData[active]}
+function refreshCurrent(){renderPanels();}
 function setRow(arr,idx,f,v){formData[active][arr][idx][f]=v}
-function addRow(arr,tmpl){formData[active][arr].push(Object.assign({},tmpl));renderPanel0()}
-function delRow(arr,idx){formData[active][arr].splice(idx,1);if(formData[active].respParty>=formData[active][arr].length)formData[active].respParty=0;renderPanel0()}
+function addRow(arr,tmpl){formData[active][arr].push(Object.assign({},tmpl));refreshCurrent()}
+function delRow(arr,idx){formData[active][arr].splice(idx,1);if(formData[active].respParty>=formData[active][arr].length)formData[active].respParty=0;refreshCurrent()}
 
 /* ---------- per-section forms ---------- */
 function basicsForm(key,i){
   const title=profiles[key].basics[i][1];
   if(title==='Personal information')return personalForm();
   if(title==='Spouse / filing information')return spouseForm();
+  if(title==='Dependents')return dependentsForm();
   if(title==='Business information')return businessForm();
   if(title==='Stakeholders / shareholders')return ownersForm();
   if(title.startsWith('Business EIN'))return einForm('business');
@@ -602,28 +886,35 @@ function personalForm(){
 }
 
 function spouseForm(){
-  const deps=rows().deps;
-  return `<h3>Spouse &amp; filing information</h3><p>Everything BFG needs to prepare a joint (or separate) personal return.</p>
+  return `<h3>Spouse &amp; filing information</h3><p>Spouse identity and filing status. Dependents are handled in their own section.</p>
     <div class="formgrid">
-      ${sel('filingStatus','Filing status',['Married filing jointly','Married filing separately','Head of household','Single'],true)}
+      ${sel('filingStatus','Filing status',['Married filing jointly','Married filing separately','Head of household','Single','Qualifying surviving spouse'],true)}
       ${fld('spFirst','Spouse legal first name','')}${fld('spLast','Spouse legal last name','')}
       ${fld('spSsn','Spouse SSN / ITIN','XXX-XX-XXXX','mono')}${fld('spDob','Spouse date of birth','MM/DD/YYYY')}
       ${fld('spOccupation','Spouse occupation','')}${fld('spPhone','Spouse phone','')}
       ${fld('spEmail','Spouse email','name@email.com','',true)}
       ${sel('spIncome','Does your spouse have income to report?',['Not sure','No income','W-2 wages','1099 / self-employment','Both W-2 and 1099'],true)}
-    </div>
-    <div class="rowhead"><b>Dependents</b><span class="tiny muted">Add anyone you claim on the return.</span></div>
+    </div>`;
+}
+
+function dependentsForm(){
+  const deps=rows().deps;
+  return `<h3>Dependents</h3><p>Add each person you claim \u2014 children, relatives or others who qualify. Leave empty if you have none.</p>
+    ${deps.length===0?`<p class="tiny muted" style="margin:-4px 0 12px">No dependents added yet.</p>`:''}
     ${deps.map((d,idx)=>`<div class="rowcard">
+      <div class="rowcard-top"><b>Dependent ${idx+1}</b></div>
       <div class="formgrid">
-        <div class="field"><label>Name</label><input value="${esc(d.name)}" oninput="setRow('deps',${idx},'name',this.value)"></div>
+        <div class="field"><label>Full name</label><input value="${esc(d.name)}" oninput="setRow('deps',${idx},'name',this.value)"></div>
         <div class="field"><label>SSN / ITIN</label><input class="mono" value="${esc(d.ssn)}" oninput="setRow('deps',${idx},'ssn',this.value)"></div>
-        <div class="field"><label>Relationship</label><input value="${esc(d.rel)}" placeholder="Son, daughter..." oninput="setRow('deps',${idx},'rel',this.value)"></div>
+        <div class="field"><label>Relationship</label><input value="${esc(d.rel)}" placeholder="Son, daughter, parent..." oninput="setRow('deps',${idx},'rel',this.value)"></div>
         <div class="field"><label>Date of birth</label><input value="${esc(d.dob)}" placeholder="MM/DD/YYYY" oninput="setRow('deps',${idx},'dob',this.value)"></div>
         <div class="field"><label>Months lived with you</label><input value="${esc(d.months)}" placeholder="0-12" oninput="setRow('deps',${idx},'months',this.value)"></div>
+        <div class="field"><label>Full-time student?</label><select onchange="setRow('deps',${idx},'student',this.value)">${['No','Yes','N/A'].map(o=>`<option ${d.student===o?'selected':''}>${o}</option>`).join('')}</select></div>
+        <div class="field full"><label>Did this dependent have income this year?</label><select onchange="setRow('deps',${idx},'income',this.value)">${['No','Yes \u2014 small amount','Yes \u2014 may need to file','Not sure'].map(o=>`<option ${d.income===o?'selected':''}>${o}</option>`).join('')}</select></div>
       </div>
-      <button class="linkbtn" onclick="delRow('deps',${idx})">${svg('ban','i-sm')} Remove</button>
+      <button class="linkbtn" onclick="delRow('deps',${idx})">${svg('ban','i-sm')} Remove dependent</button>
     </div>`).join('')}
-    <button class="btn ghost sm addrow" onclick="addRow('deps',{name:'',ssn:'',rel:'',dob:'',months:''})">${svg('userplus','i-sm')} Add dependent</button>`;
+    <button class="btn ghost sm addrow" onclick="addRow('deps',{name:'',ssn:'',rel:'',dob:'',months:'',student:'No',income:'No'})">${svg('userplus','i-sm')} Add dependent</button>`;
 }
 
 function businessForm(){
@@ -716,24 +1007,82 @@ function einForm(kind){
 }
 
 /* ---------- panel 1: questions ---------- */
+const answers={};
+function norm(q){return (typeof q==='string')?{q:q,type:'yn'}:q}
+function setAns(key,v){answers[key]=v;renderPanel1()}
+function setAnsQuiet(key,v){answers[key]=v}
+/* renders the control (segmented or dropdown) for a given answer key */
+function qControl(key,item){
+  const val=answers[key];
+  if(item.type==='select'){
+    return `<select class="qsel" onchange="setAns('${key}',this.value)">
+      <option value="" ${val?'':'selected'} disabled>Select\u2026</option>
+      ${item.options.map(o=>`<option ${o===val?'selected':''}>${o}</option>`).join('')}</select>`;
+  }
+  return `<div class="seg">${['Yes','No','Not sure'].map(o=>`<button class="${val===o?'on':''}" onclick="setAns('${key}','${o}')">${o}</button>`).join('')}</div>`;
+}
+function rowsBlock(item){
+  const arr=item.arr,list=formData[active][arr]||[];
+  return `<div class="qrows">
+    ${item.intro?`<p class="tiny muted" style="margin:0 0 10px">${item.intro}</p>`:''}
+    ${list.length===0?`<p class="tiny muted" style="margin:0 0 10px">None added yet.</p>`:''}
+    ${list.map((row,idx)=>`<div class="rowcard">
+      <div class="rowcard-top"><b>${(item.label||'Item')} ${idx+1}</b></div>
+      <div class="formgrid">
+        ${item.fields.map(fd=>fd.type==='select'
+          ?`<div class="field ${fd.full?'full':''}"><label>${fd.label}</label><select onchange="setRow('${arr}',${idx},'${fd.f}',this.value)">${fd.options.map(o=>`<option ${row[fd.f]===o?'selected':''}>${o}</option>`).join('')}</select></div>`
+          :`<div class="field ${fd.full?'full':''}"><label>${fd.label}</label><input class="${fd.mono?'mono':''}" value="${esc(row[fd.f])}" placeholder="${fd.ph||''}" oninput="setRow('${arr}',${idx},'${fd.f}',this.value)"></div>`
+        ).join('')}
+      </div>
+      <button class="linkbtn" onclick="delRow('${arr}',${idx})">${svg('ban','i-sm')} Remove</button>
+    </div>`).join('')}
+    <button class="btn ghost sm addrow" onclick='addRow("${arr}",${JSON.stringify(item.tmpl)})'>${svg('userplus','i-sm')} ${item.addLabel||'Add'}</button>
+  </div>`;
+}
+function qBlock(key,item){
+  if(item.type==='rows')return rowsBlock(item);
+  if(item.type==='text'){
+    return `<div class="qtext"><label>${item.q}</label><input class="${item.mono?'mono':''}" value="${esc(answers[key]||'')}" placeholder="${item.ph||''}" oninput="setAnsQuiet('${key}',this.value)"></div>`;
+  }
+  const val=answers[key];
+  let h=`<div class="qrow ${item.type==='select'?'qrow-sel':''}"><span>${item.q}</span>${qControl(key,item)}</div>`;
+  if(item.help&&item.help.on.includes(val))h+=`<div class="qhelp">${svg('bulb','i-sm')}<span>${item.help.text}</span></div>`;
+  return h;
+}
+function renderQuestion(gi,qi){
+  const item=norm(profiles[active].questions[gi].slice(1)[qi]);
+  const key=active+':'+gi+':'+qi;
+  let h=qBlock(key,item);
+  if(item.follow&&item.follow.on.includes(answers[key])){
+    h+=`<div class="qfollow">${item.follow.q.map((sub,fj)=>qBlock(key+':'+fj,norm(sub))).join('')}</div>`;
+  }
+  return h;
+}
+function answeredCount(){
+  const p=profiles[active];let total=0,done=0;
+  p.questions.forEach((g,gi)=>g.slice(1).forEach((q,qi)=>{total++;if(answers[active+':'+gi+':'+qi])done++;}));
+  return {total,done};
+}
 function renderPanel1(){
-  const p=profiles[active];
-  $id('panel-1').innerHTML=`
-    <div class="phead"><div class="num">Step 02</div><h2>A few questions for ${p.name}</h2><p>Your answers decide which documents or access BFG requests for this tab.</p></div>
-    <div class="qgrid">${p.questions.map(group=>`
+  const p=profiles[active];const c=answeredCount();
+  $id('panel').innerHTML=`
+    <div class="phead"><div class="num">Step ${padStep()}</div><h2>A few questions for ${p.name}</h2><p>Your answers decide which documents or access BFG requests for this tab \u2014 and where BFG can set something up for you. Some answers open a few follow-ups.</p></div>
+    <div class="qcount">${svg('check','i-sm')} ${c.done} of ${c.total} answered</div>
+    <div class="qgrid">${p.questions.map((group,gi)=>`
       <div class="qcard">
         <h3>${group[0]}</h3>
-        ${group.slice(1).map(q=>`<div class="qrow"><span>${q}</span>
-          <div class="seg"><button class="on">Yes</button><button>No</button><button>Not sure</button></div></div>`).join('')}
+        ${group.slice(1).map((q,qi)=>renderQuestion(gi,qi)).join('')}
       </div>`).join('')}</div>`;
 }
 
-/* ---------- panel 2: access ---------- */
+/* ---------- access ---------- */
 function renderPanel2(){
   const p=profiles[active];
-  $id('panel-2').innerHTML=`
-    <div class="phead"><div class="num">Step 03</div><h2>Choose how BFG collects records for ${p.name}</h2><p>Where possible, pick invite or access first \u2014 it covers whole batches at once. Manual upload stays as a fallback.</p></div>
-    ${p.sources.map(renderSource).join('')}`;
+  const bank=p.type==='person'&&finNeeded();
+  $id('panel').innerHTML=`
+    <div class="phead"><div class="num">Step ${padStep()}</div><h2>Choose how BFG collects records for ${p.name}</h2><p>Where possible, pick invite or access first \u2014 it covers whole batches at once. Manual upload stays as a fallback.</p></div>
+    ${bank?`<div class="callout">${svg('shield','i-sm')}<div><b>Why a bank option appears.</b> You told us about self-employment, rental or investment income, so BFG can verify it with <b>read-only</b> access and find deductions. Access is view-only \u2014 BFG can never move money \u2014 and you can skip it and upload statements instead.</div></div>`:''}
+    ${sourcesFor().map(renderSource).join('')}`;
 }
 function renderSource(s){
   const state=sourceState[s.key];
@@ -766,10 +1115,10 @@ function accessBlock(s){
   if(m==='login')return `<div class="access">
     <b>Secure login access</b>
     <div class="accessgrid">
-      <div class="field"><label>Login URL</label><input placeholder="https://..."></div>
-      <div class="field"><label>Username / email</label><input placeholder="name@email.com"></div>
-      <div class="field"><label>Password</label><input type="password" placeholder="Password"></div>
-      <div class="field"><label>2FA / security notes</label><input placeholder="SMS, authenticator, email code..."></div>
+      <div class="field"><label>Login URL</label><input placeholder="https://..." value="${esc(cred(s.key,'url'))}" oninput="setCred('${s.key}','url',this.value)"></div>
+      <div class="field"><label>Username / email</label><input placeholder="name@email.com" value="${esc(cred(s.key,'user'))}" oninput="setCred('${s.key}','user',this.value)"></div>
+      <div class="field"><label>Password</label><input type="password" placeholder="Password" value="${esc(cred(s.key,'pass'))}" oninput="setCred('${s.key}','pass',this.value)"></div>
+      <div class="field"><label>2FA / security notes</label><input placeholder="SMS, authenticator, email code..." value="${esc(cred(s.key,'twofa'))}" oninput="setCred('${s.key}','twofa',this.value)"></div>
     </div>
     <button class="btn sm" style="margin-top:13px">Save secure access</button>
   </div>`;
@@ -791,9 +1140,9 @@ function isCovered(key){return key!=='none' && sourceState[key] && !['upload','e
 /* ---------- panel 3: uploads ---------- */
 function renderPanel3(){
   const p=profiles[active];
-  $id('panel-3').innerHTML=`
-    <div class="phead"><div class="num">Step 04</div><h2>Upload the remaining documents for ${p.name}</h2><p>Anything already covered by access is hidden and marked done \u2014 you only handle what\u2019s left.</p></div>
-    ${p.docs.map(d=>{
+  $id('panel').innerHTML=`
+    <div class="phead"><div class="num">Step ${padStep()}</div><h2>Upload the remaining documents for ${p.name}</h2><p>Anything already covered by access is hidden and marked done \u2014 you only handle what\u2019s left.</p></div>
+    ${docsFor().map(d=>{
       const covered=isCovered(d.key);
       return `<div class="docplan">
         <div class="docplan-head">
@@ -803,27 +1152,25 @@ function renderPanel3(){
         </div>
         <div class="doclist">${covered
           ?`<div class="covered">${svg('check','i-sm')}Covered by ${label(sourceState[d.key])}. No manual upload needed here.</div>`
-          :d.items.map((x,i)=>`<div class="docrow">
+          :d.items.map((x,i)=>{const fid='file-'+d.key+'-'+i;const done=uploadState[fid];return `<div class="docrow">
               <span>${x}</span>
-              <span class="filestate" id="file-${d.key}-${i}">${svg('clip','i-sm')}Missing</span>
-              <label class="upload-btn">${svg('upload','i-sm')}Upload<input class="file-input" type="file" onchange="markFile(this,'file-${d.key}-${i}')"></label>
-            </div>`).join('')}</div>
+              <span class="filestate ${done?'has':''}">${done?svg('check','i-sm')+esc(done):svg('clip','i-sm')+'Missing'}</span>
+              <label class="upload-btn">${svg('upload','i-sm')}${done?'Replace':'Upload'}<input class="file-input" type="file" onchange="markFile(this,'${fid}')"></label>
+            </div>`;}).join('')}</div>
       </div>`;
     }).join('')}`;
 }
 function markFile(el,id){
-  const name=el.files[0]?el.files[0].name:'Missing';
-  const node=$id(id);
-  node.innerHTML=`${svg('check','i-sm')}${name}`;
-  node.classList.add('has');
-  el.parentNode.childNodes[el.parentNode.childNodes.length-1].nodeValue='Replace';
+  uploadState[id]=el.files[0]?el.files[0].name:'';
+  if(!uploadState[id])delete uploadState[id];
+  renderPanel3();
 }
 
-/* ---------- panel 4: submit ---------- */
+/* ---------- submit ---------- */
 function renderPanel4(){
   const p=profiles[active];
-  $id('panel-4').innerHTML=`
-    <div class="phead"><div class="num">Step 05</div><h2>Submit ${p.name}\u2019s intake to BFG</h2><p>BFG reviews your answers, accepts invites, downloads covered records, and only contacts you if something is missing.</p></div>
+  $id('panel').innerHTML=`
+    <div class="phead"><div class="num">Step ${padStep()}</div><h2>Submit ${p.name}\u2019s intake to BFG</h2><p>BFG reviews your answers, accepts invites, downloads covered records, and only contacts you if something is missing.</p></div>
     <div class="subcard">
       <h3>Ready to send</h3>
       <p>This submission covers <b>${p.name}</b> only. Your other tabs can be completed separately, on their own schedule.</p>
@@ -835,10 +1182,10 @@ function renderPanel4(){
 }
 
 /* ---------- orchestration ---------- */
+const PANEL_FN={basics:renderPanel0,income:renderIncome,questions:renderPanel1,access:renderPanel2,uploads:renderPanel3,submit:renderPanel4};
 function renderPanels(){
-  renderPanel0();renderPanel1();renderPanel2();renderPanel3();renderPanel4();
-  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-  $id('panel-'+current).classList.add('active');
+  const key=stepsFor(active)[current]||'basics';
+  (PANEL_FN[key]||renderPanel0)();
 }
 function applyAccent(){
   const p=profiles[active];
@@ -849,7 +1196,7 @@ function applyAccent(){
 }
 function renderAll(){
   applyAccent();
-  renderEntityBar();renderSteps();renderHeader();renderContext();renderPanels();renderSide();
+  renderEntityBar();renderSteps();renderHeader();renderContext();renderPanels();renderSide();renderMobileBar();
 }
 renderAll();
 </script>
