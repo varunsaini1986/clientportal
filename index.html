@@ -156,6 +156,7 @@ svg{display:block}
 .btn.block{width:100%;justify-content:center}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
 
+
 /* questions */
 .qgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .qcard{padding:19px 20px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow-sm)}
@@ -333,6 +334,78 @@ svg{display:block}
   .mbar .mtrack i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .3s ease}
   .mbar .mnow{white-space:nowrap;max-width:40%;overflow:hidden;text-overflow:ellipsis}
 }
+/* ---- added: access tiers, doc state machine, review summary ---- */
+.tierhead{display:flex;gap:11px;align-items:center;margin:26px 0 12px}
+.tierhead:first-of-type{margin-top:6px}
+.tiernum{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center;flex:none}
+.tierhead b{font-size:15px}
+.whatyouget{margin-top:12px;padding:12px 14px;border:1px solid var(--accent-line);background:var(--accent-tint);border-radius:9px}
+.whatyouget b{font-size:13px}
+.whatyouget ul{margin:7px 0 0;padding-left:17px;font-size:13px;line-height:1.75;color:var(--muted)}
+.docrow.docrow-v{display:block;padding:15px 0}
+.docrow-top{display:flex;align-items:flex-start;gap:14px;justify-content:space-between}
+.docrow .dlabel{flex:1 1 auto;font-size:13.5px;line-height:1.5;min-width:0}
+.docrow-top .filestate{flex:0 0 auto;white-space:nowrap;padding-top:1px}
+.docstates{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.dstate{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:6px 10px;border-radius:7px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer;font-family:inherit}
+.dstate:hover{border-color:var(--accent-line);color:var(--ink)}
+.dstate.on{background:var(--accent-tint);border-color:var(--accent);color:var(--accent);font-weight:600}
+.dstate .file-input{display:none}
+.itype.unsure{border-color:#d9c48a;background:#fdfaf1}
+.nsreveal{border-top:1px dashed #e3d7b4}
+.sumtable{border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-top:6px}
+.sumrow{display:flex;justify-content:space-between;gap:14px;padding:9px 13px;font-size:13px;border-bottom:1px solid var(--line)}
+.sumrow:last-child{border-bottom:0}
+.sumrow:nth-child(odd){background:#fbfbfa}
+.suml{color:var(--muted);flex:none}
+.sumv{text-align:right;font-weight:600}
+.ackrow{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:9px;margin-bottom:8px;font-size:13.5px;cursor:pointer;line-height:1.6}
+.ackrow:hover{border-color:var(--accent-line)}
+.ackrow.on{background:var(--accent-tint);border-color:var(--accent)}
+.ackrow input{margin-top:3px;flex:none}
+.btn[disabled]{opacity:.42;cursor:not-allowed}
+.chip.info{background:#eef3f9;color:#3f6ea8}
+.chip.neutral{background:#f1f1ef;color:var(--muted)}
+.authsplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:11px;margin-top:13px}
+.authcol{padding:12px 14px;border-radius:9px;border:1px solid var(--line)}
+.authcol b{display:flex;align-items:center;gap:6px;font-size:12.5px;letter-spacing:.01em}
+.authcol ul{margin:8px 0 0;padding-left:16px;font-size:12.5px;line-height:1.65;color:var(--muted)}
+.authcol li{margin-bottom:6px;overflow-wrap:anywhere}
+.authcol li:last-child{margin-bottom:0}
+.access{min-width:0;overflow-wrap:anywhere}
+.authcol.yes{border-color:#bfd7c4;background:#f4f9f5}
+.authcol.no{border-color:#e2d3d3;background:#fbf6f5}
+@media(max-width:860px){.authsplit{grid-template-columns:1fr}}
+.matrix{border:1px solid var(--line);border-radius:11px;padding:16px 18px;margin:22px 0 6px;background:#fbfbfa}
+.matrix h3{display:flex;align-items:center;gap:7px;font-size:14px;margin:0}
+.mrow{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:14px;padding:9px 0;border-top:1px solid var(--hair);font-size:12.5px;line-height:1.65}
+.mkey{font-weight:600;color:var(--ink)}
+.myes{color:#2f6a4a}
+.mno{color:#8a5555}
+.myes svg,.mno svg{vertical-align:-2px;margin-right:3px}
+@media(max-width:760px){.mrow{grid-template-columns:1fr}.mkey:empty{display:none}}
+.routes{margin-top:14px;padding-top:14px;border-top:1px solid var(--hair)}
+.route{border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin-bottom:9px;cursor:pointer;transition:.14s;background:#fff}
+.route:hover{border-color:var(--accent-line)}
+.route.on{border-color:var(--accent);background:var(--accent-tint);box-shadow:0 0 0 1px var(--accent)}
+.route-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:5px}
+.route-top b{display:flex;align-items:center;gap:6px;font-size:13.5px}
+.route p{font-size:12.5px;line-height:1.65;color:var(--muted);margin:5px 0 0}
+.yearsbox{border:1px solid var(--accent-line);background:var(--accent-tint);border-radius:9px;padding:13px 15px;margin-top:10px}
+.caf{margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:#fbfbfa}
+.caf>b{display:flex;align-items:center;gap:6px;font-size:13px}
+.cafstep{display:flex;gap:10px;align-items:center;padding:6px 0;font-size:12.5px;color:var(--faint)}
+.cafstep.done{color:var(--ink)}
+.cafdot{width:20px;height:20px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none;font-size:11px;background:#fff}
+.cafstep.done .cafdot{background:var(--accent);border-color:var(--accent);color:#fff}
+.srcfoot{display:flex;gap:8px;align-items:flex-start;margin-top:12px;padding:10px 13px;border-radius:9px;font-size:12.5px;line-height:1.6}
+.srcfoot.ok{background:#f4f9f5;border:1px solid #cfe3d4;color:#2f6a4a}
+.srcfoot.warn{background:#fdfaf1;border:1px solid #e5d7ab;color:#7a6636}
+.srcfoot>svg{flex:none;margin-top:2px}
+.srcfoot .linkbtn{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
+.retrieve.live{border-color:#cfe3d4;background:#f4f9f5}
+.retrieve.warnbox{border-color:#e5cfa9;background:#fdfaf1}
+.retrieve.warnbox .dic{background:#f7e9cc;color:#8a6a24}
 </style>
 </head>
 <body>
@@ -402,82 +475,149 @@ svg{display:block}
    Only presentation (icons, copy accents) refined.
    Emoji icon fields replaced with SVG icon *names*.
 ============================================================ */
+const TAX_YEAR='2025';
+const GIFT_LIMIT='$19,000';   /* annual gift exclusion \u2014 update yearly, single source of truth */
 const profiles={
-  james:{type:'person',dot:'blue',accent:'#3f6ea8',name:'James Miller',short:'James',subtitle:'Individual profile',services:['Personal Tax Return','Proactive Tax Planning','Estimated Tax','Tax Resolution'],complete:55,
+  james:{type:'person',dot:'blue',accent:'#3f6ea8',name:'James Miller',short:'James',subtitle:'Individual profile',services:['Personal Tax Return','Proactive Tax Planning','Estimated Tax','Tax Resolution'],complete:0,
     rule:'This tab shows only James\u2019s personal services and personal tax, planning, estimated-tax and resolution questions. No shareholder form and no business EIN/SS4 appear here.',
     basics:[
-      ['user','Personal information','Shared contact profile used across all personal services.','Complete',['Shared','Portal form'],'review'],
-      ['rings','Spouse / filing information','Spouse identity and filing status \u2014 needed when the return may be joint.','Action needed',['Personal tax','Portal form'],'open'],
+      ['calendar','Return information','Which year, which return, and what BFG already has on file. Answer this first \u2014 it shapes everything else.','Action needed',['Personal tax','Portal form'],'open'],
+      ['user','Personal information','Legal identity, residency and citizenship status. Shared across all personal services.','Action needed',['Shared','Portal form'],'open'],
+      ['rings','Spouse & marital status','Marital status as of Dec 31 and spouse identity \u2014 required to determine filing status even when you may not file jointly.','Action needed',['Personal tax','Portal form'],'open'],
       ['users','Dependents','Everyone you claim \u2014 children, relatives or others who qualify. Kept separate from spouse.','Action needed',['Personal tax','Portal form'],'open'],
       ['key','E-file & refund','ID verification required to e-file, plus where your refund goes.','Action needed',['Personal tax','Portal form'],'open']
     ],
     notRelevant:'Business EIN/SS4, the business profile and shareholders stay off the personal tab \u2014 they belong to business entities, not personal tax.',
     questions:[
       ['Filing & household',
-        {q:'What is your expected filing status?',type:'select',options:['Single','Married filing jointly','Married filing separately','Head of household','Qualifying surviving spouse','Not sure \u2014 BFG can advise']},
-        {q:'Did your marital status change this year (married, divorced, widowed)?',type:'yn',
+        {q:'What was your marital status on December 31, '+TAX_YEAR+'?',type:'select',options:['Married','Single / never married','Divorced','Legally separated','Widowed','Not sure']},
+        {q:'Did your marital status change during '+TAX_YEAR+'?',type:'yn',
           follow:{on:['Yes'],q:[
-            {q:'What changed, and on what date?',type:'text',ph:'MM/DD/YYYY \u2014 married / divorced / widowed'}]}},
+            {q:'What changed, and on what date?',type:'text',ph:'MM/DD/YYYY \u2014 married / divorced / legally separated / widowed'},
+            {q:'If separated or divorced: did you and your spouse live apart for the last six months of the year?',type:'select',options:['Yes','No','Not applicable']}]}},
         {q:'Did you live or work in more than one state this year?',type:'select',options:['No, one state all year','Moved to a new state','Worked in multiple states','Not sure']},
-        {q:'If more than one state, which ones \u2014 and your status in each?',type:'text',ph:'e.g. GA resident all year; FL nonresident (rental)'},
+        {q:'Which states \u2014 and your status in each?',type:'text',ph:'e.g. GA resident all year; FL nonresident (rental)',
+          showIf:{q:'Did you live or work in more than one state this year?',on:['Moved to a new state','Worked in multiple states','Not sure']}},
         'Are you (or your spouse) age 65+ or legally blind?',
-        {q:'Any foreign bank accounts, foreign assets, or foreign income?',type:'yn',
+        {q:'Can anyone else claim you (or your spouse) as a dependent?',type:'select',options:['No','Yes','Not sure']}],
+      ['Health coverage',
+        {q:'Did anyone in your household have Marketplace / ACA health insurance (healthcare.gov or a state exchange) at any point this year?',type:'yn',
+          help:{on:['Yes'],text:'We must reconcile the Premium Tax Credit on Form 8962. The IRS will reject the return if it has a 1095-A on file and we don\u2019t report it \u2014 so your Form 1095-A is required, not optional.'},
           follow:{on:['Yes'],q:[
-            {q:'Did all foreign accounts together exceed $10,000 at any point? (FBAR)',type:'select',options:['Yes','No','Not sure']},
-            {q:'Details \u2014 countries, account types, foreign income, foreign taxes paid',type:'note',ph:'Anything BFG should know for FBAR / foreign tax credit'}]}}],
+            {q:'Was the Marketplace policy shared with anyone outside your tax household (e.g. an ex-spouse, or a child you don\u2019t claim)?',type:'select',options:['No','Yes','Not sure'],},
+            {q:'If shared \u2014 with whom, and what allocation was agreed?',type:'note',ph:'Name, relationship, and the % split you agreed (or \u201cnone agreed\u201d)'}]}},
+        {q:'Did you have a Health Savings Account (HSA) at any point this year?',type:'yn',
+          follow:{on:['Yes'],q:[
+            {q:'What was your HDHP coverage type?',type:'select',options:['Self-only','Family','Changed during the year','Not sure']},
+            {q:'How many months were you covered by a high-deductible plan?',type:'select',options:['All 12','Part of the year','Not sure']},
+            {q:'Did you contribute outside of payroll (i.e. directly, not through your employer)?',type:'select',options:['No \u2014 payroll only','Yes \u2014 direct contributions','Both','Not sure']},
+            {q:'Did you take any distributions from the HSA?',type:'yn'}]}},
+        {q:'Did you pay for long-term care insurance, or receive long-term care benefits (Form 1099-LTC)?',type:'yn'},
+        {q:'Did you live in a state with its own health-insurance mandate this year (CA, MA, NJ, RI, VT or Washington DC)?',type:'select',options:['No','Yes','Not sure'],
+          help:{on:['No'],text:'Then you do not need to send us Form 1095-B or 1095-C. They are informational only and we don\u2019t need them \u2014 please don\u2019t upload them.'}}],
+      ['Foreign accounts, assets & income',
+        {q:'At any time this year, did you have a financial interest in \u2014 or signature authority over \u2014 any account held at a financial institution outside the United States?',type:'yn',
+          help:{on:['Yes'],text:'This includes accounts you don\u2019t own but can sign on (e.g. a parent\u2019s account, or an employer\u2019s foreign account). Signature authority alone can trigger an FBAR.'},
+          follow:{on:['Yes'],q:[
+            {q:'Added together, did all foreign accounts exceed $10,000 at any single moment during the year \u2014 even for one day?',type:'select',options:['Yes','No','Not sure']},
+            {type:'rows',arr:'foreign'}]}},
+        {q:'Did you own any foreign assets held outside a US account \u2014 foreign stock or securities held directly, a foreign partnership or company interest, a foreign pension, or a foreign life-insurance or annuity contract?',type:'yn',
+          help:{on:['Yes','Not sure'],text:'Form 8938 is a separate filing from the FBAR, with different thresholds and a broader definition of \u201casset\u201d. Many clients need one, some need both, some need neither \u2014 we work out which.'}},
+        {q:'Did you own any foreign mutual funds or foreign ETFs?',type:'select',options:['No','Yes','Not sure'],
+          help:{on:['Yes','Not sure'],text:'These are usually PFICs (Form 8621) with punitive default tax treatment. Tell us early \u2014 there are elections that only work if made in time.'}},
+        {q:'Did you earn wages, self-employment income, a pension or rental income from outside the US?',type:'yn',
+          follow:{on:['Yes'],q:[
+            {q:'Which country, what type of income, and roughly how much?',type:'note',ph:'Country, income type, amount, and any foreign tax you paid'}]}},
+        {q:'Did you pay any foreign income tax (including tax withheld on foreign dividends)?',type:'select',options:['No','Yes','Not sure']},
+        {q:'Did you receive a gift or inheritance from a foreign person, or have any interest in a foreign trust?',type:'yn',
+          help:{on:['Yes'],text:'Foreign gifts above the reporting threshold and any foreign trust interest require Form 3520 \u2014 late filing carries steep penalties even when no tax is due.'}}],
       ['Deductions & credits',
-        {q:'Do you expect to take the standard deduction or itemize?',type:'select',options:['Standard deduction','Itemize','Not sure \u2014 BFG will optimize']},
+        {q:'Did you have any of the following: mortgage interest, property tax, charitable contributions, significant unreimbursed medical costs, or large state/local taxes?',type:'select',options:['Yes, one or more','No, none of these','Not sure'],
+          help:{on:['Yes, one or more','Not sure'],text:'You don\u2019t need to decide between standard and itemized \u2014 give us the facts below and BFG will take whichever is better for you.'}},
         {q:'Mortgage interest or property tax paid (Form 1098)?',type:'yn',
           follow:{on:['Yes'],q:[
             {q:'Mortgage interest paid, if known',type:'text',ph:'$ amount from Form 1098'},
-            {q:'Property (real-estate) tax paid, if known',type:'text',ph:'$ amount'}]}},
+            {q:'Property (real-estate) tax paid, if known',type:'text',ph:'$ amount'},
+            {q:'Did you take out a HELOC or second mortgage \u2014 and what did you spend it on?',type:'text',ph:'Interest is only deductible if the funds improved the home'}]}},
         'Other state or local taxes paid (not already on your W-2)?',
         {q:'Charitable contributions (cash or non-cash)?',type:'yn',
           follow:{on:['Yes'],q:[
             {q:'Approximate cash contributions',type:'text',ph:'$ total for the year'},
-            {q:'Describe any non-cash donations (goods, stock)',type:'note',ph:'What you donated, to whom, and rough value'}]}},
-        {q:'Large out-of-pocket medical or dental expenses?',type:'yn',
+            {q:'Describe any non-cash donations (goods, stock)',type:'note',ph:'What you donated, to whom, and rough value'},
+            {q:'Was any single non-cash donation worth more than $5,000?',type:'select',options:['No','Yes','Not sure'],
+              help:{on:['Yes','Not sure'],text:'A qualified appraisal is required for non-cash gifts above $5,000 (other than publicly traded stock). We\u2019ll tell you if you need one.'}},
+            {q:'Did you give through a donor-advised fund?',type:'yn'}]}},
+        {q:'Did you pay unreimbursed medical, dental, health-insurance or long-term-care costs?',type:'yn',
+          help:{on:['Yes'],text:'Give us the total \u2014 don\u2019t try to judge whether it\u2019s \u201cenough\u201d. That threshold is ours to work out.'},
           follow:{on:['Yes'],q:[
-            {q:'Approximate total medical & dental paid',type:'text',ph:'$ total \u2014 only amounts you paid yourself'}]}},
+            {q:'Approximate total paid out of pocket',type:'text',ph:'$ total \u2014 only amounts you paid yourself'}]}},
         {q:'Tuition or education costs (Form 1098-T)?',type:'yn',
           follow:{on:['Yes'],q:[
-            {q:'Which student(s)?',type:'text',ph:'Name(s) of the student(s)'}]}},
+            {q:'Which student(s)?',type:'text',ph:'Name(s) of the student(s)'},
+            {q:'Did you also pay for books, supplies or required equipment separately?',type:'yn'}]}},
         'Student loan interest paid (Form 1098-E)?',
-        {q:'Retirement, IRA or HSA contributions?',type:'yn',
+        {q:'Retirement or IRA contributions?',type:'yn',
           follow:{on:['Yes'],q:[
-            {q:'Which account type(s)?',type:'select',options:['Traditional IRA','Roth IRA','401(k) / 403(b)','SEP / SIMPLE','HSA','Multiple / not sure']},
-            {q:'Approximate amount contributed',type:'text',ph:'$ total for the year'}]}},
+            {q:'Which account type(s)?',type:'select',options:['Traditional IRA','Roth IRA','401(k) / 403(b)','SEP / SIMPLE','Solo 401(k)','Multiple / not sure']},
+            {q:'Approximate amount contributed',type:'text',ph:'$ total for the year'},
+            {q:'Did you convert any traditional IRA money to a Roth this year?',type:'yn',
+              help:{on:['Yes'],text:'We track your nondeductible basis on Form 8606 \u2014 it carries forward every year, and it\u2019s the most commonly lost number in a tax file.'}}]}},
         {q:'Childcare or dependent-care expenses?',type:'yn',
           follow:{on:['Yes'],q:[
             {q:'Care provider name',type:'text',ph:'Provider or facility name'},
-            {q:'Provider tax ID (EIN or SSN)',type:'text',ph:'Needed to claim the credit'},
-            {q:'Amount paid for care',type:'text',ph:'$ total for the year'}]}},
-        {q:'Energy-efficient home or electric-vehicle purchases?',type:'yn',
+            {q:'Provider address',type:'text',ph:'Street, city, state, ZIP'},
+            {q:'Provider tax ID (EIN or SSN)',type:'text',ph:'Required \u2014 the credit cannot be claimed without it'},
+            {q:'Amount paid for care',type:'text',ph:'$ total for the year'},
+            {q:'Did you use a dependent-care FSA through work?',type:'yn'}]}},
+        {q:'Adoption expenses this year?',type:'yn',
           follow:{on:['Yes'],q:[
-            {q:'What did you buy?',type:'note',ph:'e.g. solar panels, heat pump, EV \u2014 make/model and date'}]}},
-        {q:'Marketplace / ACA health insurance this year (Form 1095-A)?',type:'yn',
-          help:{on:['Yes'],text:'We must reconcile your Premium Tax Credit on Form 8962 \u2014 the return can\u2019t be e-filed without your 1095-A, so please have it ready.'}},
-        'HSA distributions this year (Form 1099-SA)?',
+            {q:'Tell us about the adoption',type:'note',ph:'Child\u2019s status, whether finalized, and expenses paid'}]}},
+        {q:'Energy-efficient home improvements, solar, or a clean-vehicle purchase?',type:'yn',
+          follow:{on:['Yes'],q:[
+            {q:'What did you buy?',type:'note',ph:'e.g. solar panels, heat pump, EV \u2014 make/model and date placed in service'},
+            {q:'If a clean vehicle: do you have the seller report, and did you transfer the credit to the dealer at purchase?',type:'select',options:['Have the report \u2014 did not transfer','Have the report \u2014 transferred to dealer','Don\u2019t have the seller report','Not applicable']}]}},
+        {q:'Did you have a loss from a federally declared disaster?',type:'yn',
+          follow:{on:['Yes'],q:[
+            {q:'What happened, and were you reimbursed by insurance?',type:'note',ph:'Event, date, damage, insurance recovery'}]}},
         'Are you a K-12 teacher with out-of-pocket classroom expenses?',
         {q:'Did you pay a household employee (nanny, caregiver, housekeeper)?',type:'yn',
           follow:{on:['Yes'],q:[
             {q:'Roughly how much did you pay for the year?',type:'text',ph:'$ total \u2014 may trigger Schedule H'}]}},
         {q:'Anything else about deductions BFG should know?',type:'note',ph:'Optional \u2014 anything unusual or one-off this year'}],
+      ['Business income & the QBI deduction (\u00a7199A)',
+        {q:'Did you have self-employment income, a K-1, or rental income this year?',type:'select',options:['Yes','No','Not sure'],
+          help:{on:['Yes'],text:'You may qualify for the Qualified Business Income deduction \u2014 up to 20% of that income, taken off the top. It is the single largest deduction most business owners are entitled to, and the questions below decide whether you get it.'}},
+        {q:'What is the nature of the business?',type:'select',options:['Trade or service business (construction, retail, manufacturing, restaurant\u2026)','Professional services (health, law, accounting, consulting, financial services, performing arts, athletics)','Both / multiple businesses','Not applicable']},
+        {q:'Did the business pay W-2 wages to employees?',type:'yn',
+          follow:{on:['Yes'],q:[
+            {q:'Total W-2 wages paid by the business',type:'text',ph:'$ \u2014 used in the QBI wage limitation'}]}},
+        {q:'Does the business own depreciable property (equipment, vehicles, buildings)?',type:'yn'},
+        {q:'Do you own more than one business, or a business plus rentals?',type:'select',options:['No','Yes','Not sure'],
+          help:{on:['Yes','Not sure'],text:'They may be aggregable for QBI, which often increases the deduction. We evaluate the election for you.'}},
+        {q:'Do you rent any property to a business you own or control?',type:'yn',
+          help:{on:['Yes'],text:'This is a self-rental \u2014 it changes both the passive-loss treatment and QBI eligibility. Easy to miss and expensive to get wrong.'}},
+        {q:'Do you have carryovers from prior years \u2014 capital losses, passive losses, NOL, unused credits, or nondeductible IRA basis?',type:'select',options:['No','Yes','Not sure \u2014 check my prior return'],
+          help:{on:['Yes','Not sure \u2014 check my prior return'],text:'Please upload last year\u2019s return. Carryovers are the most commonly lost money when a client changes preparers.'}}],
+      ['Georgia & state',
+        {q:'Are you a Georgia resident?',type:'select',options:['Yes, all year','Part-year','No \u2014 nonresident','Not sure']},
+        {q:'Are you (or your spouse) age 62 or older, or permanently disabled?',type:'yn',
+          help:{on:['Yes'],text:'Georgia excludes a substantial amount of retirement income from state tax at 62+. We apply it automatically \u2014 we just need to know.'}},
+        {q:'Did you contribute to a Path2College 529 plan?',type:'yn'},
+        {q:'Did you make a contribution to a Georgia Student Scholarship Organization (Qualified Education Expense credit) or a Rural Hospital?',type:'select',options:['No','Yes','I\u2019d like to \u2014 tell me more'],
+          help:{on:['No','I\u2019d like to \u2014 tell me more'],text:'Both credits require pre-approval from the Georgia DOR BEFORE you contribute, and the annual cap is claimed within days of opening. If you want these for next year, BFG must register you in advance \u2014 asking in March is too late.'}},
+        {q:'Do you own an interest in a pass-through business (S-corp, partnership, LLC)?',type:'yn',
+          help:{on:['Yes'],text:'Georgia allows a pass-through entity (PTE) election that can work around the federal SALT cap. It must be elected at the entity level, and it can be worth real money.'}}],
       ['Estimated tax',
         {q:'Do you currently make quarterly estimated payments?',type:'select',options:['Yes, every quarter','Sometimes','No','Not sure']},
-        {q:'Have you made any estimated payments so far this year?',type:'yn',
-          follow:{on:['Yes'],q:[
-            {q:'Total federal estimated tax paid so far',type:'text',ph:'$ amount'},
-            {q:'Total state estimated tax paid so far',type:'text',ph:'$ amount'},
-            {q:'Payment dates (roughly)',type:'text',ph:'e.g. Apr, Jun, Sep 2025'}]}},
-        {q:'Would you like BFG to calculate your quarterly vouchers?',type:'yn',
+        {q:'Would you like BFG to calculate your quarterly vouchers for next year?',type:'yn',
           help:{on:['Yes'],text:'BFG will project your liability and prepare quarterly Form 1040-ES vouchers so you avoid underpayment penalties.'}},
-        'Do you expect a major income change that affects your estimates?'],
+        'Do you expect a major income change that affects your estimates?',
+        {q:'Anything about next year we should build into the projection?',type:'note',ph:'Bonus, equity vest, property sale, business change, retirement\u2026'}],
       ['Tax resolution',
         {q:'Have you received any IRS or state notices or letters?',type:'yn',
+          help:{on:['Yes'],text:'Some notices carry a 30-day deadline from the date you received them. Give us the notice number and date below and upload it today \u2014 this is time-critical.'},
           follow:{on:['Yes'],q:[
-            {q:'What does the notice concern?',type:'select',options:['Balance due','Return under review','Identity verification','Audit / examination','Not sure']},
-            'Can you upload a copy of the notice?']}},
+            {type:'rows',arr:'notices'}]}},
         {q:'Do you owe back taxes from prior years?',type:'select',options:['No','Yes \u2014 under $10k','Yes \u2014 $10k to $50k','Yes \u2014 over $50k','Not sure']},
         {q:'Any unfiled prior-year returns?',type:'yn',
           follow:{on:['Yes'],q:[
@@ -485,15 +625,21 @@ const profiles={
             {q:'Which years, and any detail you can share',type:'note',ph:'Years unfiled and anything BFG should know'}]}},
         'Any liens, levies or wage garnishments?',
         'Are you already in an IRS payment plan / installment agreement?',
-        {q:'Prior-year & last-filed return details',type:'note',ph:'When you last filed, who prepared it, and any carryovers (capital loss, credits) to bring forward'}],
+        {q:'Are you currently under IRS or state examination (audit)?',type:'yn'},
+        {q:'Have you ever been a victim of tax-related identity theft, or had a fraudulent return filed in your name?',type:'yn'},
+        {q:'Does your spouse owe a debt that could take your joint refund (past child support, student loans, state debt)?',type:'select',options:['No','Yes','Not sure'],
+          help:{on:['Yes','Not sure'],text:'We may file Form 8379 (Injured Spouse) with the return so your share of the refund is protected.'}}],
       ['Life & planning',
         'Any major life changes (marriage, divorce, birth, death)?',
-        'Did you buy or sell a home or business this year?',
+        'Did you buy or sell a home this year?',
         'Did you start or close a business this year?',
         'Do you expect a large income change next year?',
-        {q:'Did you give any one person more than ~$18,000, or receive an inheritance?',type:'yn',
+        {q:'Did you give any one person more than '+GIFT_LIMIT+', or receive an inheritance?',type:'yn',
           follow:{on:['Yes'],q:[
             {q:'Brief details',type:'note',ph:'Gift amount and recipient (may need Form 709), or inheritance received \u2014 assets and rough value'}]}},
+        {q:'Are you approaching 63, or already on Medicare?',type:'yn',
+          help:{on:['Yes'],text:'Medicare premiums (IRMAA) are set from your income two years earlier. A one-off spike \u2014 a property sale, a Roth conversion \u2014 raises your premiums for a whole year. We can plan around it, but only in advance.'}},
+        {q:'Are you at, or approaching, the age when required minimum distributions begin?',type:'yn'},
         {q:'Planned purchases, retirement contributions, or expected life changes',type:'note',ph:'Anything coming up that could affect your taxes \u2014 home, retirement, family, business'},
         {q:'Do you want proactive planning to lower next year\u2019s tax?',type:'yn'}]
     ],
@@ -502,13 +648,20 @@ const profiles={
         types:[
           {id:'w2',q:'W-2 wages from one or more employers?',
             docs:['Every W-2 \u2014 you and your spouse, one per employer','Final pay stub for any W-2 you can\u2019t locate'],
-            flags:[['mistake','RSU, ESPP or stock options? Brokers often report $0 cost basis and tax you twice. Bring the equity/broker supplement so we correct it.'],['miss','More than one employer can mean you overpaid Social Security tax \u2014 we recover the excess.']]}
+            flags:[['mistake','RSU, ESPP or stock options? Brokers often report $0 cost basis and tax you twice. Bring the equity/broker supplement so we correct it.'],['miss','More than one employer can mean you overpaid Social Security tax \u2014 we recover the excess.']]},
+          {id:'clergy',q:'Are you a minister, member of the clergy, or a religious worker?',
+            docs:['W-2 or church compensation statement','Housing / parsonage allowance designation','Form 4361 if you have one'],
+            flags:[['miss','A designated housing allowance is excluded from income tax but still subject to self-employment tax \u2014 the two rules pull in opposite directions.']]}
         ]},
       {id:'se',icon:'receipt',title:'Self-employment & side jobs',blurb:'Freelance, contractor, gig work, online sales, royalties or bartering.',
         types:[
           {id:'nec',q:'Freelance, contractor or 1099-NEC income?',
             docs:['All 1099-NEC forms','Income summary or bookkeeping file (profit & loss)','Expense records, mileage log and asset purchases'],
-            flags:[['miss','Home office, vehicle mileage, self-employed health insurance and retirement contributions are all deductible \u2014 bring the records.'],['mistake','Paid a contractor $600 or more? You may owe them a 1099-NEC. We handle the filing so you avoid penalties.']]},
+            flags:[['miss','Home office, vehicle mileage, self-employed health insurance and retirement contributions are all deductible \u2014 the fields below capture them.'],['mistake','Paid a contractor $600 or more? You may owe them a 1099-NEC. We handle the filing so you avoid penalties.']],
+            rows:'sched'},
+          {id:'cashinc',q:'Did you receive any income with no W-2 and no 1099 at all \u2014 cash, Zelle, a personal cheque, or bartering?',
+            docs:['Your own record of what you received \u2014 a spreadsheet or log is fine'],
+            flags:[['mistake','Income is taxable whether or not a form was issued. Leaving it out is the single most common cause of an IRS notice, because the payer often reports it even when you never got a copy.']]},
           {id:'k1099',q:'Payments through apps or online sales (1099-K)?',
             docs:['All 1099-K forms \u2014 PayPal, Venmo, Stripe, eBay, Etsy, etc.'],
             flags:[['mistake','1099-K income often overlaps your 1099-NEC \u2014 we make sure the same dollars aren\u2019t counted twice.'],['miss','Selling personal items at a loss isn\u2019t taxable \u2014 keep those separate from business sales.']]},
@@ -518,10 +671,11 @@ const profiles={
       {id:'biz',icon:'building',title:'Business / pass-through (K-1)',blurb:'Income passed through from a partnership, S-corp, estate or trust.',
         types:[
           {id:'k1',q:'Any Schedule K-1 income?',
-            docs:['Every federal and state K-1','Basis and at-risk schedules','Prior-year K-1s if available'],
-            flags:[['miss','K-1s often arrive late because the entity is on extension \u2014 tell us now so we can plan the timeline.'],['mistake','A K-1 from another state can trigger a nonresident state return.']]}
+            docs:['Every federal and state K-1','Basis and at-risk schedules (Form 7203 for an S-corp)','Prior-year K-1s if available'],
+            flags:[['miss','K-1s often arrive late because the entity is on extension \u2014 tell us now so we can plan the timeline.'],['mistake','A K-1 from another state can trigger a nonresident state return.'],['miss','If the K-1 is from your own entity, your basis schedule must carry forward from last year \u2014 without it we cannot tell whether a loss is deductible.']],
+            rows:'k1s'}
         ]},
-      {id:'inv',icon:'chart',title:'Investment & property income',blurb:'Interest, dividends, sales, crypto, rentals and home sales.',
+      {id:'inv',icon:'chart',title:'Investment & property income',blurb:'Interest, dividends, sales, digital assets, rentals and home sales.',
         types:[
           {id:'int',q:'Interest income (1099-INT)?',docs:['All 1099-INT and 1099-OID forms'],
             flags:[['miss','Tax-exempt muni interest is still reported and can change how much of your Social Security is taxed.']]},
@@ -533,12 +687,15 @@ const profiles={
           {id:'equity',q:'Exercised or sold equity comp (RSU / ESPP / ISO / NSO)?',
             docs:['Form 3922 (ESPP) and Form 3921 (ISO)','1099-B and the broker supplemental statement'],
             flags:[['mistake','Exercising ISOs can trigger AMT even before you sell \u2014 we model it in advance.']]},
-          {id:'crypto',q:'Bought, sold, traded, received or spent crypto / digital assets?',
-            docs:['Full transaction history (CSV) from every exchange and wallet','1099-DA if you received one','Records of staking, mining, airdrops or NFT activity'],
-            flags:[['mistake','Every disposal is taxable \u2014 including crypto-to-crypto trades and paying for things with crypto.'],['miss','Staking and airdrop rewards are ordinary income at the value received.']]},
+          {id:'cryptodisp',q:'Did you receive digital assets as payment, a reward, mining, staking or an airdrop \u2014 or sell, exchange, spend, or otherwise dispose of any digital asset?',
+            docs:['Full transaction history (CSV) from every exchange and wallet','Form 1099-DA if you received one','Records of staking, mining, airdrop or NFT activity'],
+            flags:[['mistake','Every disposal is taxable \u2014 including crypto-to-crypto trades and paying for something with crypto.'],['miss','Staking, mining and airdrop rewards are ordinary income at the value you received them.']]},
+          {id:'cryptohold',q:'Did you ONLY buy and hold digital assets \u2014 without selling, trading, spending or earning any?',
+            docs:['A holdings summary or transaction history from each exchange or wallet'],
+            flags:[['miss','Buying and holding with US dollars is not a taxable event, and the answer to the digital-asset question on your Form 1040 is \u201cNo\u201d. We still want your purchase records now, so your cost basis is ready for the year you eventually sell.']]},
           {id:'rental',q:'Own rental or investment real estate?',
-            docs:['Rents received and all operating expenses','Mortgage interest (1098), property tax and insurance','Prior depreciation schedule and purchase/closing documents'],
-            flags:[['miss','Improvements are capitalized and depreciated \u2014 keep those receipts separate from ordinary repairs.'],['mistake','Personal use of the property limits what you can deduct \u2014 track rented vs personal days.']],
+            docs:['Rents received and all operating expenses','Mortgage interest (1098), property tax and insurance','Prior-year depreciation schedule and purchase/closing documents','Property manager owner statements, if you use one'],
+            flags:[['miss','Improvements are capitalized and depreciated \u2014 keep those receipts separate from ordinary repairs.'],['mistake','Personal use of the property limits what you can deduct \u2014 the day counts below decide the whole allocation.']],
             rows:'props'},
           {id:'homesale',q:'Sold a home this year (1099-S)?',
             docs:['Closing/settlement statements for both purchase and sale','Receipts for improvements made over the years'],
@@ -546,48 +703,99 @@ const profiles={
             rows:'homes'},
           {id:'otherprop',q:'Sold other property (land, collectibles, a second home, business assets)?',
             docs:['Purchase and sale / closing records','Cost basis and improvement records'],
-            flags:[['miss','Business-asset sales (Form 4797) and installment sales (Form 6252) are handled differently \u2014 give us the details.']]}
+            flags:[['miss','Business-asset sales (Form 4797) and installment sales (Form 6252) are handled differently \u2014 give us the details.']]},
+          {id:'exch1031',q:'Did you exchange one investment property for another (a 1031 like-kind exchange)?',
+            docs:['Qualified intermediary closing statements for both properties','Form 8824 from a prior exchange, if any'],
+            flags:[['mistake','The deadlines are absolute \u2014 45 days to identify, 180 to close. And your old basis carries into the new property, so we must track it forever.']]},
+          {id:'qoz',q:'Did you invest in a Qualified Opportunity Fund, or hold one?',
+            docs:['Fund statements and the Form 1099 / K-1 from the fund'],
+            flags:[['miss','Deferred gains and the holding-period clock are reported on Form 8997 every single year you hold the investment \u2014 not just when you sell.']]},
+          {id:'qsbs',q:'Did you sell stock in a small C-corporation you helped fund or found?',
+            docs:['Purchase and sale records','Any company confirmation of QSBS status'],
+            flags:[['miss','Qualified Small Business Stock (\u00a71202) can exclude a very large gain from tax entirely \u2014 but only if the holding period and company tests are met. Ask us before you sell.']]}
         ]},
       {id:'ben',icon:'landmark',title:'Benefits paid to you',blurb:'Retirement, Social Security, unemployment and similar benefits.',
         types:[
           {id:'r1099',q:'Retirement, pension or annuity distributions (1099-R)?',
-            docs:['All 1099-R forms','Records of any rollover or Roth conversion'],
-            flags:[['mistake','Rollovers are frequently miscoded as taxable \u2014 we fix the reporting.'],['miss','A charitable distribution (QCD) from your IRA may not show as tax-free on the form.']]},
+            docs:['All 1099-R forms','Records of any rollover or Roth conversion','Form 8606 from a prior year, if you have nondeductible IRA basis'],
+            flags:[['mistake','Rollovers are frequently miscoded as taxable \u2014 we fix the reporting.'],['miss','A charitable distribution (QCD) from your IRA may not show as tax-free on the form \u2014 tell us, or you will be taxed on it.']]},
           {id:'ssa',q:'Social Security or railroad benefits (SSA-1099)?',docs:['SSA-1099 or RRB-1099'],
             flags:[['miss','Up to 85% of benefits can be taxable depending on your other income.']]},
           {id:'unemp',q:'Unemployment compensation (1099-G)?',docs:['1099-G, Box 1'],flags:[]},
+          {id:'ltc',q:'Long-term care or accelerated death benefits (1099-LTC)?',
+            docs:['Form 1099-LTC','The policy \u2014 and whether benefits were per-day or reimbursement'],
+            flags:[['miss','Per-diem benefits above the daily limit become taxable \u2014 reimbursement-basis benefits usually don\u2019t. The form alone doesn\u2019t tell us which.']]},
           {id:'life',q:'Received or surrendered a life-insurance policy?',
             docs:['1099-R or 1099-INT if one was issued','The policy statement'],
             flags:[['miss','A death benefit is usually tax-free, but interest and surrender gains are taxable.']]}
         ]},
-      {id:'other',icon:'files',title:'Other income',blurb:'Refunds, canceled debt, settlements, scholarships, gambling and more.',
+      {id:'other',icon:'files',title:'Other income',blurb:'Refunds, canceled debt, settlements, education plans, gambling and more.',
         types:[
           {id:'strefund',q:'State tax refund last year (1099-G, Box 2)?',docs:['1099-G, Box 2'],
             flags:[['miss','Only taxable if you itemized last year \u2014 we check before including it.']]},
-          {id:'debt',q:'Canceled or forgiven debt (1099-C)?',docs:['1099-C'],
-            flags:[['miss','If you were insolvent when the debt was forgiven, some or all may be excludable (Form 982).']]},
+          {id:'q529',q:'Took money out of a 529 or Coverdell education account (1099-Q)?',
+            docs:['Form 1099-Q','Form 1098-T and receipts for tuition, books, fees and room & board'],
+            flags:[['mistake','A 529 withdrawal is tax-free only up to the qualified expenses in the same calendar year. Paying January\u2019s tuition in December with a January withdrawal is the classic trap.'],['miss','You cannot use the same tuition dollars for both a tax-free 529 withdrawal and the education credit \u2014 we allocate to get you the most.']]},
+          {id:'debt',q:'Canceled or forgiven debt (1099-C)?',docs:['1099-C','A rough statement of what you owned and owed on the date it was forgiven'],
+            flags:[['miss','If you were insolvent when the debt was forgiven, some or all may be excludable (Form 982) \u2014 but we need your balance sheet as of that date.']]},
           {id:'alimony',q:'Alimony received?',docs:['Divorce decree showing the date it was finalized'],
-            flags:[['mistake','Alimony is taxable only for divorces finalized before 2019.']]},
-          {id:'settle',q:'Legal settlement or court award?',docs:['The settlement agreement','1099-MISC if issued'],
-            flags:[['miss','Physical-injury damages are usually tax-free; lost wages and punitive damages are not.']]},
+            flags:[['mistake','Alimony is taxable only for divorces finalized before 2019. The decree date decides it \u2014 not the payment date.']]},
+          {id:'settle',q:'Legal settlement, court award, or structured settlement payments?',docs:['The settlement agreement','1099-MISC if issued'],
+            flags:[['miss','Physical-injury damages are usually tax-free; lost wages, interest and punitive damages are not. The allocation in the agreement matters enormously.']]},
           {id:'scholar',q:'Taxable scholarships, grants or fellowships?',docs:['1098-T','Scholarship award statements'],
             flags:[['miss','Amounts used for room and board, or paid for services, are taxable.']]},
           {id:'gambling',q:'Gambling, lottery or prize winnings (W-2G)?',docs:['W-2G forms','Win/loss statement or your own gambling log'],
             flags:[['miss','Losses are deductible only if you itemize, and only up to your winnings.']]},
-          {id:'othermisc',q:'Other income not listed (jury duty, hobby, board fees, foreign income)?',
-            docs:['Any statements or 1099s received','Details of foreign accounts over $10k (FBAR) if applicable'],flags:[]}
+          {id:'othermisc',q:'Other income not listed (jury duty, hobby, board fees, executor fees)?',
+            docs:['Any statements or 1099s received'],flags:[]}
         ]}
     ],
     sources:[
-      {key:'personalUpload',icon:'file',title:'Income & deduction documents',desc:'W-2s, 1099s, K-1s, 1098s and other tax forms. Uploaded individually unless BFG already has them from the prior year.',email:'documents@bfgtax.com',methods:['upload','email','ask']},
-      {key:'irs',icon:'landmark',title:'IRS / state notice access',desc:'For estimated tax and resolution: notices, transcripts and payment-plan details.',email:'tax@bfgtax.com',methods:['upload','email','ask']}
+      {key:'irsAuth',icon:'shield',title:'IRS authorization \u2014 Form 8821',tier:1,
+        desc:'The single highest-value thing you can give us. One signature lets BFG pull your IRS Wage & Income transcript \u2014 which lists nearly every W-2, 1099, 1098 and 5498 that anyone reported to the IRS under your SSN \u2014 plus your payment history, prior-year AGI, balances and notices. Form 8821 is view-only: BFG can see your records, and cannot act, sign or agree to anything on your behalf.',
+        email:'tax@bfgtax.com',methods:['auth','upload']},
+      {key:'stateAuth',icon:'landmark',title:'Georgia Tax Center access',tier:1,
+        desc:'The state equivalent of Form 8821. Lets BFG see your Georgia filing history, payments, balances and any state notices without you chasing them.',
+        email:'tax@bfgtax.com',methods:['auth','upload','na'],
+        methodLabels:{auth:'Authorize in GTC'},
+        methodDescs:{auth:'Add BFG as a third party inside your own GTC login.',upload:'Send state documents yourself.'}},
+      {key:'personalUpload',icon:'file',title:'Income & deduction documents',tier:4,
+        desc:'W-2s, 1099s, K-1s, 1098s and the rest. Here is the thing most people don\u2019t realise: almost all of these are ALREADY held by the IRS, because whoever issued them also filed a copy. Sign Form 8821 and BFG retrieves them for you. The list you actually have to find yourself is short.',
+        email:'documents@bfgtax.com',methods:['auth','upload'],
+        methodLabels:{auth:'Let BFG retrieve them'},
+        methodDescs:{auth:'Pulled from your IRS transcript \u2014 you upload only the gaps.',upload:'Send everything yourself.'}},
+      {key:'irs',icon:'files',title:'IRS & state notices',tier:4,
+        desc:'You should not have to act as the postal service for your own tax problems. Form 8821 can be completed so the IRS sends BFG a copy of your notices at the same time it sends yours \u2014 so nothing sits unopened on a kitchen table while a 30-day clock runs down. Anything that has already arrived, upload today.',
+        email:'tax@bfgtax.com',methods:['auth','upload'],
+        methodLabels:{auth:'Send BFG copies too'},
+        methodDescs:{auth:'IRS copies BFG on your notices, for the years listed.',upload:'Upload notices you already have.'}}
     ],
     docs:[
-      {title:'James Miller \u2014 Income documents',key:'personalUpload',items:['W-2 forms','1099-NEC / self-employment income','1099-INT / 1099-DIV (interest & dividends)','1099-B brokerage / crypto statements','K-1 statements','1099-R retirement distributions','SSA-1099 Social Security','1099-G unemployment','Other income statements']},
-      {title:'James Miller \u2014 Deduction & credit documents',key:'personalUpload',items:['1098 mortgage interest & property tax','Charitable contribution receipts','Medical expense summary','1098-T tuition / 1098-E student loan','1095-A marketplace health coverage (if any)','1099-SA / 5498-SA HSA','5498 IRA contributions','Childcare provider statement (with provider EIN)','Energy / EV credit receipts']},
-      {title:'James Miller \u2014 Estimated tax',key:'none',items:['Estimated payment records (federal & state)','Current-year paystub or YTD income summary','Projected income for the rest of the year']},
-      {title:'James Miller \u2014 Tax resolution',key:'irs',items:['IRS or state notices / letters','Prior-year unfiled return details','Existing payment plan / installment agreement','Any lien, levy or garnishment notices']},
-      {title:'James Miller \u2014 Tax planning',key:'none',items:['Retirement contribution details','Major deductions or planned purchases','Expected life or income changes']}
+      {title:'James Miller \u2014 Return information',key:'personalUpload',always:true,
+        items:['Prior-year federal return (all pages, all schedules)','Prior-year state return','Prior-year depreciation schedule','Prior-year carryover schedule (capital loss, passive, NOL, credits)','Form 8606 \u2014 nondeductible IRA basis, if you have one','Government-issued photo ID','Social Security cards or ITIN notices','IRS IP PIN notice (Letter CP01A), if issued','Extension confirmation, if you filed one']},
+      {title:'James Miller \u2014 Deduction & credit documents',key:'personalUpload',when:'ded',
+        items:['1098 mortgage interest & property tax','Charitable contribution receipts','Appraisal for any non-cash gift over $5,000','Medical, dental and long-term-care expense summary','1098-T tuition / 1098-E student loan','Childcare provider statement (with provider EIN)','Clean-vehicle seller report','Disaster loss records and insurance recovery']},
+      {title:'James Miller \u2014 Health coverage',key:'personalUpload',when:'health',
+        note:'Your Form 1095-A is NOT reliably on an IRS transcript \u2014 but you can download it yourself in about two minutes: log in at healthcare.gov (or your state exchange), go to <b>Tax Forms</b>, and download it. It is posted every January. This is the single most common reason an e-filed return gets rejected, so please don\u2019t leave it.',
+        items:['Form 1095-A \u2014 Marketplace. REQUIRED. Download it from healthcare.gov \u2192 Tax Forms',
+               'Form 1099-SA \u2014 HSA distributions (from your HSA custodian\u2019s portal)',
+               'Form 5498-SA \u2014 HSA contributions. Note: custodians file this in <b>May</b>, so it will not be on your transcript at filing time \u2014 get it from the custodian',
+               'Form 1099-LTC \u2014 long-term care benefits',
+               'Do NOT send Form 1095-B or 1095-C. We do not need them and will not look at them.']},
+      {title:'James Miller \u2014 Foreign accounts & assets',key:'personalUpload',when:'foreign',
+        note:'No shortcuts exist here. Foreign banks do not report to the IRS the way US ones do, so nothing on this list is on your IRS transcript and nothing can be pulled by Plaid \u2014 every file is yours to send. The account details themselves (country, institution address, account number, highest balance) are captured in the <b>foreign account table</b> back in the questions step, not here.',
+        items:['ALL monthly or quarterly statements for each foreign account \u2014 we need these to work out your <b>highest</b> balance, which almost no year-end statement shows',
+               'FinCEN Form 114a \u2014 the authorization letting BFG e-file your FBAR (this is separate from Form 8821, which does NOT cover FBAR)',
+               'Foreign income statements \u2014 wages, pension, rental, dividends',
+               'Foreign tax paid \u2014 assessments or a copy of the foreign return, for the foreign tax credit',
+               'Annual statements for any foreign mutual fund or ETF (PFIC)',
+               'Foreign trust, gift or inheritance documentation']},
+      {title:'James Miller \u2014 Estimated tax',key:'irsAuth',when:'est',
+        items:['Estimated payment confirmations (federal) \u2014 dates and amounts','Estimated payment confirmations (state) \u2014 dates and amounts','Prior-year overpayment applied to this year','Current-year paystub or YTD income summary']},
+      {title:'James Miller \u2014 Tax resolution',key:'irs',when:'res',
+        items:['Every IRS or state notice \u2014 upload the whole letter, both sides','Existing payment plan / installment agreement','Any lien, levy or garnishment notice','List of unfiled years']},
+      {title:'James Miller \u2014 Tax planning',key:'none',when:'plan',
+        items:['Retirement contribution details','Major deductions or planned purchases','Expected life or income changes']}
     ]
   },
   construction:{type:'business',dot:'green',accent:'#1f6a4c',name:'Miller Construction LLC',short:'Miller Construction',subtitle:'Business entity',services:['After-the-fact Accounting','Financial Statement Preparation','Business Tax Return'],complete:42,
@@ -618,10 +826,10 @@ const profiles={
       ['Business tax','Was a prior business tax return filed?','Any fixed assets, vehicles, loans or leases?','Any owner / shareholder changes this year?']
     ],
     sources:[
-      {key:'qbo',icon:'chart',title:'QuickBooks Online / Xero',desc:'Access covers Trial Balance, P&L, Balance Sheet, General Ledger and Chart of Accounts.',email:'accounting@bfgtax.com',methods:['invite','login','api','upload']},
-      {key:'bank',icon:'bank',title:'Bank and credit card accounts',desc:'One Plaid connection or one bank login can cover multiple accounts/cards.',email:'documents@bfgtax.com',methods:['plaid','login','upload','ask']},
-      {key:'processor',icon:'card',title:'Payment processors',desc:'Stripe/Square/PayPal access covers payout reports and fee summaries.',email:'accounting@bfgtax.com',methods:['login','api','upload','ask']},
-      {key:'payroll',icon:'users',title:'Payroll system',desc:'Gusto/ADP/Paychex access covers payroll summary reports and quarterly payroll filings.',email:'payroll@bfgtax.com',methods:['invite','login','upload','na']}
+      {key:'qbo',icon:'chart',title:'QuickBooks Online / Xero',desc:'Access covers Trial Balance, P&L, Balance Sheet, General Ledger and Chart of Accounts.',email:'accounting@bfgtax.com',methods:['invite','api','upload']},
+      {key:'bank',icon:'bank',title:'Bank and credit card accounts',desc:'One Plaid connection or one bank login can cover multiple accounts/cards.',email:'documents@bfgtax.com',methods:['plaid','upload']},
+      {key:'processor',icon:'card',title:'Payment processors',desc:'Stripe/Square/PayPal access covers payout reports and fee summaries.',email:'accounting@bfgtax.com',methods:['api','upload']},
+      {key:'payroll',icon:'users',title:'Payroll system',desc:'Gusto/ADP/Paychex access covers payroll summary reports and quarterly payroll filings.',email:'payroll@bfgtax.com',methods:['invite','upload','na']}
     ],
     docs:[
       {title:'Miller Construction \u2014 Accounting reports',key:'qbo',items:['Trial Balance','Profit & Loss','Balance Sheet','General Ledger','Chart of Accounts']},
@@ -654,8 +862,8 @@ const profiles={
       ['Documents','Do you have the trust agreement?','Any amendments this year?','Any notices from IRS / state?']
     ],
     sources:[
-      {key:'trustBank',icon:'bank',title:'Trust bank / brokerage accounts',desc:'Trust bank or brokerage access can replace manual monthly statements.',email:'documents@bfgtax.com',methods:['login','upload','ask']},
-      {key:'trustDocs',icon:'files',title:'Trust legal/tax documents',desc:'Trust agreement, prior return and K-1/beneficiary details usually upload as files.',email:'tax@bfgtax.com',methods:['upload','email','ask']}
+      {key:'trustBank',icon:'bank',title:'Trust bank / brokerage accounts',desc:'Trust bank or brokerage access can replace manual monthly statements.',email:'documents@bfgtax.com',methods:['view','upload']},
+      {key:'trustDocs',icon:'files',title:'Trust legal/tax documents',desc:'Trust agreement, prior return and K-1/beneficiary details usually upload as files.',email:'tax@bfgtax.com',methods:['upload','email']}
     ],
     docs:[
       {title:'Miller Family Trust \u2014 Fiduciary tax documents',key:'trustDocs',items:['Prior-year trust return','Trust agreement or amendment','Beneficiary / K-1 information','Income and expense records for the trust']},
@@ -680,17 +888,21 @@ function stepsFor(k){
 let active='james';let current=0;
 let openForm=null; /* "profileKey:index" of the currently expanded basics form */
 const formData={
-  james:{deps:[],props:[],homes:[]},
+  james:{deps:[],props:[],homes:[],foreign:[],notices:[],k1s:[],sched:[]},
   construction:{owners:[{name:'',pct:'',role:'',tax:'',contact:''}],respParty:0},
   trust:{trustees:[{name:'',tax:'',role:'',contact:''}],benes:[{name:'',tax:'',rel:'',contact:'',addr:''}]}
 };
-const sourceState={qbo:'invite',bank:'plaid',processor:'login',payroll:'invite',personalUpload:'upload',irs:'upload',trustBank:'upload',trustDocs:'upload',finPersonal:'upload'};
+const sourceState={qbo:'invite',bank:'plaid',processor:'api',payroll:'invite',personalUpload:'upload',irs:'upload',trustBank:'upload',trustDocs:'upload',finPersonal:'view',irsAuth:'auth',stateAuth:'auth'};
+const docState={};   /* per-document status: upload | have | na | pending | help */
 const incomeState={};   /* taxable-income toggles, keyed by type id */
 const credState={};     /* secure-login fields, keyed by source key */
 const uploadState={};    /* uploaded file names, keyed by docrow id */
 
 /* ---------- SVG icon library ---------- */
 const P={
+  calendar:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/>',
+  globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.2 2.4 3.3 5.4 3.3 8.5s-1.1 6.1-3.3 8.5c-2.2-2.4-3.3-5.4-3.3-8.5S9.8 5.9 12 3.5z"/>',
+  heart:'<path d="M12 20s-7-4.6-7-9.3A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.7C19 15.4 12 20 12 20z"/>',
   user:'<circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/>',
   users:'<circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M15.5 6a3 3 0 010 5.6M17 14c2.5.4 4.5 2.3 4.5 5"/>',
   rings:'<circle cx="9" cy="14" r="4.2"/><circle cx="15" cy="14" r="4.2"/><path d="M9 9.8l3-3 3 3"/>',
@@ -718,9 +930,13 @@ const P={
 function svg(name,cls){return `<svg class="i ${cls||''}" viewBox="0 0 24 24">${P[name]||P.file}</svg>`}
 
 /* ---------- method presentation maps ---------- */
-function mIcon(m){return {invite:'userplus',login:'key',plaid:'bolt',api:'bolt',upload:'upload',email:'mail',ask:'help',na:'ban'}[m]||'file'}
-function label(m){return {invite:'Invite BFG',login:'Secure login',plaid:'Plaid connect',api:'API automation',upload:'Manual upload',email:'Email files',ask:'Ask BFG',na:'Not applicable'}[m]||m}
-function desc(m){return {invite:'Send BFG a user or accountant invite.',login:'Enter credentials securely.',plaid:'Bank/card automation, final phase.',api:'Official API connection, final phase.',upload:'Upload files directly.',email:'Forward your files to BFG.',ask:'Let BFG choose the best way.',na:'No records needed here.'}[m]}
+function mIcon(m){return {auth:'shield',invite:'userplus',view:'key',plaid:'bolt',api:'bolt',apikey:'key',upload:'upload',email:'mail',na:'ban'}[m]||'file'}
+function label(m){return {auth:'Sign Form 8821',invite:'Invite BFG',view:'View-only access',plaid:'Plaid connect',api:'API connection',apikey:'Read-only API key',upload:'Portal upload',email:'Email files',na:'Not applicable'}[m]||m}
+/* A source can rename a method so the button says what it actually does. */
+function mLabel(s,m){return (s.methodLabels&&s.methodLabels[m])||label(m)}
+function desc(m){return {auth:'One IRS form. BFG can look, never act.',invite:'Send BFG an accountant invite from inside your system.',view:'Grant BFG a view-only user at your institution.',plaid:'Read-only bank connection \u2014 no password held by BFG.',api:'Official API connection, final phase.',apikey:'You generate a view-only key. Revoke it any time.',upload:'Upload files to the secure portal.',email:'Low-sensitivity files only.',na:'No records needed here.'}[m]}
+function mDesc(s,m){return (s.methodDescs&&s.methodDescs[m])||desc(m)}
+const TIER_NOTE={1:'Best \u2014 one authorization replaces dozens of uploads',2:'Delegated access \u2014 no password shared',3:'Scoped, read-only connection',4:'You send the files'};
 
 const $id=id=>document.getElementById(id);
 
@@ -754,9 +970,24 @@ function nextStep(){current=clampStep(current+1);renderAll()}
 function prevStep(){current=clampStep(current-1);renderAll()}
 
 /* ---------- header band + readiness ring ---------- */
+/* Readiness is now computed, not hardcoded. */
+function readiness(){
+  const p=profiles[active];
+  let done=0,total=0;
+  /* basics: one point per card that has been opened/filled */
+  const basicKeys={0:['taxYear','returnType'],1:['firstName','ssn','citizen'],2:['maritalDec31'],3:[],4:['idType']};
+  p.basics.forEach((b,i)=>{total++;const ks=(p.type==='person'?basicKeys[i]:null);
+    if(ks&&ks.length){if(ks.every(k=>fv(k)))done++;}else if(b[3]==='Complete')done++;});
+  /* income: one point per type answered */
+  (p.income||[]).forEach(g=>g.types.forEach(t=>{total++;if(incomeState[t.id])done++;}));
+  /* questions */
+  const c=answeredCount();total+=c.total;done+=c.done;
+  return total?Math.round(100*done/total):0;
+}
 function renderHeader(){
   const p=profiles[active];
-  const C=2*Math.PI*42, off=C*(1-p.complete/100);
+  const pct=readiness();
+  const C=2*Math.PI*42, off=C*(1-pct/100);
   const title=p.type==='person'?'Welcome back, James':`Set up ${p.name}`;
   const intro=p.type==='person'
     ?'This tab covers your personal tax and planning only. Answer the questions, and BFG will ask for access or uploads solely for what\u2019s still missing.'
@@ -775,7 +1006,7 @@ function renderHeader(){
           <circle cx="48" cy="48" r="42" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round"
             stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/>
         </svg>
-        <div class="rtxt"><b>${p.complete}%</b><span>Ready</span></div>
+        <div class="rtxt"><b>${pct}%</b><span>Ready</span></div>
       </div>
     </div>`;
 }
@@ -836,10 +1067,10 @@ function toggleForm(i){const k=active+':'+i;openForm=(openForm===k)?null:k;rende
 /* Income types where read-only bank/brokerage access genuinely helps BFG
    verify income and find deductions. Drives the conditional access source
    and the hint below. It complements the forms, it does not replace them. */
-const FIN_TYPES=new Set(['nec','k1099','rental','int','div','capg','crypto']);
-const FIN_SOURCE={key:'finPersonal',icon:'bank',title:'Bank & brokerage access',
-  desc:'Read-only. Lets BFG verify your self-employment, rental and investment income and retrieve the tax forms your bank or broker issues \u2014 nothing else. BFG can view, never move money, and you can always upload instead.',
-  email:'documents@bfgtax.com',methods:['plaid','login','upload','ask']};
+const FIN_TYPES=new Set(['nec','k1099','rental','int','div','capg','cryptodisp','cryptohold']);
+const FIN_SOURCE={key:'finPersonal',icon:'bank',title:'Bank, brokerage & exchange access',tier:3,
+  desc:'Read-only, and you never give BFG a password. Most brokerages let you add a view-only authorized user; crypto exchanges let you generate a view-only API key you can revoke at any moment; banks connect through Plaid. BFG can see the tax forms and the transactions \u2014 BFG can never trade, transfer or move money. Uploading statements instead is always a valid choice.',
+  email:'documents@bfgtax.com',methods:['view','plaid','apikey','upload']};
 function finNeeded(){
   const inc=profiles[active].income;if(!inc)return false;
   return inc.some(g=>g.types.some(t=>FIN_TYPES.has(t.id)&&incomeState[t.id]==='Yes'));
@@ -861,57 +1092,171 @@ function ansByText(groupTitle,rx){
   return null;
 }
 function dedYes(rx){return ansByText('Deductions & credits',rx)==='Yes'}
+function healthYes(rx){return ansByText('Health coverage',rx)==='Yes'}
 const RETRIEVERS=[
-  {form:'Form 1098 \u2014 mortgage interest',inst:'Mortgage / loan servicer',when:()=>dedYes(/Mortgage interest/)},
-  {form:'Form 1098-T \u2014 tuition',inst:'School / bursar portal',when:()=>dedYes(/Tuition or education/)},
-  {form:'Form 1098-E \u2014 student-loan interest',inst:'Student-loan servicer',when:()=>dedYes(/Student loan interest/)},
-  {form:'5498 / 1099-SA \u2014 IRA & HSA contributions',inst:'IRA / HSA custodian',when:()=>dedYes(/Retirement, IRA or HSA/)},
-  {form:'Form 1099-SA \u2014 HSA distributions',inst:'HSA administrator',when:()=>dedYes(/HSA distributions/)},
-  {form:'Form 1095-A \u2014 marketplace coverage',inst:'Healthcare.gov / state exchange',when:()=>dedYes(/1095-A/)},
-  {form:'Form 1099-R \u2014 retirement distributions',inst:'Retirement plan custodian',when:()=>incomeState['r1099']==='Yes'}
+  {form:'Form 1098 \u2014 mortgage interest',when:()=>dedYes(/Mortgage interest/)},
+  {form:'Form 1098-T \u2014 tuition',when:()=>dedYes(/Tuition or education/)},
+  {form:'Form 1098-E \u2014 student-loan interest',when:()=>dedYes(/Student loan interest/)},
+  {form:'Form 5498 \u2014 IRA contributions',when:()=>dedYes(/Retirement or IRA contributions/),
+   note:'On your transcript \u2014 but custodians file it in May, so it lands late'},
+  {form:'Form 1099-R \u2014 retirement distributions',when:()=>incomeState['r1099']==='Yes'},
+  {form:'Form 1099-LTC \u2014 long-term care benefits',when:()=>healthYes(/long-term care/)},
+  {form:'Form 1099-SA \u2014 HSA distributions',when:()=>healthYes(/Health Savings Account/)},
+  {form:'Form 5498-SA \u2014 HSA contributions',when:()=>healthYes(/Health Savings Account/),
+   note:'Custodians file this in MAY \u2014 it will not be on your transcript at filing time. Get it from your HSA administrator.'},
+  {form:'Form 1095-A',clientOnly:true,when:()=>healthYes(/Marketplace \/ ACA/),
+   note:'There is no connection to build here. Healthcare.gov does not let anyone \u2014 including your accountant \u2014 fetch this on your behalf, and it is not reliably on an IRS transcript either. But it takes about two minutes, and the return cannot be e-filed without it.',
+   steps:['Log in at <b>healthcare.gov</b> (or your state exchange).',
+          'Go to your application for the tax year, then <b>Tax Forms</b>.',
+          'Download Form 1095-A \u2014 it is posted every January.',
+          'Upload it in the next step. This is the single most common reason an e-filed return gets rejected.']}
 ];
 function renderRetrievers(){
   if(profiles[active].type!=='person')return '';
   const hits=RETRIEVERS.filter(r=>{try{return r.when()}catch(e){return false}});
+  const viaTranscript=hits.filter(r=>!r.clientOnly);
+  const clientOnly=hits.filter(r=>r.clientOnly);
   if(!hits.length)return '';
-  return `<div class="retrieve">
-    <div class="retrieve-head"><div class="dic">${svg('bolt')}</div>
-      <div><b>Auto-retrieve your forms<span class="soon">Coming soon</span></b>
-        <p class="tiny muted" style="margin:3px 0 0">Based on your answers, BFG can connect these institutions to pull <b>only the tax form</b> \u2014 never your balances, payments or history. Until it\u2019s live, upload or email these forms in the next step.</p></div>
+  const signed=sourceState.irsAuth==='auth';
+  return `${viaTranscript.length?`<div class="retrieve ${signed?'live':''}">
+    <div class="retrieve-head"><div class="dic">${svg(signed?'check':'bolt')}</div>
+      <div><b>${signed?'BFG will retrieve these for you':'You don\u2019t have to hunt for these'}</b>
+        <p class="tiny muted" style="margin:3px 0 0">Your answers tell us these forms exist \u2014 and every one of them was also filed with the IRS by whoever issued it. ${signed
+          ?'Your Form 8821 covers them. Upload them anyway if you have them handy, and BFG will use the transcript to catch whatever you don\u2019t.'
+          :'Sign <b>Form 8821</b> above and BFG pulls them from your IRS transcript instead of asking you to find them.'}</p></div>
     </div>
-    ${hits.map(r=>`<div class="retrow">
-      <div class="rmeta"><b>${r.form}</b><span class="tiny muted">${r.inst}</span></div>
-      <button class="btn ghost sm" disabled>${svg('key','i-sm')} Connect \u2014 soon</button>
+    ${viaTranscript.map(r=>`<div class="retrow">
+      <div class="rmeta"><b>${r.form}</b><span class="tiny muted">${r.note||'On your IRS Wage & Income transcript'}</span></div>
+      <span class="chip ${signed?'ok':'neutral'}">${signed?svg('check','i-sm')+'Covered':'Needs 8821'}</span>
     </div>`).join('')}
-  </div>`;
+  </div>`:''}
+  ${clientOnly.map(r=>`<div class="retrieve warnbox">
+    <div class="retrieve-head"><div class="dic">${svg('ban')}</div>
+      <div><b>${r.form} \u2014 only you can get this one</b>
+        <p class="tiny muted" style="margin:3px 0 0">${r.note}</p></div>
+    </div>
+    <ol class="steps-ol">${(r.steps||[]).map(x=>`<li>${x}</li>`).join('')}</ol>
+  </div>`).join('')}`;
 }
 function cleanTitle(q){return q.replace(/\?$/,'').replace(/\s*\([^)]*\)\s*$/,'').trim();}
+/* Which non-income document groups actually apply to this client? */
+function groupApplies(when){
+  if(!when)return true;
+  const svcs=profiles[active].services||[];
+  if(when==='ded')    return ansByText('Deductions & credits',/mortgage interest, property tax, charitable/)!=='No, none of these';
+  if(when==='health') return ansByText('Health coverage',/Marketplace \/ ACA/)==='Yes'
+                          || ansByText('Health coverage',/Health Savings Account/)==='Yes'
+                          || ansByText('Health coverage',/long-term care/)==='Yes';
+  if(when==='foreign')return ansByText('Foreign accounts, assets & income',/financial institution outside the United States/)==='Yes'
+                          || ansByText('Foreign accounts, assets & income',/foreign assets held outside a US account/)==='Yes'
+                          || ansByText('Foreign accounts, assets & income',/wages, self-employment income, a pension or rental income from outside/)==='Yes';
+  if(when==='est')    return svcs.includes('Estimated Tax')
+                          && ansByText('Estimated tax',/quarterly estimated payments/)!=='No';
+  if(when==='res')    return ansByText('Tax resolution',/notices or letters/)==='Yes'
+                          || ansByText('Tax resolution',/unfiled prior-year returns/)==='Yes'
+                          || ansByText('Tax resolution',/liens, levies or wage garnishments/)==='Yes'
+                          || ansByText('Tax resolution',/payment plan \/ installment agreement/)==='Yes'
+                          || (ansByText('Tax resolution',/owe back taxes/)||'').startsWith('Yes');
+  if(when==='plan')   return svcs.includes('Proactive Tax Planning')
+                          && ansByText('Life & planning',/proactive planning/)==='Yes';
+  return true;
+}
+/* One consolidated brokerage 1099 satisfies interest, dividends AND sales. Don't ask three times. */
+const CONSOLIDATED=new Set(['int','div','capg']);
 function docsFor(){
   const p=profiles[active];
   if(p.type!=='person')return p.docs;
   const groups=[];
+  const consol=[...CONSOLIDATED].filter(id=>incomeState[id]==='Yes');
+  if(consol.length>1){
+    groups.push({title:'Brokerage & investment income',key:'personalUpload',
+      note:'One consolidated 1099 from each brokerage usually covers your interest, dividends AND sales in a single file \u2014 upload it once here rather than hunting for three separate forms.',
+      items:['Consolidated Form 1099 from each brokerage (covers 1099-INT, 1099-DIV and 1099-B)',
+             'Cost-basis / supplemental statement, especially for non-covered lots',
+             'Any 1099-INT or 1099-DIV from a bank that is NOT part of a consolidated statement',
+             'Records for any inherited or gifted assets']});
+  }
   (p.income||[]).forEach(g=>g.types.forEach(t=>{
+    if(consol.length>1 && CONSOLIDATED.has(t.id))return;   /* already merged above */
     if(incomeState[t.id]==='Yes'&&t.docs&&t.docs.length)
       groups.push({title:cleanTitle(t.q),key:'personalUpload',items:t.docs});
   }));
-  p.docs.forEach(d=>{if(!/Income documents/.test(d.title))groups.push(d);});
-  if(groups.length===0)groups.push({title:'Your document list builds itself',key:'none',
-    items:['Go back to Income sources and mark what applies \u2014 the exact documents will appear here.']});
+  p.docs.forEach(d=>{ if(d.always||groupApplies(d.when)) groups.push(d); });
+  const unsure=unsureList();
+  if(unsure.length) groups.push({title:'BFG is checking these for you',key:'none',
+    note:'You said \u201cnot sure\u201d to these. Don\u2019t chase them \u2014 BFG will verify each against your IRS transcript and come back only if a document is genuinely needed.',
+    items:unsure.map(u=>u+' \u2014 BFG is checking')});
   return groups;
 }
-const PROP_ITEM={arr:'props',label:'Property',addLabel:'Add another property',intro:'Add each rental or investment property with its address.',
-  tmpl:{addr:'',ptype:'Single-family',rent:''},
+const PROP_ITEM={arr:'props',label:'Property',addLabel:'Add another property',
+  intro:'Add each rental or investment property. The day counts and the placed-in-service date drive the whole calculation \u2014 they are not optional detail.',
+  tmpl:{addr:'',ptype:'Single-family',ownpct:'100',acquired:'',placed:'',cost:'',daysRented:'',daysPersonal:'',rent:'',mgr:'No'},
   fields:[
     {f:'addr',label:'Property address',full:true,ph:'Street, city, state, ZIP'},
-    {f:'ptype',label:'Property type',type:'select',options:['Single-family','Multi-family','Condo / townhome','Commercial','Land','Vacation / short-term','Other']},
-    {f:'rent',label:'Annual rent collected',ph:'$'}]};
+    {f:'ptype',label:'Property type',type:'select',options:['Single-family','Multi-family','Condo / townhome','Commercial','Land','Vacation / short-term (Airbnb)','Other']},
+    {f:'ownpct',label:'Your ownership %',ph:'100'},
+    {f:'acquired',label:'Date purchased',ph:'MM/DD/YYYY'},
+    {f:'placed',label:'Date first placed in service as a rental',ph:'MM/DD/YYYY'},
+    {f:'cost',label:'Purchase price (excluding land, if known)',ph:'$'},
+    {f:'daysRented',label:'Days rented at fair market value',ph:'0-365'},
+    {f:'daysPersonal',label:'Days you or family used it personally',ph:'0-365'},
+    {f:'rent',label:'Annual rent collected',ph:'$'},
+    {f:'mgr',label:'Managed by a property manager?',type:'select',options:['No','Yes']}]};
 const HOME_ITEM={arr:'homes',label:'Home sold',addLabel:'Add another home',intro:'Add the address of each home you sold this year.',
-  tmpl:{addr:'',primary:'Yes',sold:''},
+  tmpl:{addr:'',primary:'Yes',sold:'',bought:''},
   fields:[
     {f:'addr',label:'Address of the home sold',full:true,ph:'Street, city, state, ZIP'},
     {f:'primary',label:'Was it your primary residence?',type:'select',options:['Yes','No','Part of the time']},
-    {f:'sold',label:'Approximate sale date',ph:'MM/DD/YYYY'}]};
-const ROW_CONFIGS={props:PROP_ITEM,homes:HOME_ITEM};
+    {f:'bought',label:'Date originally purchased',ph:'MM/DD/YYYY'},
+    {f:'sold',label:'Date sold',ph:'MM/DD/YYYY'}]};
+const FOREIGN_ITEM={arr:'foreign',label:'Foreign account',addLabel:'Add another foreign account',
+  intro:'One row per account. The FBAR asks for every field below by name \u2014 including the institution\u2019s street address, which nobody expects. Include accounts you only sign on but do not own.',
+  tmpl:{country:'',inst:'',instAddr:'',acctNo:'',atype:'Bank',maxval:'',interest:'I own it',joint:'No'},
+  fields:[
+    {f:'country',label:'Country',ph:'e.g. India, UK, UAE'},
+    {f:'inst',label:'Institution name',ph:'Bank or broker'},
+    {f:'instAddr',label:'Institution street address',full:true,ph:'Street, city, region, postcode \u2014 the FBAR form requires it'},
+    {f:'acctNo',label:'Account number',mono:true,ph:'As shown on your statement'},
+    {f:'atype',label:'Account type',type:'select',options:['Bank','Brokerage / securities','Pension / retirement','Insurance / annuity with cash value','Mutual fund','Crypto exchange','Other']},
+    {f:'maxval',label:'Highest balance at ANY point in the year (USD)',ph:'$ \u2014 not the year-end balance'},
+    {f:'interest',label:'Your relationship to it',type:'select',options:['I own it','Joint with spouse','Signature authority only \u2014 I don\u2019t own it','Own AND signature authority']},
+    {f:'joint',label:'Did it earn interest, dividends or gains?',type:'select',options:['No','Yes','Not sure']}]};
+const NOTICE_ITEM={arr:'notices',label:'Notice',addLabel:'Add another notice',
+  intro:'The notice number and the date you received it are the two fields that matter most \u2014 several notices give you only 30 days to respond.',
+  tmpl:{num:'',agency:'IRS',received:'',year:'',topic:'Not sure',amount:''},
+  fields:[
+    {f:'num',label:'Notice / letter number (top-right corner)',mono:true,ph:'e.g. CP2000, CP14, LT11, CP504'},
+    {f:'agency',label:'From',type:'select',options:['IRS','Georgia DOR','Another state','Not sure']},
+    {f:'received',label:'Date you received it',ph:'MM/DD/YYYY \u2014 the clock starts here'},
+    {f:'year',label:'Tax year it concerns',ph:'e.g. 2023'},
+    {f:'topic',label:'What does it concern?',type:'select',options:['Balance due','Return under review / proposed change','Identity verification','Audit / examination','Missing return','Levy or lien','Not sure']},
+    {f:'amount',label:'Amount shown, if any',ph:'$'}]};
+const K1_ITEM={arr:'k1s',label:'K-1',addLabel:'Add another K-1',
+  intro:'One row per K-1. If any of these is an entity you own, we also need last year\u2019s basis schedule \u2014 without it we cannot tell whether a loss is deductible this year.',
+  tmpl:{name:'',ein:'',ktype:'Partnership (1065)',pct:'',states:'',ptp:'No'},
+  fields:[
+    {f:'name',label:'Entity name',full:true,ph:'As shown on the K-1'},
+    {f:'ein',label:'Entity EIN',mono:true,ph:'XX-XXXXXXX'},
+    {f:'ktype',label:'Type of K-1',type:'select',options:['Partnership (1065)','S-corporation (1120-S)','Estate or trust (1041)','Not sure']},
+    {f:'pct',label:'Your ownership %',ph:'%'},
+    {f:'states',label:'States the entity operates in',ph:'May trigger a nonresident return'},
+    {f:'ptp',label:'Is it a publicly traded partnership?',type:'select',options:['No','Yes','Not sure']}]};
+const SCHED_ITEM={arr:'sched',label:'Business',addLabel:'Add another business',
+  intro:'One row per self-employed business. These are the deductions clients most often leave on the table \u2014 estimates are fine, we refine them.',
+  tmpl:{name:'',activity:'',ein:'',method:'Cash',gross:'',homeoffice:'No',sqft:'',miles:'',health:'',retire:'',contractors:'No'},
+  fields:[
+    {f:'name',label:'Business name',ph:'Or your own name'},
+    {f:'activity',label:'What does the business do?',ph:'e.g. general contracting'},
+    {f:'ein',label:'EIN, if it has one',mono:true,ph:'XX-XXXXXXX \u2014 leave blank if you use your SSN'},
+    {f:'method',label:'Accounting method',type:'select',options:['Cash','Accrual','Not sure']},
+    {f:'gross',label:'Total gross income \u2014 INCLUDING amounts with no 1099',ph:'$'},
+    {f:'homeoffice',label:'Do you use part of your home regularly and exclusively for this business?',type:'select',options:['No','Yes','Not sure'],full:true},
+    {f:'sqft',label:'Home office square feet (and total home square feet)',ph:'e.g. 150 of 2,000'},
+    {f:'miles',label:'Business miles driven this year',ph:'Approximate is fine \u2014 but you must have a log'},
+    {f:'health',label:'Health insurance premiums you paid yourself',ph:'$ \u2014 often fully deductible for the self-employed'},
+    {f:'retire',label:'SEP / SIMPLE / Solo 401(k) contributions',ph:'$'},
+    {f:'contractors',label:'Did you pay any contractor $600 or more?',type:'select',options:['No','Yes','Not sure'],full:true}]};
+const ROW_CONFIGS={props:PROP_ITEM,homes:HOME_ITEM,foreign:FOREIGN_ITEM,notices:NOTICE_ITEM,k1s:K1_ITEM,sched:SCHED_ITEM};
 function findIncomeType(id){
   const inc=profiles[active].income||[];
   for(const g of inc)for(const t of g.types)if(t.id===id)return t;
@@ -919,6 +1264,17 @@ function findIncomeType(id){
 }
 function setIncome(id,v){
   incomeState[id]=v;
+  if(id==='k1'&&v==='Yes'){
+    const ents=linkedEntities();
+    formData[active].k1s=formData[active].k1s||[];
+    ents.forEach(e=>{
+      if(!formData[active].k1s.some(r=>r.name===e.name))
+        formData[active].k1s.push({name:e.name,ein:'',ktype:'Partnership (1065)',pct:'',states:'',ptp:'No',prefilled:true});
+    });
+  }
+  /* You cannot both have disposed of digital assets and have only bought-and-held. */
+  if(v==='Yes'&&id==='cryptodisp'&&incomeState['cryptohold']==='Yes')incomeState['cryptohold']='No';
+  if(v==='Yes'&&id==='cryptohold'&&incomeState['cryptodisp']==='Yes')incomeState['cryptodisp']='No';
   if(v==='Yes'){ /* seed one blank row so address fields are visible right away */
     const t=findIncomeType(id);
     if(t&&t.rows){const arr=t.rows;formData[active][arr]=formData[active][arr]||[];
@@ -938,19 +1294,45 @@ function incomeReveal(t){
   return `<div class="ireveal">${docs}${extra}${fin}${flags}</div>`;
 }
 function renderIncomeType(t){
-  const val=incomeState[t.id];const open=val==='Yes';
-  return `<div class="itype ${open?'open':''}">
+  const val=incomeState[t.id];const open=val==='Yes';const unsure=val==='Not sure';
+  return `<div class="itype ${open?'open':''} ${unsure?'unsure':''}">
     <div class="itype-q"><span>${t.q}</span>
       <div class="seg">${['Yes','No','Not sure'].map(o=>`<button class="${val===o?'on':''}" onclick="setIncome('${t.id}','${o}')">${o}</button>`).join('')}</div>
     </div>
     ${open?incomeReveal(t):''}
+    ${unsure?unsureReveal(t):''}
   </div>`;
+}
+/* \"Not sure\" now creates a real BFG follow-up task instead of silently doing nothing. */
+function unsureReveal(t){
+  return `<div class="ireveal nsreveal">
+    <div class="finhint">${svg('help','i-sm')}<span><b>BFG will check this for you.</b> This is now on BFG\u2019s list \u2014 a preparer will confirm it against your IRS transcript and prior-year return, and come back to you only if something is actually needed. You don\u2019t have to work it out yourself.</span></div>
+    <div class="idocs"><b>If it turns out to apply, BFG will ask for</b><ul>${(t.docs||['Whatever the situation needs \u2014 BFG will tell you']).map(d=>`<li>${d}</li>`).join('')}</ul></div>
+    <div class="qtext qnote"><label>Anything you can tell us, even vaguely?</label><textarea rows="2" placeholder="Optional \u2014 \u201cI think my broker sent something\u201d is genuinely useful" oninput="setAnsQuiet('ns:${t.id}',this.value)">${esc(answers['ns:'+t.id]||'')}</textarea></div>
+  </div>`;
+}
+function unsureList(){
+  const out=[];const inc=profiles[active].income||[];
+  inc.forEach(g=>g.types.forEach(t=>{if(incomeState[t.id]==='Not sure')out.push(cleanTitle(t.q))}));
+  return out;
 }
 function renderIncomeGroup(g){
   return `<div class="incgroup">
     <div class="incgroup-head"><div class="dic">${svg(g.icon)}</div><div><b>${g.title}</b><p class="tiny muted" style="margin:2px 0 0">${g.blurb}</p></div></div>
     <div class="inclist">${g.types.map(renderIncomeType).join('')}</div>
   </div>`;
+}
+/* Cross-entity: James owns Miller Construction, which issues him a K-1.
+   Don't ask him about it as though we've never met his own company. */
+function linkedEntities(){
+  if(profiles[active].type!=='person')return [];
+  return Object.keys(profiles).filter(k=>k!==active&&profiles[k].type!=='person').map(k=>profiles[k]);
+}
+function crossEntityHint(){
+  const ents=linkedEntities();if(!ents.length)return '';
+  return `<div class="callout">${svg('building','i-sm')}<div><b>We already know about your entities.</b>
+    ${ents.map(e=>`<b>${e.name}</b>`).join(' and ')} ${ents.length>1?'are':'is'} set up on ${ents.length>1?'their':'its'} own tab${ents.length>1?'s':''} \u2014 so if ${ents.length>1?'they issue':'it issues'} you a <b>K-1</b>, answer <b>Yes</b> below and we\u2019ll pull the entity details across rather than asking you twice.
+    If you also <b>rent property to</b> ${ents.length>1?'either of them':'it'}, tell us in the rental section \u2014 that is a self-rental, and it changes both your passive-loss treatment and your QBI deduction.</div></div>`;
 }
 function renderIncome(){
   const p=profiles[active];const groups=p.income||[];
@@ -960,6 +1342,7 @@ function renderIncome(){
     <div class="phead"><div class="num">Step ${padStep()}</div><h2>What income did you have this year?</h2><p>Tell us which of these apply \u2014 we\u2019ll ask only for the documents each one needs, and flag the things clients most often miss. When unsure, choose <b>Not sure</b> and BFG will confirm.</p></div>
     <div class="callout">${svg('shield','i-sm')}<div><b>Nothing here is filed yet.</b> Answering <b>Yes</b> just reveals what to gather \u2014 you upload it in a later step.</div></div>
     <div class="qcount">${svg('check','i-sm')} ${done} of ${total} answered</div>
+    ${crossEntityHint()}
     ${groups.map(renderIncomeGroup).join('')}`;
 }
 
@@ -982,8 +1365,9 @@ function delRow(arr,idx){formData[active][arr].splice(idx,1);if(formData[active]
 /* ---------- per-section forms ---------- */
 function basicsForm(key,i){
   const title=profiles[key].basics[i][1];
+  if(title==='Return information')return returnForm();
   if(title==='Personal information')return personalForm();
-  if(title==='Spouse / filing information')return spouseForm();
+  if(title==='Spouse & marital status')return spouseForm();
   if(title==='Dependents')return dependentsForm();
   if(title==='E-file & refund')return efileForm();
   if(title==='Business information')return businessForm();
@@ -995,33 +1379,68 @@ function basicsForm(key,i){
   return '';
 }
 
-function personalForm(){
-  return `<h3>Personal information</h3><p>Shared contact profile used across all of James\u2019s personal services.</p>
+function returnForm(){
+  return `<h3>Return information</h3><p>Answer this first \u2014 it decides which year, which forms, and how much BFG already has without asking you.</p>
     <div class="formgrid">
-      ${fld('firstName','Legal first name','James')}${fld('lastName','Legal last name','Miller')}
-      ${fld('ssn','SSN / ITIN','XXX-XX-XXXX','mono')}${fld('dob','Date of birth','MM/DD/YYYY')}
-      ${fld('occupation','Occupation','')}${fld('phone','Phone','')}
-      ${fld('email','Email','name@email.com','',true)}
-      ${fld('address','Home address','Street, city, state, ZIP','',true)}
-    </div>`;
+      ${sel('taxYear','Tax year being prepared',['2025','2024','2023','Multiple years \u2014 catching up'],true)}
+      ${sel('returnType','Return type',['Original return','Amended return (1040-X)','Extension only','Not sure'])}
+      ${sel('stateReturns','Which returns do you need?',['Federal + Georgia','Federal only','Federal + multiple states','Not sure'])}
+      ${sel('priorFiled','Did you file a return last year?',['Yes','No','Not sure'],true)}
+      ${fld('priorPreparer','Who prepared last year\u2019s return?','Firm name, or \u201cself\u201d, or \u201cno idea\u201d','',true)}
+      ${sel('extFiled','Have you already filed an extension for this year?',['No','Yes','Not sure'])}
+      ${sel('amendPending','Is a prior-year amended return still pending?',['No','Yes','Not sure'])}
+      ${fld('priorOverpay','Prior-year overpayment applied to this year','$ \u2014 from last year\u2019s return')}
+      ${fld('estFed','Federal estimated payments made FOR this tax year','$ total \u2014 include any January payment')}
+      ${fld('estState','State estimated payments made FOR this tax year','$ total')}
+      ${fld('estDates','Payment dates','e.g. 4/15, 6/16, 9/15, 1/15','',true)}
+      ${fld('priorAgi','Prior-year AGI','From last year\u2019s Form 1040, line 11 \u2014 needed to e-file','mono')}
+    </div>
+    <div class="finhint" style="margin-top:14px">${svg('shield','i-sm')}<span><b>Don\u2019t know these numbers?</b> That\u2019s normal. Sign <b>Form 8821</b> in the Access step and BFG pulls your prior-year AGI, your payment history and your balances straight from the IRS \u2014 you won\u2019t have to look anything up.</span></div>`;
+}
+
+function personalForm(){
+  return `<h3>Personal information</h3><p>Your legal identity as the IRS and Social Security Administration hold it \u2014 a mismatch here is the single most common e-file rejection.</p>
+    <div class="formgrid">
+      ${fld('firstName','Legal first name (exactly as on your Social Security card)','James')}${fld('lastName','Legal last name','Miller')}
+      ${fld('ssn','SSN or ITIN','XXX-XX-XXXX','mono')}${sel('idKind','Is that an SSN or an ITIN?',['SSN','ITIN','Not sure'])}
+      ${fld('dob','Date of birth','MM/DD/YYYY')}${fld('occupation','Occupation','')}
+      ${sel('citizen','Citizenship / residency status',['US citizen','Green card holder (permanent resident)','Visa holder \u2014 H-1B, L-1 or similar','Visa holder \u2014 student or scholar (F-1, J-1)','Dual-status this year','Not sure'],true)}
+      ${fld('phone','Phone','')}${fld('email','Email','name@email.com')}
+      ${fld('address','Current mailing address','Street, city, state, ZIP','',true)}
+      ${sel('moved','Did you move during the year?',['No','Yes'],true)}
+      ${fld('prevAddress','Previous address, if you moved','Street, city, state, ZIP','',true)}
+      ${fld('resState','State you were resident in on December 31','e.g. GA')}
+      ${sel('claimedByOther','Can anyone else claim you as a dependent?',['No','Yes','Not sure'])}
+    </div>
+    <div class="finhint" style="margin-top:14px">${svg('help','i-sm')}<span><b>Why we ask about visa status.</b> Some visa holders file a completely different return (Form 1040-NR) and are taxed on different income. Getting this wrong at the start means the entire return is wrong. If you\u2019re unsure, say so \u2014 it is genuinely common and BFG will work it out.</span></div>`;
 }
 
 function spouseForm(){
-  return `<h3>Spouse &amp; filing information</h3><p>Spouse identity and filing status. Dependents are handled in their own section.</p>
+  return `<h3>Spouse &amp; marital status</h3><p>Your marital status on December 31 determines your filing status for the whole year \u2014 so we need this even if you may not file jointly. Dependents are handled separately.</p>
     <div class="formgrid">
-      ${sel('filingStatus','Filing status',['Married filing jointly','Married filing separately','Head of household','Single','Qualifying surviving spouse'],true)}
+      ${sel('maritalDec31','Marital status on December 31',['Married','Single / never married','Divorced','Legally separated','Widowed','Not sure'],true)}
+      ${fld('maritalDate','If it changed this year, on what date?','MM/DD/YYYY \u2014 marriage, decree, or date of death','',true)}
+      ${sel('livedApart','Did you and your spouse live apart for the last six months of the year?',['Not applicable','Yes','No'],true)}
+      ${sel('filingStatus','Filing status (BFG will confirm or improve on this)',['Not sure \u2014 BFG should decide','Married filing jointly','Married filing separately','Head of household','Single','Qualifying surviving spouse'],true)}
       ${fld('spFirst','Spouse legal first name','')}${fld('spLast','Spouse legal last name','')}
       ${fld('spSsn','Spouse SSN / ITIN','XXX-XX-XXXX','mono')}${fld('spDob','Spouse date of birth','MM/DD/YYYY')}
       ${fld('spOccupation','Spouse occupation','')}${fld('spPhone','Spouse phone','')}
       ${fld('spEmail','Spouse email','name@email.com','',true)}
+      ${fld('spIpPin','Spouse IRS Identity Protection PIN (if issued)','6-digit PIN','mono')}
+      ${fld('spIdNum','Spouse driver\u2019s licence / state ID number','','mono')}
+      ${sel('spCitizen','Spouse citizenship / residency status',['US citizen','Green card holder','Visa holder','Nonresident alien','Not sure'],true)}
+      ${fld('spDod','If widowed \u2014 date of death','MM/DD/YYYY','',true)}
       ${sel('spIncome','Does your spouse have income to report?',['Not sure','No income','W-2 wages','1099 / self-employment','Both W-2 and 1099'],true)}
-    </div>`;
+    </div>
+    <div class="finhint" style="margin-top:14px">${svg('key','i-sm')}<span><b>Your spouse needs their own IP PIN and ID.</b> A joint return is e-filed with both people\u2019s identity credentials \u2014 not just yours \u2014 and several states reject a return that is missing the spouse\u2019s licence details.</span></div>
+    ${fv('spCitizen')==='Nonresident alien'?`<div class="flag miss" style="margin-top:10px">${svg('bulb','i-sm')}<span><b>Commonly missed.</b> With a nonresident-alien spouse you have a genuine choice: elect to treat them as a US resident and file jointly (usually better, but it brings their worldwide income into the US net), or file separately. BFG will model both. Your spouse may also need an ITIN (Form W-7), which we prepare with the return.</span></div>`:''}`;
 }
 
 function dependentsForm(){
   const deps=rows().deps;
   return `<h3>Dependents</h3><p>Add each person you claim \u2014 children, relatives or others who qualify. Leave empty if you have none.</p>
     ${deps.length===0?`<p class="tiny muted" style="margin:-4px 0 12px">No dependents added yet.</p>`:''}
+    <div class="finhint" style="margin:0 0 14px">${svg('help','i-sm')}<span>If a child is claimed by two households, only one return can win — and the IRS rejects the second one filed. Tell us about shared custody now, not in April.</span></div>
     ${deps.map((d,idx)=>`<div class="rowcard">
       <div class="rowcard-top"><b>Dependent ${idx+1}</b></div>
       <div class="formgrid">
@@ -1032,25 +1451,31 @@ function dependentsForm(){
         <div class="field"><label>Months lived with you</label><input value="${esc(d.months)}" placeholder="0-12" oninput="setRow('deps',${idx},'months',this.value)"></div>
         <div class="field"><label>Full-time student?</label><select onchange="setRow('deps',${idx},'student',this.value)">${['No','Yes','N/A'].map(o=>`<option ${d.student===o?'selected':''}>${o}</option>`).join('')}</select></div>
         <div class="field"><label>Has a disability?</label><select onchange="setRow('deps',${idx},'disabled',this.value)">${['No','Yes'].map(o=>`<option ${d.disabled===o?'selected':''}>${o}</option>`).join('')}</select></div>
+        <div class="field"><label>IP PIN (if the IRS issued one)</label><input class="mono" value="${esc(d.ippin||'')}" placeholder="6-digit" oninput="setRow('deps',${idx},'ippin',this.value)"></div>
+        <div class="field"><label>Did they provide over half their own support?</label><select onchange="setRow('deps',${idx},'support',this.value)">${['No','Yes','Not sure'].map(o=>`<option ${d.support===o?'selected':''}>${o}</option>`).join('')}</select></div>
         <div class="field"><label>Can anyone else claim them?</label><select onchange="setRow('deps',${idx},'shared',this.value)">${['No','Yes \u2014 shared custody','Not sure'].map(o=>`<option ${d.shared===o?'selected':''}>${o}</option>`).join('')}</select></div>
+        ${d.shared&&d.shared!=='No'?`<div class="field full"><label>Who is the custodial parent, and is there a signed Form 8332 releasing the claim?</label><input value="${esc(d.f8332||'')}" placeholder="e.g. I am custodial \u2014 no 8332 signed" oninput="setRow('deps',${idx},'f8332',this.value)"></div>`:''}
         <div class="field full"><label>Did this dependent have income this year?</label><select onchange="setRow('deps',${idx},'income',this.value)">${['No','Yes \u2014 small amount','Yes \u2014 may need to file','Not sure'].map(o=>`<option ${d.income===o?'selected':''}>${o}</option>`).join('')}</select></div>
       </div>
       <button class="linkbtn" onclick="delRow('deps',${idx})">${svg('ban','i-sm')} Remove dependent</button>
     </div>`).join('')}
-    <button class="btn ghost sm addrow" onclick="addRow('deps',{name:'',ssn:'',rel:'',dob:'',months:'',student:'No',disabled:'No',shared:'No',income:'No'})">${svg('userplus','i-sm')} Add dependent</button>`;
+    <button class="btn ghost sm addrow" onclick="addRow('deps',{name:'',ssn:'',rel:'',dob:'',months:'',student:'No',disabled:'No',shared:'No',income:'No',ippin:'',support:'No',f8332:''})">${svg('userplus','i-sm')} Add dependent</button>`;
 }
 function efileForm(){
+  const wantsDeposit=(fv('refundMethod')||'Direct deposit')==='Direct deposit';
   return `<h3>E-file &amp; refund</h3><p>Required to e-file, and to route your refund or any balance due. Stored encrypted.</p>
     <div class="formgrid">
       ${fld('ipPin','IRS Identity Protection PIN (if the IRS issued one)','6-digit PIN','mono')}
-      ${sel('idType','Photo ID type',['Driver\u2019s license','State ID','None / prefer not to say'],true)}
+      ${sel('idType','Photo ID type',['Driver\u2019s licence','State ID','None / prefer not to say'],true)}
       ${fld('idNum','ID number','','mono')}${fld('idState','Issuing state','e.g. GA')}
       ${fld('idIssued','Issue date','MM/DD/YYYY')}${fld('idExpires','Expiry date','MM/DD/YYYY')}
       ${sel('refundMethod','Refund preference',['Direct deposit','Mailed paper check','Apply to next year\u2019s taxes'],true)}
-      ${fld('bankRouting','Bank routing number','9 digits','mono')}${fld('bankAccount','Bank account number','','mono')}
-      ${sel('bankType','Account type',['Checking','Savings'],false)}
-      ${sel('bankSameForPay','Use this same account if you owe a balance?',['Yes','No','N/A'],false)}
-    </div>`;
+      ${wantsDeposit?`
+        ${fld('bankRouting','Bank routing number','9 digits','mono')}${fld('bankAccount','Bank account number','','mono')}
+        ${sel('bankType','Account type',['Checking','Savings'],false)}
+        ${sel('bankSameForPay','Use this same account if you owe a balance?',['Yes','No','N/A'],false)}`:''}
+    </div>
+    ${wantsDeposit?`<div class="finhint" style="margin-top:14px">${svg('shield','i-sm')}<span>Double-check these digits. A refund sent to a wrong-but-valid account is extremely difficult to recover, and neither BFG nor the IRS can reverse it.</span></div>`:''}`;
 }
 
 function businessForm(){
@@ -1176,7 +1601,7 @@ function rowsBlock(item){
   </div>`;
 }
 function qBlock(key,item){
-  if(item.type==='rows')return rowsBlock(item);
+  if(item.type==='rows')return rowsBlock(ROW_CONFIGS[item.arr]||item);
   if(item.type==='text'){
     return `<div class="qtext"><label>${item.q}</label><input class="${item.mono?'mono':''}" value="${esc(answers[key]||'')}" placeholder="${item.ph||''}" oninput="setAnsQuiet('${key}',this.value)"></div>`;
   }
@@ -1188,8 +1613,18 @@ function qBlock(key,item){
   if(item.help&&item.help.on.includes(val))h+=`<div class="qhelp">${svg('bulb','i-sm')}<span>${item.help.text}</span></div>`;
   return h;
 }
+function visible(gi,item){
+  if(!item.showIf)return true;
+  const grp=profiles[active].questions[gi];
+  for(let j=1;j<grp.length;j++){
+    const it=norm(grp[j]);
+    if(it.q===item.showIf.q)return item.showIf.on.includes(answers[active+':'+gi+':'+(j-1)]);
+  }
+  return true;
+}
 function renderQuestion(gi,qi){
   const item=norm(profiles[active].questions[gi].slice(1)[qi]);
+  if(!visible(gi,item))return '';
   const key=active+':'+gi+':'+qi;
   let h=qBlock(key,item);
   if(item.follow&&item.follow.on.includes(answers[key])){
@@ -1200,7 +1635,8 @@ function renderQuestion(gi,qi){
 function answeredCount(){
   const p=profiles[active];let total=0,done=0;
   p.questions.forEach((g,gi)=>g.slice(1).forEach((q,qi)=>{
-    const it=norm(q);if(it.type==='note'||it.type==='text')return; /* optional free-text isn't "required" */
+    const it=norm(q);if(it.type==='note'||it.type==='text'||it.type==='rows')return;
+    if(!visible(gi,it))return;
     total++;if(answers[active+':'+gi+':'+qi])done++;}));
   return {total,done};
 }
@@ -1221,86 +1657,263 @@ function renderPanel2(){
   const p=profiles[active];
   const bank=p.type==='person'&&finNeeded();
   $id('panel').innerHTML=`
-    <div class="phead"><div class="num">Step ${padStep()}</div><h2>Choose how BFG collects records for ${p.name}</h2><p>Where possible, pick invite or access first \u2014 it covers whole batches at once. Manual upload stays as a fallback.</p></div>
-    ${bank?`<div class="callout">${svg('shield','i-sm')}<div><b>Why a bank option appears.</b> You told us about self-employment, rental or investment income, so BFG can verify it with <b>read-only</b> access and find deductions. Access is view-only \u2014 BFG can never move money \u2014 and you can skip it and upload statements instead.</div></div>`:''}
-    ${p.type==='person'?`<div class="callout">${svg('help','i-sm')}<div><b>Not sure what documents you have?</b> <span class="tiny" style="color:var(--faint)">Coming soon</span> \u2014 authorize BFG (Form 8821) to retrieve your <b>IRS Wage &amp; Income transcript</b>, which lists nearly every W-2, 1099 and 1098 the IRS has on file for you. BFG sees only your tax records.</div></div>`:''}
-    ${renderRetrievers()}
-    ${sourcesFor().map(renderSource).join('')}`;
+    <div class="phead"><div class="num">Step ${padStep()}</div><h2>How should BFG get your records?</h2><p>Uploading everything yourself is the slowest way and the one most likely to miss something. Start at the top of this list and work down \u2014 the higher the option, the less work for you and the fewer forms you can forget.</p></div>
+    <div class="callout">${svg('shield','i-sm')}<div><b>BFG will never ask you for a password.</b> Not for your bank, not for your brokerage, not for the IRS. Every option below is either a form you sign, an invite you send from inside your own system, or a view-only connection you can revoke. If anyone ever asks you to type a banking password into a tax portal, that is a red flag \u2014 including here.</div></div>
+    ${p.type==='person'?`<div class="tierhead"><span class="tiernum">1</span><div><b>Authorize BFG</b><p class="tiny muted" style="margin:2px 0 0">One signature, and most of your document list disappears.</p></div></div>`:''}
+    ${sourcesFor().filter(x=>(x.tier||2)===1).map(renderSource).join('')}
+    ${bank?`<div class="tierhead"><span class="tiernum">2</span><div><b>Connect your accounts \u2014 read-only</b><p class="tiny muted" style="margin:2px 0 0">You told us about self-employment, rental, investment or digital-asset income, so BFG can verify it directly.</p></div></div>`:''}
+    ${sourcesFor().filter(x=>(x.tier||2)===2||(x.tier||2)===3).map(renderSource).join('')}
+    ${p.type==='person'?`<div class="tierhead"><span class="tiernum">3</span><div><b>What\u2019s left</b><p class="tiny muted" style="margin:2px 0 0">A much shorter list than you think \u2014 and even here, BFG can fetch some of it for you.</p></div></div>`:''}
+    ${sourcesFor().filter(x=>(x.tier||2)>=4).map(renderSource).join('')}
+    ${p.type==='person'?coverageMatrix():''}
+    ${renderRetrievers()}`;
+}
+/* Say plainly what access can and cannot reach. Overselling this is how clients get blindsided. */
+function coverageMatrix(){
+  return `<div class="matrix">
+    <h3>${svg('help','i-sm')} What access can and cannot reach</h3>
+    <p class="tiny muted" style="margin:2px 0 12px">BFG would rather tell you this now than have you discover it in April.</p>
+    <div class="mrow"><span class="mkey">Form 8821 / IRS transcript</span><span class="myes">${svg('check','i-sm')} W-2s, 1099s, 1098s, 5498, W-2G, K-1s, payment history, prior-year AGI, unfiled years</span></div>
+    <div class="mrow"><span class="mkey"></span><span class="mno">${svg('ban','i-sm')} <b>Cost basis</b> — the transcript shows what you sold, not what you paid. We still need the broker statement.<br>${svg('ban','i-sm')} <b>Form 1095-A</b> — not reliably there. Download it yourself from healthcare.gov.<br>${svg('ban','i-sm')} <b>Anything foreign</b> — foreign banks do not report to the IRS this way.<br>${svg('ban','i-sm')} <b>Timing</b> — not complete until late spring.</span></div>
+    <div class="mrow"><span class="mkey">Plaid / bank connection</span><span class="myes">${svg('check','i-sm')} Transactions, balances, holdings, mortgage and student-loan interest — excellent for building out your business and rental expenses</span></div>
+    <div class="mrow"><span class="mkey"></span><span class="mno">${svg('ban','i-sm')} <b>It does not deliver tax forms.</b> Plaid is not a 1099 service — it reads accounts, it does not fetch documents. No cost basis either.</span></div>
+    <div class="mrow"><span class="mkey">Brokerage view-only / API</span><span class="myes">${svg('check','i-sm')} The consolidated 1099 and the cost-basis supplement — the one thing the IRS transcript cannot give us</span></div>
+    <div class="mrow"><span class="mkey">Nothing at all</span><span class="mno">${svg('ban','i-sm')} Foreign accounts. Form 1095-A. Closing statements. Charitable receipts. Mileage logs. Your prior-year return. These are yours to send, and there is no clever way around it.</span></div>
+  </div>`;
+}
+/* Why does this source have nothing to collect? Say so, and say what unlocks it. */
+const SRC_UNLOCK={
+  irs:{q:'Tax resolution',step:2,hint:'You haven\u2019t told us about a notice yet. Go to <b>Answer questions \u2192 Tax resolution</b> and say yes to \u201cHave you received any IRS or state notices?\u201d \u2014 the upload slots appear the moment you do.'},
+  personalUpload:{q:'Income sources',step:1,hint:'Your document list builds itself from your answers. Go to <b>Income sources</b> and mark what applies \u2014 each Yes adds exactly the documents it needs, and nothing it doesn\u2019t.'}
+};
+function docsForKey(k){let n=0;docsFor().forEach(d=>{if(d.key===k)n+=d.items.length;});return n;}
+function srcFooter(s){
+  const n=docsForKey(s.key);
+  if(n>0)return `<div class="srcfoot ok">${svg('check','i-sm')}<span>Will collect <b>${n} document${n>1?'s':''}</b> from you in the next step.</span></div>`;
+  const u=SRC_UNLOCK[s.key];
+  if(!u)return '';
+  return `<div class="srcfoot warn">${svg('help','i-sm')}<span><b>Nothing to collect here yet.</b> ${u.hint}<br>
+    <button class="linkbtn" style="margin-top:6px" onclick="current=${u.step};renderAll();window.scrollTo(0,0)">${svg('bulb','i-sm')} Take me to ${u.q}</button></span></div>`;
 }
 function renderSource(s){
   const state=sourceState[s.key];
-  const stChip=state==='upload'?'warn':(state==='na'?'neutral':(['email','ask'].includes(state)?'info':'ok'));
+  const stChip=['upload','email'].includes(state)?'warn':(state==='na'?'neutral':'ok');
   return `<div class="source">
     <div class="source-top">
       <div class="source-id">
         <div class="source-ic">${svg(s.icon)}</div>
         <div><h3>${s.title}</h3><p>${s.desc}</p></div>
       </div>
-      <span class="chip ${stChip}">${label(state)}</span>
+      <span class="chip ${stChip}">${mLabel(s,state)}</span>
     </div>
     <div class="methods">${s.methods.map(m=>`
       <button class="method ${state===m?'active':''}" onclick="sourceState['${s.key}']='${m}';renderPanel2();">
         <span class="mic">${svg(mIcon(m))}</span>
-        <b>${label(m)}</b>
-        <span>${desc(m)}</span>
+        <b>${mLabel(s,m)}</b>
+        <span>${mDesc(s,m)}</span>
       </button>`).join('')}</div>
     ${accessBlock(s)}
+    ${srcFooter(s)}
   </div>`;
 }
 function accessBlock(s){
   const m=sourceState[s.key];
+  if(m==='auth'){
+    if(s.key==='irsAuth')return `<div class="access">
+      <b>Form 8821 \u2014 Tax Information Authorization</b>
+      <p class="tiny muted" style="margin:4px 0 0">It is one page. You sign it once. It names BFG as someone the IRS is allowed to <b>show your records to</b> \u2014 and that is all it does.</p>
+      <div class="authsplit">
+        <div class="authcol yes">
+          <b>${svg('check','i-sm')} What BFG can do with it</b>
+          <ul>
+            <li><b>Wage &amp; Income transcript</b> \u2014 nearly every W-2, 1099, 1098, 5498 and W-2G that anyone reported under your SSN</li>
+            <li><b>Account transcript</b> \u2014 the estimated payments you actually made, your balances, penalties and interest</li>
+            <li><b>Return transcript</b> \u2014 your prior-year AGI, so you don\u2019t have to dig out last year\u2019s return</li>
+            <li><b>Notices</b> \u2014 the IRS sends BFG a copy of your letters, for the years listed on the form</li>
+            <li><b>Unfiled years</b> \u2014 including ones you may not know about</li>
+          </ul>
+        </div>
+        <div class="authcol no">
+          <b>${svg('ban','i-sm')} What BFG cannot do with it</b>
+          <ul>
+            <li>Sign anything on your behalf</li>
+            <li>Agree to a payment plan, or to any tax the IRS proposes</li>
+            <li>Represent you in an audit or speak for you</li>
+            <li>Change your address, your bank details or your return</li>
+            <li>Move a single dollar</li>
+          </ul>
+        </div>
+      </div>
+      <p class="tiny muted" style="margin:12px 0 0">It is <b>not</b> a power of attorney. Representation needs a different form (2848) and a separate conversation \u2014 BFG will ask you explicitly if your situation ever calls for it. You can revoke an 8821 at any time, and it expires by itself.</p>
+      <div class="finhint" style="margin-top:12px">${svg('bulb','i-sm')}<span><b>One honest caveat.</b> The IRS posts wage &amp; income data gradually and it is not complete until late spring. So this is a safety net that catches what you forgot \u2014 not a reason to sit on your W-2 in February. Use both.</span></div>
+      ${authRoutes()}
+      ${cafTracker()}
+    </div>`;
+    if(s.key==='stateAuth')return `<div class="access">
+      <b>Georgia Tax Center \u2014 third-party access</b>
+      <p class="tiny muted" style="margin:4px 0 0">The state equivalent of Form 8821. You add BFG as an authorized third party from inside your own Georgia Tax Center login \u2014 view access only.</p>
+      <div class="whatyouget">
+        <b>What this gives BFG</b>
+        <ul>
+          <li>Your Georgia filing and payment history</li>
+          <li>Balances, penalties and any state notices</li>
+          <li>Unfiled state years</li>
+        </ul>
+      </div>
+      <ol class="steps-ol">
+        <li>Log in to the Georgia Tax Center yourself.</li>
+        <li>Go to <b>Manage My Profile \u2192 More \u2192 Third Party Access</b>.</li>
+        <li>Add BFG with <b>view</b> rights. You can remove it whenever you like.</li>
+      </ol>
+      <button class="btn sm" style="margin-top:13px">${svg('shield','i-sm')} Start the state authorization</button>
+    </div>`;
+    if(s.key==='personalUpload')return `<div class="access">
+      <b>Most of your documents, retrieved for you</b>
+      <p class="tiny muted" style="margin:4px 0 0">Every W-2 and 1099 you receive was also filed with the IRS by whoever sent it. Once Form 8821 is signed, BFG pulls that list \u2014 including forms you never received, or lost, or forgot existed.</p>
+      <div class="authsplit">
+        <div class="authcol yes">
+          <b>${svg('check','i-sm')} BFG retrieves these</b>
+          <ul><li>W-2s from every employer</li><li>1099-NEC, MISC, INT, DIV, B, R, G, K</li><li>SSA-1099, W-2G</li><li>1098, 1098-T, 1098-E</li><li>5498 (IRA) and 5498-SA (HSA)</li><li>K-1s, where the entity has filed</li></ul>
+        </div>
+        <div class="authcol no">
+          <b>${svg('upload','i-sm')} You still send these</b>
+          <ul><li><b>Form 1095-A</b> \u2014 the IRS transcript won\u2019t give it to us, and we cannot e-file without it</li><li>Closing statements (home or property sale)</li><li>Charitable receipts and appraisals</li><li>Your prior-year return and depreciation schedule</li><li>Mileage logs, home-office figures, expense records</li><li>Anything from a source that doesn\u2019t file with the IRS</li></ul>
+        </div>
+      </div>
+      <div class="finhint" style="margin-top:12px">${svg('bulb','i-sm')}<span>Transcripts lag \u2014 they are not complete until late spring. If you want to file in February, send us what you have and let the transcript catch what you missed.</span></div>
+      <button class="btn sm" style="margin-top:13px">${svg('shield','i-sm')} Sign Form 8821 and let BFG retrieve them</button>
+    </div>`;
+    if(s.key==='irs')return `<div class="access">
+      <b>BFG gets copied on your notices</b>
+      <p class="tiny muted" style="margin:4px 0 0">On Form 8821 you can ask the IRS to send BFG a copy of the notices it sends you, for the years listed on the form. A CP2000 or an LT11 then lands on a preparer\u2019s desk on the same day it lands on yours \u2014 rather than three weeks later, with eleven days left on the clock.</p>
+      <div class="finhint" style="margin-top:12px">${svg('bulb','i-sm')}<span><b>This only works going forward.</b> Anything already sitting in a drawer at home, upload it now \u2014 today, not this weekend. The date you <i>received</i> it is what starts the deadline, and we cannot get that time back.</span></div>
+      <button class="btn sm" style="margin-top:13px">${svg('shield','i-sm')} Include notice copies on Form 8821</button>
+    </div>`;
+    return '';
+  }
+  if(m==='view')return `<div class="access">
+    <b>Grant BFG view-only access \u2014 from inside your own account</b>
+    <p class="tiny muted" style="margin:4px 0 0">You do this at your institution, not here. BFG never sees or holds your password, and you can remove the access yourself at any moment.</p>
+    <ol class="steps-ol">
+      <li>Log in to your bank, brokerage or exchange \u2014 in your own browser, as you normally would.</li>
+      <li>Find <b>Authorized user</b>, <b>Advisor access</b>, <b>Trusted contact</b> or <b>View-only access</b> in settings.</li>
+      <li>Add the email below, with <b>view / read-only</b> permission. Do not grant trading or transfer rights \u2014 BFG does not need them and will not use them.</li>
+    </ol>
+    <div class="copybox"><code class="mono">${s.email}</code><button class="btn secondary sm" onclick="navigator.clipboard&&navigator.clipboard.writeText('${s.email}')">Copy</button></div>
+    <button class="btn sm" style="margin-top:12px">I\u2019ve granted view-only access</button>
+  </div>`;
+  if(m==='apikey')return `<div class="access">
+    <b>Read-only API key \u2014 for crypto exchanges</b>
+    <p class="tiny muted" style="margin:4px 0 0">Every major exchange lets you mint a key that can <b>read</b> your transaction history and nothing else. It cannot trade. It cannot withdraw. You can revoke it in one click the day your return is filed.</p>
+    <ol class="steps-ol">
+      <li>In your exchange, go to <b>Settings \u2192 API</b> and create a new key.</li>
+      <li>Enable <b>View / Read</b> only. Leave <b>Trade</b> and <b>Withdraw</b> switched off.</li>
+      <li>Paste the key below. If your exchange offers an IP allowlist, use it.</li>
+    </ol>
+    <div class="accessgrid">
+      <div class="field"><label>Exchange</label><input placeholder="Coinbase, Kraken, Binance\u2026" value="${esc(cred(s.key,'exch'))}" oninput="setCred('${s.key}','exch',this.value)"></div>
+      <div class="field"><label>Read-only API key</label><input class="mono" placeholder="Read permission only" value="${esc(cred(s.key,'apikey'))}" oninput="setCred('${s.key}','apikey',this.value)"></div>
+    </div>
+    <div class="finhint" style="margin-top:10px">${svg('bulb','i-sm')}<span>Prefer not to? Use a crypto tax tool (Koinly, CoinTracker, ZenLedger), connect it yourself, and add BFG as a viewer \u2014 or just export the full CSV and upload it.</span></div>
+    <button class="btn sm" style="margin-top:12px">Save read-only key</button>
+  </div>`;
   if(m==='invite')return `<div class="access">
-    <b>Invite BFG as a user or advisor</b>
+    <b>Invite BFG as an accountant or advisor</b>
+    <p class="tiny muted" style="margin:4px 0 0">This is proper delegated access \u2014 you keep your password, BFG gets its own login, and you can revoke it from your side whenever you like.</p>
     <div class="copybox"><code class="mono">${s.email}</code><button class="btn secondary sm" onclick="navigator.clipboard&&navigator.clipboard.writeText('${s.email}')">Copy</button></div>
     <ol class="steps-ol"><li>Open your system settings.</li><li>Go to Users / Accountant / Advisor access.</li><li>Send an invite to the email above.</li></ol>
     <button class="btn sm" style="margin-top:12px">I\u2019ve sent the invite</button>
   </div>`;
-  if(m==='login')return `<div class="access">
-    <b>Secure login access</b>
-    <div class="accessgrid">
-      <div class="field"><label>Login URL</label><input placeholder="https://..." value="${esc(cred(s.key,'url'))}" oninput="setCred('${s.key}','url',this.value)"></div>
-      <div class="field"><label>Username / email</label><input placeholder="name@email.com" value="${esc(cred(s.key,'user'))}" oninput="setCred('${s.key}','user',this.value)"></div>
-      <div class="field"><label>Password</label><input type="password" placeholder="Password" value="${esc(cred(s.key,'pass'))}" oninput="setCred('${s.key}','pass',this.value)"></div>
-      <div class="field"><label>2FA / security notes</label><input placeholder="SMS, authenticator, email code..." value="${esc(cred(s.key,'twofa'))}" oninput="setCred('${s.key}','twofa',this.value)"></div>
-    </div>
-    <button class="btn sm" style="margin-top:13px">Save secure access</button>
-  </div>`;
   if(m==='plaid'||m==='api')return `<div class="access">
-    <b>${label(m)} selected</b>
-    <p class="tiny muted" style="margin:2px 0 0">Shown as final-phase automation. In Phase 1, BFG can use invite/login or the upload fallback.</p>
-    <button class="btn secondary sm" style="margin-top:12px">Connect \u2014 coming soon</button>
+    <b>${label(m)} \u2014 on BFG\u2019s roadmap, not live yet</b>
+    <p class="tiny muted" style="margin:4px 0 0">A read-only connection: you authenticate with your institution directly and BFG never holds your password. <b>Be clear on what this does and doesn\u2019t do</b> \u2014 it reads your <i>transactions, balances and holdings</i>, which is genuinely useful for building out your business and rental expenses. It does <b>not</b> fetch tax forms, and it gives no cost basis. Anyone who tells you a bank connection replaces your 1099s is wrong.</p>
+    <button class="btn secondary sm" style="margin-top:12px" disabled>Not available yet</button>
   </div>`;
   if(m==='email')return `<div class="access">
     <b>Email your files to BFG</b>
+    <div class="flag mistake" style="margin:8px 0 10px">${svg('ban','i-sm')}<span><b>Not for tax documents.</b> Ordinary email is not encrypted. Never send anything containing your SSN or ITIN, a bank account number, or a photo of your ID this way \u2014 use the portal upload instead. Email is fine only for low-sensitivity things like a question or a receipt.</span></div>
     <div class="copybox"><code class="mono">${s.email}</code><button class="btn secondary sm" onclick="navigator.clipboard&&navigator.clipboard.writeText('${s.email}')">Copy</button></div>
   </div>`;
-  if(m==='ask')return `<div class="access"><b>BFG will advise</b><p class="tiny muted" style="margin:2px 0 0">Your client manager will review and tell you the easiest way to provide this source.</p></div>`;
-  if(m==='na')return `<div class="access"><b>Marked not applicable</b><p class="tiny muted" style="margin:2px 0 0">No documents will be requested for this source unless a BFG review changes it.</p></div>`;
-  return `<div class="access"><b>Manual upload selected</b><p class="tiny muted" style="margin:2px 0 0">Upload rows for this source appear in the next step.</p></div>`;
+  return '';
 }
-function isCovered(key){return key!=='none' && sourceState[key] && !['upload','email','ask','na'].includes(sourceState[key])}
+
+/* A source is "covered" when BFG will fetch it — authorization, invite, view-only, plaid, api or key. */
+function isCovered(key){return key!=='none' && sourceState[key] && !['upload','email','na'].includes(sourceState[key])}
+
+/* ---------- Form 8821: two submission routes, and the CAF wait ---------- */
+const authState={route:'',years:'2022-2026',caf:'none'};   /* caf: none | signed | pending | active */
+function setRoute(r){authState.route=r;renderPanel2()}
+function setCaf(c){authState.caf=c;renderPanel2()}
+function authRoutes(){
+  const R=authState.route;
+  return `<div class="routes">
+    <b>Two ways to do this. One is much faster.</b>
+    <p class="tiny muted" style="margin:3px 0 11px">Pick whichever suits you \u2014 they end in the same place.</p>
+
+    <div class="route ${R==='tpa'?'on':''}" onclick="setRoute('tpa')">
+      <div class="route-top"><b>${svg('bolt','i-sm')} Approve it inside your own IRS account</b><span class="chip ok">Fastest</span></div>
+      <p>BFG sends the request; you approve it at <b>IRS.gov</b> in your own Individual Online Account. You authenticate yourself directly to the IRS, so BFG never has to verify your identity \u2014 and the authorization posts in days rather than weeks.</p>
+      <p class="tiny muted"><b>You'll need:</b> an IRS Online Account. If you don't have one, setting it up takes about 15 minutes and an ID.me identity check.</p>
+    </div>
+
+    <div class="route ${R==='esign'?'on':''}" onclick="setRoute('esign')">
+      <div class="route-top"><b>${svg('file','i-sm')} E-sign the PDF instead</b><span class="chip warn">Slower</span></div>
+      <p>BFG pre-fills the form from what you\u2019ve already told us, you e-sign it, and BFG files it with the IRS.</p>
+      <p class="tiny muted"><b>The catch:</b> because you\u2019re a new client signing electronically, the IRS requires BFG to verify your identity against a government photo ID \u2014 over a short video call. It then sits in the IRS processing queue for several weeks.</p>
+    </div>
+
+    ${R?`<div class="yearsbox">
+      <div class="field"><label>Tax years to authorize</label><input value="${esc(authState.years)}" oninput="authState.years=this.value" placeholder="e.g. 2022-2026"></div>
+      <p class="tiny muted" style="margin:8px 0 0">BFG requests <b>more than just this year</b> on purpose. Prior years are where your carryovers live \u2014 capital losses, passive losses, IRA basis \u2014 and future years are how BFG gets copied on notices before a deadline runs out. Narrow this if you\u2019d rather.</p>
+    </div>
+    <div class="flag miss" style="margin-top:11px">${svg('bulb','i-sm')}<span><b>Filing jointly?</b> Form 8821 is tied to one Social Security number, not to a return \u2014 so <b>your spouse has to sign their own</b>. Without it, BFG can see your records and not theirs. We\u2019ll send them a copy.</span></div>
+    <button class="btn sm" style="margin-top:12px" onclick="setCaf('signed')">${svg('shield','i-sm')} ${R==='tpa'?'Send the request to my IRS account':'Review and e-sign Form 8821'}</button>`:''}
+  </div>`;
+}
+function cafTracker(){
+  if(authState.caf==='none')return '';
+  const steps=[['signed','Signed by you','Done'],['pending','Filed with the IRS','Processing \u2014 this genuinely takes time'],['active','Active on the CAF','BFG can now pull your records']];
+  const idx=['signed','pending','active'].indexOf(authState.caf);
+  return `<div class="caf">
+    <b>${svg('shield','i-sm')} Authorization status</b>
+    <p class="tiny muted" style="margin:3px 0 11px">There is a real wait here and BFG would rather you could see it than wonder.</p>
+    ${steps.map((st,i)=>`<div class="cafstep ${i<=idx?'done':''}">
+      <span class="cafdot">${i<=idx?svg('check','i-sm'):(i===idx+1?'\u2022':'')}</span>
+      <div><b>${st[1]}</b><span class="tiny muted"> \u2014 ${st[2]}</span></div>
+    </div>`).join('')}
+    ${authState.caf!=='active'?`<p class="tiny muted" style="margin:10px 0 0">Nothing is blocked while you wait. Carry on uploading \u2014 BFG uses the authorization to catch what you missed, not to replace what you send.</p>`:''}
+  </div>`;
+}
 
 /* ---------- panel 3: uploads ---------- */
 function renderPanel3(){
   const p=profiles[active];
+  const groups=docsFor();
+  let need=0,done=0;
+  groups.forEach(d=>{ if(isCovered(d.key)||d.key==='none')return;
+    d.items.forEach((x,i)=>{need++;if(uploadState['file-'+d.key+'-'+i])done++;});});
   $id('panel').innerHTML=`
-    <div class="phead"><div class="num">Step ${padStep()}</div><h2>Upload the remaining documents for ${p.name}</h2><p>Anything already covered by access is hidden and marked done \u2014 you only handle what\u2019s left.</p></div>
-    ${p.type==='person'?`<div class="callout">${svg('bolt','i-sm')}<div><b>Coming soon \u2014 auto-retrieve.</b> Forms like your 1098 (mortgage), 1098-T (tuition), the 1099s, and retirement statements will be pullable automatically by connecting the institution that issues them. BFG retrieves <b>only the form</b>, never your balances or history. For now, upload or email below.</div></div>`:''}
-    ${docsFor().map(d=>{
+    <div class="phead"><div class="num">Step ${padStep()}</div><h2>Documents for ${p.name}</h2><p>Anything BFG can retrieve for you is already marked done. Upload what\u2019s left.</p></div>
+    <div class="qcount">${svg('check','i-sm')} ${done} of ${need} uploaded</div>
+    <div class="callout">${svg('shield','i-sm')}<div><b>Don\u2019t hold the whole return back for one missing form.</b> Upload what you have now and send the rest as it arrives \u2014 brokerage 1099s land in mid-February, and corrected ones in March. If you can\u2019t find something, message BFG rather than stalling.</div></div>
+    ${groups.map(d=>{
       const covered=isCovered(d.key);
       return `<div class="docplan">
         <div class="docplan-head">
           <div class="dic">${svg('folder')}</div>
-          <div style="flex:1"><b>${d.title}</b><p class="tiny muted" style="margin:3px 0 0">${covered?'BFG will collect these from '+label(sourceState[d.key]):'Upload each applicable file below'}</p></div>
-          <span class="chip ${covered?'ok':'warn'}">${covered?'Covered by access':'Upload needed'}</span>
+          <div style="flex:1"><b>${d.title}</b><p class="tiny muted" style="margin:3px 0 0">${d.note?d.note:(covered?'BFG retrieves these for you':'Upload each file below')}</p></div>
+          <span class="chip ${covered?'ok':(d.key==='none'?'info':'warn')}">${covered?'BFG retrieves':(d.key==='none'?'BFG handling':'Upload needed')}</span>
         </div>
         <div class="doclist">${covered
-          ?`<div class="covered">${svg('check','i-sm')}Covered by ${label(sourceState[d.key])}. No manual upload needed here.</div>`
-          :d.items.map((x,i)=>{const fid='file-'+d.key+'-'+i;const done=uploadState[fid];return `<div class="docrow">
-              <span>${x}</span>
-              <span class="filestate ${done?'has':''}">${done?svg('check','i-sm')+esc(done):svg('clip','i-sm')+'Missing'}</span>
-              <label class="upload-btn">${svg('upload','i-sm')}${done?'Replace':'Upload'}<input class="file-input" type="file" onchange="markFile(this,'${fid}')"></label>
-            </div>`;}).join('')}</div>
+          ?`<div class="covered">${svg('check','i-sm')}BFG retrieves these. No upload needed.</div>`
+          :(d.key==='none'
+            ?d.items.map(x=>`<div class="docrow"><span class="dlabel">${x}</span></div>`).join('')
+            :d.items.map((x,i)=>{const fid='file-'+d.key+'-'+i;const f=uploadState[fid];
+              return `<div class="docrow">
+                <span class="dlabel">${x}</span>
+                <span class="filestate ${f?'has':''}">${f?svg('check','i-sm')+esc(f):svg('clip','i-sm')+'Missing'}</span>
+                <label class="upload-btn">${svg('upload','i-sm')}${f?'Replace':'Upload'}<input class="file-input" type="file" onchange="markFile(this,'${fid}')"></label>
+              </div>`;}).join(''))}</div>
       </div>`;
     }).join('')}`;
 }
@@ -1311,17 +1924,75 @@ function markFile(el,id){
 }
 
 /* ---------- submit ---------- */
+const ACKS=[
+  'I have disclosed all sources of income and all relevant tax events, to the best of my knowledge.',
+  'I understand that submitting this intake does NOT mean my return has been filed.',
+  'BFG may contact me for clarification or additional documents.',
+  'Any bank details I entered for a refund or payment are correct \u2014 I have checked the digits.'
+];
+const ackState={};
+function toggleAck(i){ackState[i]=!ackState[i];renderPanel4()}
+function summaryRows(){
+  const p=profiles[active];const r=[];
+  const inc=[];(p.income||[]).forEach(g=>g.types.forEach(t=>{if(incomeState[t.id]==='Yes')inc.push(cleanTitle(t.q))}));
+  const uns=unsureList();
+  const groups=docsFor();let open=0;
+  groups.forEach(d=>{if(isCovered(d.key)||d.key==='none')return;
+    d.items.forEach((x,i)=>{const fid='file-'+d.key+'-'+i;
+      if(!uploadState[fid])open++;});});
+  r.push(['Tax year',fv('taxYear')||'\u2014 not set \u2014']);
+  r.push(['Return type',fv('returnType')||'\u2014']);
+  r.push(['Returns needed',fv('stateReturns')||'\u2014']);
+  r.push(['Filing status',fv('filingStatus')||'\u2014']);
+  r.push(['Dependents',String((rows().deps||[]).length)]);
+  r.push(['Income sources selected',inc.length?inc.join(', '):'None selected yet']);
+  r.push(['Foreign accounts reported',String((rows().foreign||[]).length)]);
+  r.push(['IRS/state notices reported',String((rows().notices||[]).length)]);
+  r.push(['Estimated payments reported','Fed '+(fv('estFed')||'\u2014')+' / State '+(fv('estState')||'\u2014')]);
+  r.push(['Refund preference',fv('refundMethod')||'\u2014']);
+  r.push(['IRS authorization (8821)',sourceState.irsAuth==='auth'?'Selected \u2014 to be e-signed':'Not selected']);
+  r.push(['BFG is checking for you',uns.length?uns.length+' item(s)':'None']);
+  r.push(['Documents still to upload',open?open+' item(s) \u2014 you can submit and send them later':'None \u2014 all uploaded']);
+  return r;
+}
 function renderPanel4(){
   const p=profiles[active];
+  if(p.type!=='person'){
+    $id('panel').innerHTML=`
+      <div class="phead"><div class="num">Step ${padStep()}</div><h2>Submit ${p.name}\u2019s intake to BFG</h2><p>BFG reviews your answers, accepts invites, downloads covered records, and only contacts you if something is missing.</p></div>
+      <div class="subcard"><h3>Ready to send</h3>
+        <p>This submission covers <b>${p.name}</b> only. Your other tabs can be completed separately, on their own schedule.</p>
+        <div style="display:flex;gap:9px;flex-wrap:wrap">
+          <button class="btn">${svg('check','i-sm')}Submit ${p.short} intake</button>
+          <button class="btn secondary" onclick="alert('Draft saved locally.')">Save draft</button>
+        </div>
+      </div>`;
+    return;
+  }
+  const allAck=ACKS.every((_,i)=>ackState[i]);
+  const noYear=!fv('taxYear');
   $id('panel').innerHTML=`
-    <div class="phead"><div class="num">Step ${padStep()}</div><h2>Submit ${p.name}\u2019s intake to BFG</h2><p>BFG reviews your answers, accepts invites, downloads covered records, and only contacts you if something is missing.</p></div>
+    <div class="phead"><div class="num">Step ${padStep()}</div><h2>Review and submit</h2><p>Read this back before you send it. If anything looks wrong, go back and fix it \u2014 it is far cheaper to correct now than after the return is drafted.</p></div>
+    ${noYear?`<div class="flag mistake">${svg('ban','i-sm')}<span><b>No tax year set.</b> Go back to <b>Return information</b> and tell us which year this is for. Nothing else makes sense without it.</span></div>`:''}
+    <div class="subcard">
+      <h3>What you\u2019re sending</h3>
+      <div class="sumtable">
+        ${summaryRows().map(r=>`<div class="sumrow"><span class="suml">${r[0]}</span><span class="sumv">${esc(r[1])}</span></div>`).join('')}
+      </div>
+    </div>
+    <div class="subcard">
+      <h3>Before you submit</h3>
+      ${ACKS.map((a,i)=>`<label class="ackrow ${ackState[i]?'on':''}"><input type="checkbox" ${ackState[i]?'checked':''} onchange="toggleAck(${i})"><span>${a}</span></label>`).join('')}
+      <div class="finhint" style="margin-top:12px">${svg('shield','i-sm')}<span>Your <b>engagement letter</b>, <b>privacy notice</b> and <b>consent to use your tax information</b> are attached to this submission and must be signed before BFG begins work. The <b>e-file authorization (Form 8879)</b> comes later \u2014 you sign that once your return is prepared and you have read it, not now.</span></div>
+    </div>
     <div class="subcard">
       <h3>Ready to send</h3>
       <p>This submission covers <b>${p.name}</b> only. Your other tabs can be completed separately, on their own schedule.</p>
       <div style="display:flex;gap:9px;flex-wrap:wrap">
-        <button class="btn">${svg('check','i-sm')}Submit ${p.short} intake</button>
-        <button class="btn secondary">Save draft</button>
+        <button class="btn" ${allAck&&!noYear?'':'disabled'}>${svg('check','i-sm')}Submit ${p.short} intake</button>
+        <button class="btn secondary" onclick="alert('Draft saved. You can close this and come back \u2014 nothing is lost.')">Save draft</button>
       </div>
+      ${!allAck?`<p class="tiny muted" style="margin:10px 0 0">Tick the four boxes above to submit.</p>`:''}
     </div>`;
 }
 
