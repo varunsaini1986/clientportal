@@ -406,6 +406,43 @@ svg{display:block}
 .retrieve.live{border-color:#cfe3d4;background:#f4f9f5}
 .retrieve.warnbox{border-color:#e5cfa9;background:#fdfaf1}
 .retrieve.warnbox .dic{background:#f7e9cc;color:#8a6a24}
+".priorcard{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:18px;background:#fbfbfa}
+.priorcard.hero{border-color:var(--accent);background:var(--accent-tint)}
+.priorcard.done{border-color:#cfe3d4;background:#f4f9f5}
+.priorcard.busy{border-color:var(--accent-line)}
+.pc-head{display:flex;gap:11px;align-items:flex-start}
+.pc-head>svg{flex:none;margin-top:2px}
+.pc-head b{font-size:14.5px}
+.pc-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:13px}
+.pc-found{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.pctag{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;padding:4px 9px;border-radius:20px;background:#e8f2ea;color:#2f6a4a}
+.pctag svg{width:12px;height:12px}
+.spin{width:18px;height:18px;border:2px solid var(--accent-line);border-top-color:var(--accent);border-radius:50%;flex:none;animation:sp 0.7s linear infinite;margin-top:2px}
+@keyframes sp{to{transform:rotate(360deg)}}
+".fieldwrap{margin-top:6px}
+.subq{margin-top:14px;padding:13px 15px;border:1px solid var(--line);border-radius:10px;background:#fbfbfa}
+.prefill{border:1px solid #cfe3d4;background:#f4f9f5;border-radius:12px;padding:15px 17px;margin:16px 0}
+.pf-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pf-head>div{display:flex;align-items:center;gap:7px}
+.pf-head b{font-size:14px}
+.pf-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pfchip{display:inline-flex;flex-direction:column;gap:1px;padding:7px 12px;border-radius:9px;background:#fff;border:1px solid #d7e7db;font-size:13px;font-weight:600;color:var(--ink)}
+.pfchip i{font-style:normal;font-size:10.5px;font-weight:500;color:#6a8a72;text-transform:uppercase;letter-spacing:.03em}
+".qprogress{display:flex;align-items:center;gap:12px;margin:6px 0 18px}
+.qbar{flex:1;height:7px;border-radius:20px;background:var(--line);overflow:hidden}
+.qbar span{display:block;height:100%;background:var(--accent);border-radius:20px;transition:width .3s}
+.accordion{display:flex;flex-direction:column;gap:9px}
+.acc{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#fff;transition:border-color .15s}
+.acc.open{border-color:var(--accent-line);box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.acc-head{width:100%;display:flex;align-items:center;gap:12px;padding:15px 17px;background:none;border:0;cursor:pointer;font-family:inherit;text-align:left}
+.acc-head:hover{background:#fbfbfa}
+.acc-ic{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none;font-size:15px;color:var(--muted);background:#fff}
+.acc.open .acc-ic{background:var(--accent);border-color:var(--accent);color:#fff}
+.acc-title{flex:1;font-size:14.5px;font-weight:600;color:var(--ink)}
+.acc-count{font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
+.acc-count.done{color:#2f6a4a;font-weight:600}
+.acc-body{padding:4px 17px 18px}
+.acc-next{margin-top:14px}
 </style>
 </head>
 <body>
@@ -495,9 +532,11 @@ const profiles={
           follow:{on:['Yes'],q:[
             {q:'What changed, and on what date?',type:'text',ph:'MM/DD/YYYY \u2014 married / divorced / legally separated / widowed'},
             {q:'If separated or divorced: did you and your spouse live apart for the last six months of the year?',type:'select',options:['Yes','No','Not applicable']}]}},
-        {q:'Did you live or work in more than one state this year?',type:'select',options:['No, one state all year','Moved to a new state','Worked in multiple states','Not sure']},
-        {q:'Which states \u2014 and your status in each?',type:'text',ph:'e.g. GA resident all year; FL nonresident (rental)',
-          showIf:{q:'Did you live or work in more than one state this year?',on:['Moved to a new state','Worked in multiple states','Not sure']}},
+        {q:'Which state did you live in on December 31?',type:'text',ph:'Two-letter code, e.g. GA, TX, NY'},
+        {q:'During the year, did any of these apply to your state situation?',type:'select',options:['No \u2014 one state, all year','I moved from one state to another','I lived in one state but worked in another','Both \u2014 moved AND worked across states','Not sure'],
+          help:{on:['I moved from one state to another','Both \u2014 moved AND worked across states'],text:'Moving mid-year usually means a part-year resident return in BOTH states \u2014 income is split by when you lived where. We sort out the allocation.'},
+          follow:{on:['I moved from one state to another','I lived in one state but worked in another','Both \u2014 moved AND worked across states','Not sure'],q:[
+            {type:'rows',arr:'states'}]}},
         'Are you (or your spouse) age 65+ or legally blind?',
         {q:'Can anyone else claim you (or your spouse) as a dependent?',type:'select',options:['No','Yes','Not sure']}],
       ['Health coverage',
@@ -598,15 +637,15 @@ const profiles={
           help:{on:['Yes'],text:'This is a self-rental \u2014 it changes both the passive-loss treatment and QBI eligibility. Easy to miss and expensive to get wrong.'}},
         {q:'Do you have carryovers from prior years \u2014 capital losses, passive losses, NOL, unused credits, or nondeductible IRA basis?',type:'select',options:['No','Yes','Not sure \u2014 check my prior return'],
           help:{on:['Yes','Not sure \u2014 check my prior return'],text:'Please upload last year\u2019s return. Carryovers are the most commonly lost money when a client changes preparers.'}}],
-      ['Georgia & state',
-        {q:'Are you a Georgia resident?',type:'select',options:['Yes, all year','Part-year','No \u2014 nonresident','Not sure']},
-        {q:'Are you (or your spouse) age 62 or older, or permanently disabled?',type:'yn',
-          help:{on:['Yes'],text:'Georgia excludes a substantial amount of retirement income from state tax at 62+. We apply it automatically \u2014 we just need to know.'}},
-        {q:'Did you contribute to a Path2College 529 plan?',type:'yn'},
-        {q:'Did you make a contribution to a Georgia Student Scholarship Organization (Qualified Education Expense credit) or a Rural Hospital?',type:'select',options:['No','Yes','I\u2019d like to \u2014 tell me more'],
-          help:{on:['No','I\u2019d like to \u2014 tell me more'],text:'Both credits require pre-approval from the Georgia DOR BEFORE you contribute, and the annual cap is claimed within days of opening. If you want these for next year, BFG must register you in advance \u2014 asking in March is too late.'}},
+      ['State tax & credits',
+        {q:'Are you (or your spouse) a retiree, age 62 or older, or permanently disabled?',type:'yn',
+          help:{on:['Yes'],text:'Many states exclude some or all retirement income from state tax for older taxpayers \u2014 the rules and ages vary by state. We apply whatever your state allows.'}},
+        {q:'Did you contribute to a 529 college-savings plan?',type:'yn',
+          help:{on:['Yes'],text:'Most states give a deduction or credit for contributing to THEIR 529 plan (e.g. Georgia\u2019s Path2College). We check your state\u2019s rule.'}},
+        {q:'Did you make \u2014 or want to make \u2014 a contribution to a state tax-credit program (private-school scholarship, rural hospital, community foundation, etc.)?',type:'select',options:['No','Yes, already did','I\u2019d like to \u2014 tell me more'],
+          help:{on:['Yes, already did','I\u2019d like to \u2014 tell me more'],text:'Many states run dollar-for-dollar credit programs \u2014 but most require PRE-APPROVAL before you contribute, and the annual caps fill fast. If you want one for next year, BFG must register you in advance. Asking in March is usually too late.'}},
         {q:'Do you own an interest in a pass-through business (S-corp, partnership, LLC)?',type:'yn',
-          help:{on:['Yes'],text:'Georgia allows a pass-through entity (PTE) election that can work around the federal SALT cap. It must be elected at the entity level, and it can be worth real money.'}}],
+          help:{on:['Yes'],text:'Most states now offer a pass-through entity (PTE) election that works around the federal SALT cap. It is elected at the entity level and can be worth real money \u2014 we check whether your state has it.'}}],
       ['Estimated tax',
         {q:'Do you currently make quarterly estimated payments?',type:'select',options:['Yes, every quarter','Sometimes','No','Not sure']},
         {q:'Would you like BFG to calculate your quarterly vouchers for next year?',type:'yn',
@@ -771,8 +810,9 @@ const profiles={
         methodDescs:{auth:'IRS copies BFG on your notices, for the years listed.',upload:'Upload notices you already have.'}}
     ],
     docs:[
-      {title:'James Miller \u2014 Return information',key:'personalUpload',always:true,
-        items:['Prior-year federal return (all pages, all schedules)','Prior-year state return','Prior-year depreciation schedule','Prior-year carryover schedule (capital loss, passive, NOL, credits)','Form 8606 \u2014 nondeductible IRA basis, if you have one','Government-issued photo ID','Social Security cards or ITIN notices','IRS IP PIN notice (Letter CP01A), if issued','Extension confirmation, if you filed one']},
+      {title:'James Miller \u2014 Supporting prior-year documents',key:'personalUpload',always:true,
+        note:'We already have last year\u2019s return from the first step \u2014 no need to upload it again. These are the extras it doesn\u2019t contain.',
+        items:['Prior-year depreciation schedule (a separate attachment \u2014 not part of the 1040 itself)','Prior-year carryover schedule (capital loss, passive, NOL, credits), if not on the return','Form 8606 \u2014 nondeductible IRA basis, if you have one','Government-issued photo ID','Social Security cards or ITIN notices','IRS IP PIN notice (Letter CP01A), if issued','Extension confirmation, if you filed one']},
       {title:'James Miller \u2014 Deduction & credit documents',key:'personalUpload',when:'ded',
         items:['1098 mortgage interest & property tax','Charitable contribution receipts','Appraisal for any non-cash gift over $5,000','Medical, dental and long-term-care expense summary','1098-T tuition / 1098-E student loan','Childcare provider statement (with provider EIN)','Clean-vehicle seller report','Disaster loss records and insurance recovery']},
       {title:'James Miller \u2014 Health coverage',key:'personalUpload',when:'health',
@@ -888,7 +928,7 @@ function stepsFor(k){
 let active='james';let current=0;
 let openForm=null; /* "profileKey:index" of the currently expanded basics form */
 const formData={
-  james:{deps:[],props:[],homes:[],foreign:[],notices:[],k1s:[],sched:[]},
+  james:{deps:[],props:[],homes:[],foreign:[],notices:[],k1s:[],sched:[],states:[]},
   construction:{owners:[{name:'',pct:'',role:'',tax:'',contact:''}],respParty:0},
   trust:{trustees:[{name:'',tax:'',role:'',contact:''}],benes:[{name:'',tax:'',rel:'',contact:'',addr:''}]}
 };
@@ -1256,7 +1296,16 @@ const SCHED_ITEM={arr:'sched',label:'Business',addLabel:'Add another business',
     {f:'health',label:'Health insurance premiums you paid yourself',ph:'$ \u2014 often fully deductible for the self-employed'},
     {f:'retire',label:'SEP / SIMPLE / Solo 401(k) contributions',ph:'$'},
     {f:'contractors',label:'Did you pay any contractor $600 or more?',type:'select',options:['No','Yes','Not sure'],full:true}]};
-const ROW_CONFIGS={props:PROP_ITEM,homes:HOME_ITEM,foreign:FOREIGN_ITEM,notices:NOTICE_ITEM,k1s:K1_ITEM,sched:SCHED_ITEM};
+const STATE_ITEM={arr:'states',label:'State',addLabel:'Add another state',
+  intro:'One row per state you had a connection to this year. This is what decides which state returns you need \u2014 and part-year vs nonresident changes how your income is split.',
+  tmpl:{state:'',role:'Full-year resident',from:'',to:'',note:''},
+  fields:[
+    {f:'state',label:'State',ph:'Two-letter code, e.g. GA, TX, NY'},
+    {f:'role',label:'Your status in this state',type:'select',options:['Full-year resident','Part-year resident','Nonresident (worked/earned here, didn\u2019t live here)','Just moved here','Just moved away']},
+    {f:'from',label:'Resident FROM (if part-year)',ph:'MM/DD/YYYY \u2014 leave blank if full year'},
+    {f:'to',label:'Resident TO (if part-year)',ph:'MM/DD/YYYY \u2014 leave blank if full year'},
+    {f:'note',label:'What happened here?',full:true,ph:'e.g. worked remotely, owned a rental, moved for a job'}]};
+const ROW_CONFIGS={props:PROP_ITEM,homes:HOME_ITEM,foreign:FOREIGN_ITEM,notices:NOTICE_ITEM,k1s:K1_ITEM,sched:SCHED_ITEM,states:STATE_ITEM};
 function findIncomeType(id){
   const inc=profiles[active].income||[];
   for(const g of inc)for(const t of g.types)if(t.id===id)return t;
@@ -1353,7 +1402,7 @@ function setF(f,v){(formData[active]=formData[active]||{})[f]=v}
 function cred(k,f){return (credState[k]&&credState[k][f])||''}
 function setCred(k,f,v){(credState[k]=credState[k]||{})[f]=v}
 function fld(f,lbl,ph,cls,full){return `<div class="field ${full?'full':''}"><label>${lbl}</label><input class="${cls||''}" value="${esc(fv(f))}" placeholder="${ph||''}" oninput="setF('${f}',this.value)"></div>`}
-function sel(f,lbl,opts,full){const cur=fv(f);return `<div class="field ${full?'full':''}"><label>${lbl}</label><select onchange="setF('${f}',this.value)">${opts.map(o=>`<option ${o===cur?'selected':''}>${o}</option>`).join('')}</select></div>`}
+function sel(f,lbl,opts,full,rerender){const cur=fv(f);const act=rerender?`setF('${f}',this.value);renderPanel0()`:`setF('${f}',this.value)`;return `<div class="field ${full?'full':''}"><label>${lbl}</label><select onchange="${act}">${opts.map(o=>`<option ${o===cur?'selected':''}>${o}</option>`).join('')}</select></div>`}
 function fileFld(lbl){return `<div class="field full"><label>${lbl}</label><input type="file"></div>`}
 /* repeatable rows */
 function rows(){return formData[active]}
@@ -1379,24 +1428,126 @@ function basicsForm(key,i){
   return '';
 }
 
-function returnForm(){
-  return `<h3>Return information</h3><p>Answer this first \u2014 it decides which year, which forms, and how much BFG already has without asking you.</p>
-    <div class="formgrid">
-      ${sel('taxYear','Tax year being prepared',['2025','2024','2023','Multiple years \u2014 catching up'],true)}
-      ${sel('returnType','Return type',['Original return','Amended return (1040-X)','Extension only','Not sure'])}
-      ${sel('stateReturns','Which returns do you need?',['Federal + Georgia','Federal only','Federal + multiple states','Not sure'])}
-      ${sel('priorFiled','Did you file a return last year?',['Yes','No','Not sure'],true)}
-      ${fld('priorPreparer','Who prepared last year\u2019s return?','Firm name, or \u201cself\u201d, or \u201cno idea\u201d','',true)}
-      ${sel('extFiled','Have you already filed an extension for this year?',['No','Yes','Not sure'])}
-      ${sel('amendPending','Is a prior-year amended return still pending?',['No','Yes','Not sure'])}
-      ${fld('priorOverpay','Prior-year overpayment applied to this year','$ \u2014 from last year\u2019s return')}
-      ${fld('estFed','Federal estimated payments made FOR this tax year','$ total \u2014 include any January payment')}
-      ${fld('estState','State estimated payments made FOR this tax year','$ total')}
-      ${fld('estDates','Payment dates','e.g. 4/15, 6/16, 9/15, 1/15','',true)}
-      ${fld('priorAgi','Prior-year AGI','From last year\u2019s Form 1040, line 11 \u2014 needed to e-file','mono')}
+/* ---- Prior-year return: upload first, auto-fill, confirm (don't retype) ---- */
+const priorReturnState={status:'idle',fields:null};  /* idle | uploading | extracting | ready | skipped */
+function priorReturnCard(){
+  const st=priorReturnState.status;
+  if(st==='ready') return `<div class="priorcard done">
+    <div class="pc-head">${svg('check','i-sm')}<div><b>We read your ${esc(priorReturnState.fields.year||'prior')} return</b><p class="tiny muted" style="margin:2px 0 0">We\u2019ve pre-filled what we found. Please glance through and fix anything that changed \u2014 you\u2019re confirming, not retyping.</p></div></div>
+    <div class="pc-found">${Object.entries(priorReturnState.fields).map(([k,v])=>`<span class="pctag">${svg('check','i-sm')}${esc(k)}</span>`).join('')}</div>
+    <button class="btn secondary sm" onclick="priorReturnState.status='idle';renderAll()">Upload a different return</button>
+  </div>`;
+  if(st==='extracting') return `<div class="priorcard busy">
+    <div class="pc-head"><span class="spin"></span><div><b>Reading your return\u2026</b><p class="tiny muted" style="margin:2px 0 0">Pulling your name, address, SSN, filing status, dependents, prior-year AGI, preparer and states. A few seconds.</p></div></div>
+  </div>`;
+  if(st==='skipped') return `<div class="priorcard">
+    <div class="pc-head">${svg('file','i-sm')}<div><b>No problem \u2014 we\u2019ll ask directly</b><p class="tiny muted" style="margin:2px 0 0">Fill in the fields below. If you find last year\u2019s return later, you can still upload it.</p></div></div>
+    <label class="upload-btn" style="margin-top:10px">${svg('upload','i-sm')}Upload last year\u2019s return<input class="file-input" type="file" accept="application/pdf,image/*" onchange="onPriorReturn(this)"></label>
+  </div>`;
+  /* idle */
+  return `<div class="priorcard hero">
+    <div class="pc-head">${svg('bolt','i-sm')}<div><b>Start with last year\u2019s tax return</b><p class="tiny muted" style="margin:2px 0 0">Almost everything on this page is already on your last 1040 \u2014 your name, address, SSN, filing status, dependents, prior-year AGI, who prepared it, and which states. Upload it and we fill the form for you. You just confirm.</p></div></div>
+    <div class="pc-actions">
+      <label class="btn sm">${svg('upload','i-sm')}Upload last year\u2019s return (PDF)<input class="file-input" type="file" accept="application/pdf,image/*" onchange="onPriorReturn(this)"></label>
+      <button class="linkbtn" onclick="priorReturnState.status='skipped';renderAll()">I don\u2019t have it / prefer to type it myself</button>
     </div>
-    <div class="finhint" style="margin-top:14px">${svg('shield','i-sm')}<span><b>Don\u2019t know these numbers?</b> That\u2019s normal. Sign <b>Form 8821</b> in the Access step and BFG pulls your prior-year AGI, your payment history and your balances straight from the IRS \u2014 you won\u2019t have to look anything up.</span></div>`;
+    <p class="tiny muted" style="margin:10px 0 0">${svg('shield','i-sm')} Your return is encrypted and used only to prepare this year\u2019s taxes.</p>
+  </div>`;
 }
+function onPriorReturn(el){
+  if(!el.files||!el.files[0])return;
+  uploadState['file-priorReturn']=el.files[0].name;
+  priorReturnState.status='extracting';renderAll();
+  /* ===== EXTRACTION HOOK =====
+     In production, POST the file to BFG's backend, which calls the Claude API
+     to read the 1040 and return structured fields, then map them into `answers`
+     and `formData`. Below is a DEMO fill so the UX is reviewable now. */
+  setTimeout(()=>{
+    const demo={year:'2024','Name':1,'Address':1,'SSN (masked)':1,'Filing status':1,
+      'Dependents (2)':1,'Prior-year AGI':1,'Preparer':1,'Home state':1};
+    /* map into the real fields the form reads */
+    setF('taxYear','2025'); setF('priorFiled','Yes'); setF('priorPreparer','(from last return)');
+    setF('priorAgi','214500'); setF('homeState','GA'); setF('firstName','James'); setF('lastName','Miller');
+    setF('filingStatus','Married filing jointly');
+    priorReturnState.fields=demo; priorReturnState.status='ready'; renderAll();
+  }, 1400);
+}
+function returnForm(){
+  const filed = fv('priorFiled');        // '', 'Yes', 'No', 'Not sure'
+  const st = priorReturnState.status;     // idle | extracting | ready | skipped
+  return `<h3>Return information</h3><p>A couple of quick questions first \u2014 then we make the rest as short as possible.</p>
+
+    <div class="formgrid">
+      ${sel('taxYear','Which tax year are we preparing?',['2025','2024','2023','Multiple years \u2014 catching up'],true)}
+      ${sel('priorFiled','Did you file a tax return last year?',['','Yes','No \u2014 this is my first return','Not sure'],true,true)}
+    </div>
+
+    ${filed==='Yes' ? priorReturnCard() : ''}
+    ${filed==='No \u2014 this is my first return' ? firstTimerNote() : ''}
+
+    ${ (filed==='Yes' && st==='ready') ? prefilledSummary() : '' }
+
+    ${ shouldShowFields(filed,st) ? `
+      <div class="fieldwrap">
+        ${ (filed==='Yes' && st==='ready') ? `<p class="tiny muted" style="margin:0 0 12px">A few things last year\u2019s return can\u2019t tell us \u2014 these are about <b>this</b> year:</p>` : '' }
+        <div class="formgrid">
+          ${sel('returnType','Return type',['Original return','Amended return (1040-X)','Extension only','Not sure'])}
+          ${sel('stateReturns','Which returns do you need?',['Federal + my home state','Federal only (no state return)','Federal + multiple states','Not sure'])}
+          ${ (filed==='Yes'&&st==='ready') ? '' : fld('homeState','Your primary / home state','Two-letter code, e.g. GA, TX, NY, FL') }
+          ${sel('extFiled','Have you already filed an extension for this year?',['No','Yes','Not sure'])}
+          ${ filed==='No \u2014 this is my first return' ? '' : fld('priorOverpay','Prior-year overpayment applied to this year','$ \u2014 from last year\u2019s return') }
+          ${fld('estFed','Federal estimated payments made FOR this tax year','$ total \u2014 include any January payment')}
+          ${fld('estState','State estimated payments made FOR this tax year','$ total')}
+          ${fld('estDates','Payment dates','e.g. 4/15, 6/16, 9/15, 1/15','',true)}
+          ${ (filed==='Yes'&&st==='ready')||filed==='No \u2014 this is my first return' ? '' : fld('priorPreparer','Who prepared last year\u2019s return?','Firm name, or \u201cself\u201d','',true) }
+          ${ (filed==='Yes'&&st==='ready')||filed==='No \u2014 this is my first return' ? '' : fld('priorAgi','Prior-year AGI','From last year\u2019s Form 1040, line 11','mono') }
+        </div>
+        ${ filed==='Yes' ? `<div class="subq">${sel('amendPending','Is a prior-year amended return (1040-X) still pending with the IRS?',['No','Yes','Not sure'])}
+            <p class="tiny muted" style="margin:6px 0 0">${svg('help','i-sm')} A pending amendment can change the AGI the IRS uses to accept this year\u2019s e-file \u2014 that\u2019s why we ask.</p></div>` : '' }
+        ${ (filed==='Yes'&&st==='ready') ? '' : `<div class="finhint" style="margin-top:14px">${svg('shield','i-sm')}<span><b>Don\u2019t know the payment or AGI numbers?</b> Normal. Sign <b>Form 8821</b> in the Access step and BFG pulls them straight from the IRS.</span></div>` }
+      </div>` : '' }`;
+}
+
+/* Show the detailed field block when: first-timer, or typed-it-myself, or PDF already read (as the "this-year extras"). Hide while still deciding/extracting. */
+function shouldShowFields(filed,st){
+  if(filed==='No \u2014 this is my first return') return true;
+  if(filed==='Not sure') return true;
+  if(filed==='Yes') return (st==='ready' || st==='skipped');
+  return false; // hasn't answered the gate yet
+}
+
+function firstTimerNote(){
+  return `<div class="priorcard">
+    <div class="pc-head">${svg('bulb','i-sm')}<div><b>First time filing? Welcome.</b><p class="tiny muted" style="margin:2px 0 0">There\u2019s no prior return to upload, so we\u2019ll just ask you directly below \u2014 it\u2019s a short list.</p></div></div>
+  </div>`;
+}
+
+/* Collapsed summary of what the PDF gave us \u2014 so the client sees a tidy card, not a wall of pre-filled boxes. */
+function prefilledSummary(){
+  const f=priorReturnState.fields||{};
+  const shown={
+    'Name': (fv('firstName')+' '+fv('lastName')).trim()||'\u2014',
+    'Filing status': fv('filingStatus')||'\u2014',
+    'Home state': fv('homeState')||'\u2014',
+    'Prior-year AGI': fv('priorAgi')?('$'+fv('priorAgi')):'\u2014',
+    'Prepared by': fv('priorPreparer')||'\u2014'
+  };
+  return `<div class="prefill">
+    <div class="pf-head">
+      <div>${svg('check','i-sm')}<b>Pulled from your ${esc(f.year||'prior')} return</b></div>
+      <button class="linkbtn" onclick="togglePrefill()">${prefillOpen?'Hide':'Review & edit'}</button>
+    </div>
+    <p class="tiny muted" style="margin:2px 0 0">You\u2019re confirming, not retyping. Tap <b>Review &amp; edit</b> only if something changed.</p>
+    ${prefillOpen ? `<div class="formgrid" style="margin-top:13px">
+        ${fld('firstName','Legal first name','')}${fld('lastName','Legal last name','')}
+        ${sel('filingStatus','Filing status',['Married filing jointly','Married filing separately','Single','Head of household','Qualifying surviving spouse'])}
+        ${fld('homeState','Home state','')}${fld('priorAgi','Prior-year AGI','','mono')}
+        ${fld('priorPreparer','Prepared by','')}
+      </div>` : `<div class="pf-chips">${Object.entries(shown).map(([k,v])=>`<span class="pfchip"><i>${k}</i>${esc(v)}</span>`).join('')}</div>`}
+  </div>`;
+}
+let prefillOpen=false;
+function togglePrefill(){prefillOpen=!prefillOpen;renderAll();}
 
 function personalForm(){
   return `<h3>Personal information</h3><p>Your legal identity as the IRS and Social Security Administration hold it \u2014 a mismatch here is the single most common e-file rejection.</p>
@@ -1640,16 +1791,37 @@ function answeredCount(){
     total++;if(answers[active+':'+gi+':'+qi])done++;}));
   return {total,done};
 }
+/* Which accordion section is open. Default: first section. */
+let openSection=0;
+function toggleSection(gi){ openSection = (openSection===gi ? -1 : gi); renderPanel1(); }
+function sectionProgress(gi){
+  const group=profiles[active].questions[gi];let t=0,d=0;
+  group.slice(1).forEach((q,qi)=>{const it=norm(q);
+    if(it.type==='note'||it.type==='text'||it.type==='rows')return;
+    if(!visible(gi,it))return;
+    t++; if(answers[active+':'+gi+':'+qi])d++;});
+  return {t,d};
+}
 function renderPanel1(){
   const p=profiles[active];const c=answeredCount();
   $id('panel').innerHTML=`
-    <div class="phead"><div class="num">Step ${padStep()}</div><h2>A few questions for ${p.name}</h2><p>Your answers decide which documents or access BFG requests for this tab \u2014 and where BFG can set something up for you. Some answers open a few follow-ups.</p></div>
-    <div class="qcount">${svg('check','i-sm')} ${c.done} of ${c.total} answered</div>
-    <div class="qgrid">${p.questions.map((group,gi)=>`
-      <div class="qcard">
-        <h3>${group[0]}</h3>
-        ${group.slice(1).map((q,qi)=>renderQuestion(gi,qi)).join('')}
-      </div>`).join('')}</div>`;
+    <div class="phead"><div class="num">Step ${padStep()}</div><h2>A few questions for ${p.name}</h2><p>Work through one section at a time \u2014 open a section to answer it, and it collapses when you move on. Your answers decide what BFG requests next.</p></div>
+    <div class="qprogress"><div class="qbar"><span style="width:${c.total?Math.round(100*c.done/c.total):0}%"></span></div><span class="tiny muted">${c.done} of ${c.total} answered</span></div>
+    <div class="accordion">${p.questions.map((group,gi)=>{
+      const open=openSection===gi; const pr=sectionProgress(gi);
+      const complete=pr.t>0 && pr.d>=pr.t;
+      return `<div class="acc ${open?'open':''}">
+        <button class="acc-head" onclick="toggleSection(${gi})">
+          <span class="acc-ic">${complete?svg('check','i-sm'):(open?'\u2212':'+')}</span>
+          <span class="acc-title">${group[0]}</span>
+          <span class="acc-count ${complete?'done':''}">${pr.t?`${pr.d}/${pr.t}`:'\u2014'}</span>
+        </button>
+        ${open?`<div class="acc-body">
+          ${group.slice(1).map((q,qi)=>renderQuestion(gi,qi)).join('')}
+          ${gi<p.questions.length-1?`<button class="btn secondary sm acc-next" onclick="toggleSection(${gi+1})">Next: ${p.questions[gi+1][0]} \u2192</button>`:''}
+        </div>`:''}
+      </div>`;
+    }).join('')}</div>`;
 }
 
 /* ---------- access ---------- */
@@ -1943,6 +2115,8 @@ function summaryRows(){
   r.push(['Tax year',fv('taxYear')||'\u2014 not set \u2014']);
   r.push(['Return type',fv('returnType')||'\u2014']);
   r.push(['Returns needed',fv('stateReturns')||'\u2014']);
+  r.push(['Home state',fv('homeState')||fv('resState')||'\u2014']);
+  r.push(['States involved',String((rows().states||[]).length||1)]);
   r.push(['Filing status',fv('filingStatus')||'\u2014']);
   r.push(['Dependents',String((rows().deps||[]).length)]);
   r.push(['Income sources selected',inc.length?inc.join(', '):'None selected yet']);
